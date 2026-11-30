@@ -47,13 +47,9 @@
 .accepted { background: #e3f6ea; color: #12814a; }
 .old { background: #f1f1f5; color: #71717a; }
 
-@container (max-width: 720px) {
-  .panel { --u: calc(100cqw / 640); }
-  .body { grid-template-columns: calc(var(--u) * 430) minmax(0, 1fr); }
-}
-@container (max-width: 460px) {
-  .panel { --u: calc(100cqw / 380); }
-  .badge { display: none; }
-  .body { grid-template-columns: minmax(0, 1fr); }
-  .body > .card:last-child { display: none; }
+@media (min-width: 761px) {
+  @container (max-width: 720px) {
+    .panel { --u: calc(100cqw / 640); }
+    .body { grid-template-columns: calc(var(--u) * 430) minmax(0, 1fr); }
+  }
 }

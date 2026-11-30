@@ -36,15 +36,10 @@
 .bars b { color: #16133a; font-weight: 600; }
 
 
-@container (max-width: 720px) {
-  .panel { --u: calc(100cqw / 640); }
-  .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .totals > span:last-child { display: none; }
-}
-@container (max-width: 460px) {
-  .panel { --u: calc(100cqw / 380); }
-  .filters { flex-wrap: wrap; }
-  .filters > span:nth-child(n + 4) { display: none; }
-  .totals > span:last-child { display: none; }
-  .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 761px) {
+  @container (max-width: 720px) {
+    .panel { --u: calc(100cqw / 640); }
+    .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .totals > span:last-child { display: none; }
+  }
 }

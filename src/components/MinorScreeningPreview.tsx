@@ -1,4 +1,4 @@
-import AppScreen, { clinicalNav, clinicalNavBottom } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./MinorScreeningPreview.module.css";
 
 // The Patient screening step of a ZeeNovo Clinical minor ailment visit, for the Minor Ailments page's "Guided
@@ -36,7 +36,7 @@ function Glyph({ name }: { name: keyof typeof icon }) {
 
 export default function MinorScreeningPreview({ className = "" }: { className?: string }) {
   return <div className={className}>
-    <AppScreen className={styles.panel} nav={clinicalNav} navBottom={clinicalNavBottom} active="Appointments" crumbs={["Appointments", "Minor ailment"]} initials="AK"
+    <AppScreen className={styles.panel} app="clinical" active="Appointments" crumbs={["Home", "Appointments", "Minor ailment"]}
       label="Minor ailment visit for allergic rhinitis at the patient screening step: four red-flag questions answered no, no red flags identified, and reference notes for when to refer">
       <div className={styles.summary}>
         <div><small>Patient</small><b>Priya Shah (34 yrs)</b></div>

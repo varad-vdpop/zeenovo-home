@@ -1,8 +1,9 @@
+import AppScreen from "./AppScreen";
 import styles from "./ClinicalFollowupPreview.module.css";
 
-// The follow-ups tab of a ZeeNovo Clinical appointment, redrawn for the Clinical page's "Follow-up by exception"
-// section: an automatic follow-up flagged for pharmacist review, and the next one waiting on its second of three
-// attempts. Dates and answers are sample data.
+// The follow-ups tab of a ZeeNovo Clinical appointment, redrawn for the "Follow-up by exception" sections inside the
+// app's top bar and sidebar: an automatic follow-up flagged for pharmacist review, and the next one waiting on its
+// second of three attempts. The panel itself is the original design. Dates and answers are sample data.
 
 const icon = {
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4m8-4v4",
@@ -22,8 +23,9 @@ const answers = [
 ] as const;
 
 export default function ClinicalFollowupPreview() {
-  return <div className={styles.frame}>
-    <div className={styles.panel} role="img" aria-label="Follow-ups for a minor ailment visit: follow-up 1 is complete and flagged for pharmacist review because treatment was not adhered to; follow-up 2 is awaiting the patient's response on attempt 2 of 3">
+  return <AppScreen className={styles.screen} app="clinical" active="Appointments" crumbs={["Home", "Appointments", "Minor ailment", "Follow-ups"]}
+    label="Follow-ups for a minor ailment visit: follow-up 1 is complete and flagged for pharmacist review because treatment was not adhered to; follow-up 2 is awaiting the patient's response on attempt 2 of 3">
+    <div className={styles.panel}>
       <div className={styles.header}>
         <div>
           <p className={styles.title}>Follow-ups</p>
@@ -62,5 +64,5 @@ export default function ClinicalFollowupPreview() {
         </div>
       </div>
     </div>
-  </div>;
+  </AppScreen>;
 }

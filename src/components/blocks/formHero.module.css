@@ -1,0 +1,42 @@
+/* Contact and Book a Demo: the page header's rounded panel and line artwork, with the copy on the left and the form on
+   the right, so the form is the first thing on the page. */
+.hero { position: relative; width: min(calc(100% - 34px), 1406px); margin: 14px auto 0; padding: 164px 64px 80px; overflow: hidden; border: 1px solid #e9e9e9; border-radius: 26px; background: #f7f6ff; }
+.hero::before { position: absolute; z-index: 1; inset: 0; background-image: radial-gradient(rgb(79 67 171 / 10%) .45px, transparent .65px); background-size: 3px 3px; content: ""; pointer-events: none; }
+.pattern { z-index: 0; }
+.inner { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 600px); align-items: start; gap: 64px; }
+
+.copy { position: sticky; top: 40px; padding-top: 12px; }
+.copy h1 { color: #16133a; font-size: clamp(42px, 4.4vw, 60px); font-weight: 400; letter-spacing: -1.3px; line-height: 1.15; }
+.description { max-width: 500px; margin-top: 16px; color: rgb(31 40 52 / 83%); font-size: 19px; line-height: 30px; text-wrap: pretty; }
+
+.contacts { display: grid; gap: 14px; margin: 40px 0 0; padding: 0; list-style: none; }
+.contacts li { display: flex; align-items: center; gap: 16px; }
+.contactIcon { display: grid; flex: none; width: 52px; height: 52px; place-items: center; border-radius: 50%; background: #e8ebff; color: #21058f; }
+.contactIcon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.contacts strong { display: block; color: #16133a; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.contacts small { display: block; margin-top: 2px; color: #5c5a6e; font-size: 15px; line-height: 1.5; }
+.contacts a { color: #21058f; font-weight: 500; }
+.contacts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.formWrap { min-width: 0; }
+/* When the form is the whole page (Contact), leave room before the footer. */
+.hero:last-child { margin-bottom: 120px; }
+
+@media (max-width: 1199px) {
+  .hero { padding-inline: 40px; }
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .copy { position: static; max-width: 640px; }
+}
+@media (max-width: 760px) {
+  .hero { width: calc(100% - 20px); margin-top: 8px; padding: 124px 16px 24px; border-radius: 20px; }
+  .copy { padding-inline: 4px; }
+  .copy h1 { font-size: clamp(35px, 9.5vw, 49px); letter-spacing: -1.2px; line-height: 1.13; }
+  .copy h1 br { display: none; }
+  .description { font-size: 15px; line-height: 23px; }
+  .contacts { margin-top: 28px; }
+  .contactIcon { width: 44px; height: 44px; }
+  .contactIcon svg { width: 19px; height: 19px; }
+  .contacts strong { font-size: 16px; }
+  .contacts small { font-size: 14px; }
+  .hero:last-child { margin-bottom: 72px; }
+}

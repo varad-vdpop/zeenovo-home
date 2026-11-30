@@ -1,3 +1,4 @@
+import { posts } from "@/content/blog";
 import type { PageContent } from "@/components/blocks/types";
 
 // Pricing, Resources, Company and Trust pages. Copy source: copy-review/02-copy-rewrite.md (Part 4).
@@ -72,35 +73,21 @@ export const companyPages: Record<string, PageContent> = {
   "/blog": {
     meta: { title: "ZeeNovo blog | Canadian pharmacy practice and safety", description: "Practical articles on minor ailments, vaccine clinics, incident reporting, OCP assessments, MedsCheck and compounding for Canadian pharmacies." },
     blocks: [
-      { type: "hero", eyebrow: "Resources", title: "The ZeeNovo blog", description: "Practice, policy and product, for Canadian pharmacy teams." },
       {
-        type: "list", eyebrow: "Articles", title: "Latest articles.",
+        type: "journal", title: "The ZeeNovo blog", description: "Practice, policy and product, for Canadian pharmacy teams.",
         filters: ["All", "Clinical practice", "Patient safety", "Provincial programs", "Pharmacy business", "Product"],
         items: [
-          { tag: "Provincial programs · Coming soon", title: "Ontario's minor ailments program: what to document", text: "The conditions pharmacists can assess, what the record must show and where time is lost.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Patient safety · Coming soon", title: "Incident reporting: the fields that matter", text: "Which fields matter, and how guided steps cut reporting time without losing detail.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Clinical practice · Coming soon", title: "Running a flu clinic week", text: "Slots, walk-in queues, group bookings and second-dose reminders.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Provincial programs · Coming soon", title: "OCP practice assessment: the records to have ready", text: "What assessors look for, and how to check your readiness first.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Patient safety · Coming soon", title: "The ISMP MSSA: scope and frequency", text: "What the Medication Safety Self-Assessment covers, who takes part and how to act on results.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Provincial programs · Coming soon", title: "MedsCheck forms, explained", text: "Which form is used when, and what each needs.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Clinical practice · Coming soon", title: "Cold-chain excursions: what to record and who to tell", text: "The readings, actions and reports a fridge temperature excursion needs.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Pharmacy business · Coming soon", title: "SOPs your team will read", text: "Structure, length and sign-off.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Pharmacy business · Coming soon", title: "Billing PINs for pharmacist services in Ontario", text: "Which PIN applies to each service, visit mode and outcome.", meta: "Read article", href: "/blog/sample-article" },
-          { tag: "Clinical practice · Coming soon", title: "NAPRA non-sterile compounding: what the batch record must show", text: "The entries a non-sterile batch record needs under the NAPRA standards.", meta: "Read article", href: "/blog/sample-article" },
-        ],
-      },
-      ctaDefault,
-    ],
-  },
-  "/blog/sample-article": {
-    meta: { title: "[Article title] | ZeeNovo Blog", description: "Blog post template for review. All text in brackets is placeholder." },
-    blocks: [
-      { type: "hero", eyebrow: "[Category] · [Author name], [Role] · [Date] · [n] min read", title: "[Article title, / under 70 characters]", description: "[One or two sentences that say what the reader will learn.]", primary: { label: "Back to the Blog", href: "/blog" }, secondary: demo },
-      {
-        type: "cards", eyebrow: "Related", title: "More on [Category].", side: "[Author name] is [role] at [organisation].", items: [
-          { title: "[Related article title]", text: "[One-line summary.]", icon: "record", href: "/blog/sample-article" },
-          { title: "[Related article title]", text: "[One-line summary.]", icon: "record", href: "/blog/sample-article" },
-          { title: "[Related article title]", text: "[One-line summary.]", icon: "record", href: "/blog/sample-article" },
+          ...posts.map((post) => ({ tag: post.category, title: post.title, text: post.description, meta: `${post.author} · ${post.date}`, href: `/blog/${post.slug}` })),
+          { tag: "Provincial programs · Coming soon", title: "Ontario's minor ailments program: what to document", text: "The conditions pharmacists can assess, what the record must show and where time is lost." },
+          { tag: "Patient safety · Coming soon", title: "Incident reporting: the fields that matter", text: "Which fields matter, and how guided steps cut reporting time without losing detail." },
+          { tag: "Clinical practice · Coming soon", title: "Running a flu clinic week", text: "Slots, walk-in queues, group bookings and second-dose reminders." },
+          { tag: "Provincial programs · Coming soon", title: "OCP practice assessment: the records to have ready", text: "What assessors look for, and how to check your readiness first." },
+          { tag: "Patient safety · Coming soon", title: "The ISMP MSSA: scope and frequency", text: "What the Medication Safety Self-Assessment covers, who takes part and how to act on results." },
+          { tag: "Provincial programs · Coming soon", title: "MedsCheck forms, explained", text: "Which form is used when, and what each needs." },
+          { tag: "Clinical practice · Coming soon", title: "Cold-chain excursions: what to record and who to tell", text: "The readings, actions and reports a fridge temperature excursion needs." },
+          { tag: "Pharmacy business · Coming soon", title: "SOPs your team will read", text: "Structure, length and sign-off." },
+          { tag: "Pharmacy business · Coming soon", title: "Billing PINs for pharmacist services in Ontario", text: "Which PIN applies to each service, visit mode and outcome." },
+          { tag: "Clinical practice · Coming soon", title: "NAPRA non-sterile compounding: what the batch record must show", text: "The entries a non-sterile batch record needs under the NAPRA standards." },
         ],
       },
       ctaDefault,
@@ -109,9 +96,8 @@ export const companyPages: Record<string, PageContent> = {
   "/resources/case-studies": {
     meta: { title: "ZeeNovo case studies | Ontario pharmacies", description: "How Ontario pharmacies run minor ailments, vaccinations, websites and new-store launches on ZeeNovo." },
     blocks: [
-      { type: "hero", eyebrow: "Case studies", title: "How Ontario pharmacies / run on ZeeNovo.", description: "Each case covers the starting point, what changed in the workflow and the measured result.", primary: demo, secondary: trial },
       {
-        type: "list", eyebrow: "Case studies", title: "Customer stories.",
+        type: "journal", title: "Case studies", description: "How Ontario pharmacies run on ZeeNovo: where each started, what changed and the measured result.",
         items: [
           { tag: "Ontario · Clinical and vaccinations", title: "MapleMeds Pharmacies", text: "Minor ailment and immunization programs on ZeeNovo Clinical, with vaccine autofill and automated dose reminders across stores." },
           { tag: "Ontario · Clinical and website", title: "Oshawa Lakeview Pharmacy", text: "Moved clinical services to ZeeNovo Clinical and launched a ZeeNovo website. Guided assessments, generated documents and fax from the visit." },
@@ -124,9 +110,8 @@ export const companyPages: Record<string, PageContent> = {
   "/resources/guides": {
     meta: { title: "ZeeNovo guides | Setup and program how-tos", description: "Step-by-step guides to set up ZeeNovo, run minor ailment and vaccine services, report incidents, run CQI meetings and launch your website." },
     blocks: [
-      { type: "hero", eyebrow: "Resources", title: "Guides", description: "Step-by-step setup and program guides." },
       {
-        type: "list", eyebrow: "Guides", title: "Set up and run / your programs.",
+        type: "journal", title: "Guides", description: "Step-by-step setup and program guides.",
         filters: ["All", "Getting started", "Clinical", "Assure", "Sites"],
         items: [
           { tag: "Getting started", title: "Set up your pharmacy", text: "Services, team and calendar, in order." },
@@ -150,9 +135,8 @@ export const companyPages: Record<string, PageContent> = {
   "/resources/changelog": {
     meta: { title: "ZeeNovo changelog | Product updates", description: "New features and improvements across ZeeNovo Clinical, Assure, Magistral, Sites and the Patient Portal, newest first." },
     blocks: [
-      { type: "hero", eyebrow: "Resources", title: "Changelog", description: "New features and improvements, newest first." },
       {
-        type: "list", eyebrow: "Product updates", title: "What is new in ZeeNovo.",
+        type: "journal", title: "Changelog", description: "New features and improvements, newest first.",
         filters: ["All", "Clinical", "Assure", "Magistral", "Sites", "Patient Portal"],
         items: [
           { tag: "Clinical · Early access", title: "MedsCheck with Ontario forms filled in", text: "Annual, Follow-up, Diabetes and At Home reviews, with the Ontario forms filled in from what you recorded." },
@@ -168,9 +152,8 @@ export const companyPages: Record<string, PageContent> = {
   "/resources/roadmap": {
     meta: { title: "ZeeNovo roadmap | What we are building next", description: "Features in development for Canadian pharmacies: forms library, fridge log, OAT roster, ZeeNovo Enterprise, ZeeNovo Central and Magistral labels." },
     blocks: [
-      { type: "hero", eyebrow: "Resources", title: "Roadmap", description: "Features in development. Ask us about early access." },
       {
-        type: "list", eyebrow: "In development", title: "What we are / building next.",
+        type: "journal", title: "Roadmap", description: "Features in development. Ask us about early access.",
         items: [
           { tag: "Clinical · Coming soon", title: "Pharmacy forms library", text: "27 national and provincial forms, signed and sent from ZeeNovo." },
           { tag: "Clinical · Coming soon", title: "Fridge log, OAT roster and compliance packs", text: "A fridge temperature log, an opioid agonist therapy (OAT) dosing roster and compliance pack schedules." },
@@ -230,9 +213,8 @@ export const companyPages: Record<string, PageContent> = {
   "/company/contact": {
     meta: { title: "Contact ZeeNovo | Reply within one business day", description: "Contact ZeeNovo about Clinical, Assure, Magistral, your pharmacy website or pharmacy groups. We reply within one business day." },
     blocks: [
-      { type: "hero", eyebrow: "Company", title: "Contact us", description: "We reply within one business day." },
       {
-        type: "form", eyebrow: "Contact", title: "Send us a message.", description: "Tell us about your pharmacy and what you need.",
+        type: "form", hero: true, eyebrow: "Contact", title: "Send us a message.", description: "Tell us about your pharmacy and what you need. We reply within one business day.",
         fields: [
           { kind: "text", label: "Pharmacy name", half: true },
           { kind: "text", label: "Your name", half: true },
@@ -245,23 +227,20 @@ export const companyPages: Record<string, PageContent> = {
         consent: "Do not include patient information. By sending this form, you agree that ZeeNovo may contact you about your enquiry. See our Privacy Policy.",
         submit: "Send Message",
         success: "Thank you. We will reply within one business day.",
-        aside: { title: "Talk to us", lines: ["Email: contact@zeenovo.com", "Hours: Monday to Friday, 9 a.m. to 6 p.m. ET", "Existing customers: use in-app support or email contact@zeenovo.com."] },
+        contacts: [
+          { icon: "mail", title: "Email us", text: "contact@zeenovo.com", href: "mailto:contact@zeenovo.com" },
+          { icon: "clock", title: "Office hours", text: "Monday to Friday, 9 a.m. to 6 p.m. ET" },
+          { icon: "help", title: "Existing customers", text: "Use in-app support, or email contact@zeenovo.com." },
+        ],
       },
     ],
   },
   "/book-a-demo": {
     meta: { title: "Book a ZeeNovo demo | 30 minutes, your services", description: "A 30-minute demo built around your services, your province's billing and forms, and your questions on pricing, setup and data." },
     blocks: [
-      { type: "hero", eyebrow: "Book a demo", title: "A 30-minute demo / of your own workflow.", description: "Bring one service your team runs every week. We walk it through from booking to follow-up, using your province's setup." },
       {
-        type: "cards", eyebrow: "What to expect", title: "Thirty minutes. / Three things covered.", side: "We show only the workflows you would use.", items: [
-          { title: "Your services", text: "The workflows you run today, from booking to follow-up.", icon: "assessment" },
-          { title: "Your province", text: "Services, forms and billing PINs for where you practise.", icon: "province" },
-          { title: "Your questions", text: "Pricing, setup, data handling and switching.", icon: "pharmacist" },
-        ],
-      },
-      {
-        type: "form", eyebrow: "Book a demo", title: "Tell us about / your pharmacy.", description: "We email you within one business day to set a time.",
+        type: "form", hero: true, eyebrow: "Book a demo", title: "A 30-minute demo / of your own workflow.", description: "Bring one service your team runs every week. We walk it through from booking to follow-up, using your province's setup.",
+        formTitle: "Tell us about your pharmacy.", formDescription: "We email you within one business day to set a time.",
         fields: [
           { kind: "text", label: "First name", half: true },
           { kind: "text", label: "Last name", half: true },
@@ -277,6 +256,13 @@ export const companyPages: Record<string, PageContent> = {
         consent: "Do not include patient information.",
         submit: "Book My Demo",
         success: "Thanks. We will email you within one business day to set a time.",
+      },
+      {
+        type: "cards", eyebrow: "What to expect", title: "Thirty minutes. / Three things covered.", side: "We show only the workflows you would use.", items: [
+          { title: "Your services", text: "The workflows you run today, from booking to follow-up.", icon: "assessment" },
+          { title: "Your province", text: "Services, forms and billing PINs for where you practise.", icon: "province" },
+          { title: "Your questions", text: "Pricing, setup, data handling and switching.", icon: "pharmacist" },
+        ],
       },
     ],
   },
@@ -321,9 +307,8 @@ export const companyPages: Record<string, PageContent> = {
   "/trust/privacy-policy": {
     meta: { title: "Privacy Policy | ZeeNovo", description: "What personal information ZeeNovo collects, why, how it is protected and how to contact our Privacy Officer." },
     blocks: [
-      { type: "hero", eyebrow: "Trust and legal", title: "Privacy Policy", description: "What personal information ZeeNovo collects, why, how it is protected and how to contact our Privacy Officer." },
       {
-        type: "legal",
+        type: "document", title: "Privacy Policy", description: "What personal information ZeeNovo collects, why, how it is protected and how to contact our Privacy Officer.",
         intro: "Our privacy policy is being finalised. For a copy, or to reach our Privacy Officer, email contact@zeenovo.com.",
         sections: [{ title: "Contact our Privacy Officer", body: "Email contact@zeenovo.com." }],
       },
@@ -332,9 +317,8 @@ export const companyPages: Record<string, PageContent> = {
   "/trust/terms-and-conditions": {
     meta: { title: "Terms and Conditions | ZeeNovo", description: "The terms that govern use of the ZeeNovo website and services." },
     blocks: [
-      { type: "hero", eyebrow: "Trust and legal", title: "Terms and Conditions", description: "The terms that govern use of the ZeeNovo website and services." },
       {
-        type: "legal",
+        type: "document", title: "Terms and Conditions", description: "The terms that govern use of the ZeeNovo website and services.",
         intro: "Our terms are being finalised. For a copy, email contact@zeenovo.com.",
         sections: [{ title: "Clinical responsibility", body: "The pharmacist remains responsible for all clinical decisions." }],
       },
@@ -343,13 +327,11 @@ export const companyPages: Record<string, PageContent> = {
   "/trust/accessibility": {
     meta: { title: "Accessibility | ZeeNovo", description: "ZeeNovo aims for WCAG 2.1 AA across its website and products. Report a barrier and we respond within five business days." },
     blocks: [
-      { type: "hero", eyebrow: "Trust and legal", title: "Accessibility", description: "Every pharmacy team member and every patient should be able to use ZeeNovo." },
       {
-        type: "legal",
-        intro: "Every pharmacy team member and every patient should be able to use ZeeNovo.",
+        type: "document", title: "Accessibility", description: "Every pharmacy team member and every patient should be able to use ZeeNovo.",
         sections: [
           { title: "Our standard", body: "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, level AA, on our website and products." },
-          { title: "What we do", body: "Keyboard navigation. Text alternatives for images. Sufficient colour contrast. Screen reader support. Reduced-motion settings respected. Voice booking for patients who find forms difficult." },
+          { title: "What we do", list: ["Keyboard navigation.", "Text alternatives for images.", "Sufficient colour contrast.", "Screen reader support.", "Reduced-motion settings respected.", "Voice booking for patients who find forms difficult."] },
           { title: "Feedback", body: "Report a barrier at accessibility@zeenovo.com. We respond within five business days." },
           { title: "Ontario", body: "Ontario organisations can request information in an accessible format under the AODA." },
         ],
@@ -359,10 +341,8 @@ export const companyPages: Record<string, PageContent> = {
   "/trust/data-processing-agreement": {
     meta: { title: "Data Processing Agreement | ZeeNovo", description: "How ZeeNovo processes personal health information on behalf of pharmacies, the data custodians. Request the current agreement." },
     blocks: [
-      { type: "hero", eyebrow: "Trust and legal", title: "Data Processing / Agreement", description: "Pharmacies are the custodians of their patients' health information. ZeeNovo processes it on their behalf." },
       {
-        type: "legal",
-        intro: "Pharmacies are the custodians of their patients' health information. ZeeNovo processes it on their behalf.",
+        type: "document", title: "Data Processing Agreement", description: "Pharmacies are the custodians of their patients' health information. ZeeNovo processes it on their behalf.",
         summary: [
           "The pharmacy controls the data. ZeeNovo processes it only to provide the service.",
           "Patient records are stored in Canada.",
@@ -376,18 +356,24 @@ export const companyPages: Record<string, PageContent> = {
   "/trust/sub-processors": {
     meta: { title: "Sub-processors | ZeeNovo", description: "Third parties that process personal information on ZeeNovo's behalf. Customers are notified before a sub-processor is added." },
     blocks: [
-      { type: "hero", eyebrow: "Trust and legal", title: "Sub-processors", description: "Third parties that process personal information on ZeeNovo's behalf to deliver the service. We tell customers before adding one." },
       {
-        type: "table", eyebrow: "Sub-processors", title: "Sub-processors by service.",
-        columns: ["Service", "Purpose"],
-        rows: [
-          ["Hosting", "Application hosting and storage"],
-          ["Fax delivery", "Fax delivery to physicians"],
-          ["Email delivery", "Reminders and notifications"],
-          ["SMS delivery", "Text message reminders and notifications"],
-          ["Voice booking", "Voice appointment booking"],
+        type: "document", title: "Sub-processors", description: "Third parties that process personal information on ZeeNovo's behalf to deliver the service. We tell customers before adding one.",
+        sections: [
+          {
+            title: "Sub-processors by service",
+            table: {
+              columns: ["Service", "Purpose"],
+              rows: [
+                ["Hosting", "Application hosting and storage"],
+                ["Fax delivery", "Fax delivery to physicians"],
+                ["Email delivery", "Reminders and notifications"],
+                ["SMS delivery", "Text message reminders and notifications"],
+                ["Voice booking", "Voice appointment booking"],
+              ],
+            },
+          },
+          { title: "Current list", body: "For the current list, email contact@zeenovo.com." },
         ],
-        note: "For the current list, email contact@zeenovo.com.",
       },
     ],
   },

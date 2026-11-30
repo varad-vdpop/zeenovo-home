@@ -1,56 +1,60 @@
-import AppScreen, { clinicalNav, clinicalNavBottom } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./MedsCheckRecallPreview.module.css";
 
-// ZeeNovo Clinical's MedsCheck recall queue, redrawn for the Medication Review page's "Bring patients back when
-// they're due" section: due, invited and booked counts, and the patients coming due with where each one stands.
-// Names and dates are sample data.
+// ZeeNovo Clinical's Medication reviews list, redrawn from the product for the Medication Review page's "Bring
+// patients back when they're due" section: the note that due patients are emailed on their due date, search and
+// filters, and each patient's review with its due or appointment date, status and actions. Names and dates are
+// sample data.
 
 const icon = {
-  send: "m21 3-9.5 9.5M21 3l-6.5 18-3-8.5L3 9.5z",
-  due: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2",
-  mail: "M3 5h18v14H3zM3 6l9 7 9-7",
-  booked: "M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm4 11 2 2 4-4",
+  info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 8v5m0-8h.01",
+  search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4-4",
+  chevron: "m6 9 6 6 6-6",
+  plus: "M12 5v14M5 12h14",
+  refresh: "M20 11a8 8 0 0 0-14.7-4M4 4v4h4m-4 5a8 8 0 0 0 14.7 4M20 20v-4h-4",
 } as const;
 
 function Glyph({ name }: { name: keyof typeof icon }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={icon[name]} /></svg>;
 }
 
-const stats = [
-  { label: "Due", value: "4", glyph: "due", tone: "due" },
-  { label: "Invited", value: "6", glyph: "mail", tone: "invited" },
-  { label: "Booked", value: "9", glyph: "booked", tone: "booked" },
-] as const;
-
-const patients = [
-  { name: "Margaret Chen", review: "MedsCheck Annual", due: "Dec 18", status: "Due", note: "Not invited yet", tone: "due" },
-  { name: "Robert Singh", review: "Diabetes Annual", due: "Dec 20", status: "Invited", note: "Email sent Dec 8", tone: "invited" },
-  { name: "Linda Okafor", review: "MedsCheck Follow-up", due: "Dec 22", status: "Booked", note: "Dec 21 · 10:00 am", tone: "booked" },
-  { name: "James Wilson", review: "MedsCheck Annual", due: "Jan 4", status: "Due", note: "Not invited yet", tone: "due" },
-  { name: "Aisha Rahman", review: "Diabetes Education", due: "Jan 9", status: "Invited", note: "Email sent Dec 9", tone: "invited" },
+const reviews = [
+  { initials: "MC", name: "Margaret Chen", dob: "14 Mar 1951", service: "MedsCheck Annual", date: "18 Dec 2026, 10:00 AM", status: "Booked" },
+  { initials: "RS", name: "Robert Singh", dob: "02 Jul 1958", service: "Diabetes Annual", date: "18 Dec 2026, 2:30 PM", status: "Booked" },
+  { initials: "LO", name: "Linda Okafor", dob: "27 Jan 1946", service: "MedsCheck Follow-up", date: "10 Dec 2026, 11:15 AM", status: "Completed" },
+  { initials: "JW", name: "James Wilson", dob: "09 Oct 1949", service: "MedsCheck Annual", date: "04 Jan 2027", status: "Upcoming" },
+  { initials: "AR", name: "Aisha Rahman", dob: "21 May 1963", service: "Diabetes Education", date: "09 Jan 2027", status: "Upcoming" },
+  { initials: "DW", name: "Daniel Wong", dob: "30 Nov 1955", service: "MedsCheck at Home", date: "15 Jan 2027", status: "Upcoming" },
 ] as const;
 
 export default function MedsCheckRecallPreview() {
-  return <AppScreen className={styles.panel} nav={clinicalNav} navBottom={clinicalNavBottom} active="MedsCheck" crumbs={["MedsCheck", "Recall queue"]} initials="AK"
-    label="The MedsCheck recall queue in ZeeNovo Clinical: 4 patients due, 6 invited by email and 9 booked, with the next five patients coming due and their status">
-    <div className={styles.head}>
-      <div><b>Recall queue</b><small>MedsCheck reviews coming due.</small></div>
-      <span className={styles.primary}><Glyph name="send" />Invite all due (4)</span>
-    </div>
+  return <AppScreen className={styles.panel} app="clinicalAdmin" active="Medication reviews" crumbs={["Home", "Medication reviews"]}
+    label="The Medication reviews list in ZeeNovo Clinical: patients in the due-date queue are emailed on their due date, and each patient's review shows as booked, completed or upcoming, with actions to open the appointment or book">
+    <p className={styles.notice}><Glyph name="info" />Patients in the due-date queue are emailed automatically on their review due date. Booked appointments also appear here.</p>
 
-    <div className={styles.stats}>
-      {stats.map((stat) => <span key={stat.label} className={`${styles.stat} ${styles[stat.tone]}`}>
-        <i><Glyph name={stat.glyph} /></i><span><b>{stat.value}</b><small>{stat.label}</small></span>
-      </span>)}
+    <div className={styles.toolbar}>
+      <span className={styles.field}><small>Search</small><span className={`${styles.input} ${styles.search}`}><Glyph name="search" />Search patient or service…</span></span>
+      <span className={styles.field}><small>Status</small><span className={styles.input}>All statuses<Glyph name="chevron" /></span></span>
+      <span className={styles.field}><small>Sort by</small><span className={styles.input}>Date: earliest first<Glyph name="chevron" /></span></span>
+      <span className={styles.buttons}>
+        <span className={styles.iconButton}><Glyph name="refresh" /></span>
+        <span className={styles.outline}><Glyph name="plus" />Add patient to queue</span>
+        <span className={styles.primary}><Glyph name="plus" />Book Medication Review</span>
+      </span>
     </div>
 
     <div className={styles.table}>
-      <div className={styles.tableHead}><span>Patient</span><span>Next review</span><span>Status</span></div>
-      {patients.map((patient) => <div key={patient.name} className={styles.row}>
-        <span><b>{patient.name}</b><small>{patient.review}</small></span>
-        <span className={styles.due}>{patient.due}</span>
-        <span className={styles.state}><i className={styles[patient.tone]}>{patient.status}</i><small>{patient.note}</small></span>
+      <div className={styles.tableHead}><span>Patient</span><span>Service</span><span>Due / appointment date</span><span>Status</span><span>Actions</span></div>
+      {reviews.map((review) => <div key={review.name} className={styles.row}>
+        <span className={styles.patient}><i>{review.initials}</i><span><b>{review.name}</b><small>Date of birth: {review.dob}</small></span></span>
+        <span className={styles.cell}>{review.service}</span>
+        <span className={styles.cell}>{review.date}</span>
+        <span><em className={`${styles.status} ${styles[review.status.toLowerCase()]}`}>{review.status}</em></span>
+        <span className={styles.actions}>{review.status === "Upcoming"
+          ? <><i>Book</i><i>Edit</i><i className={styles.cancel}>Cancel entry</i></>
+          : <i>Open appointment</i>}</span>
       </div>)}
+      <div className={styles.foot}><small>6 matching reviews</small><span>Previous<i>1 of 1</i>Next</span></div>
     </div>
   </AppScreen>;
 }

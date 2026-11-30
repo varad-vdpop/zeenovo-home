@@ -31,3 +31,9 @@ export default function Icon({ name = "arrowUpRight", size = "0.72em", style, ..
     </svg>
   );
 }
+
+// A text link's label and its arrow, each in its own container: the text on the left wraps as it needs to, and the
+// arrow, a proper arrow in a small round badge, stays on the right, level with the first line.
+export function ArrowLabel({ text }: { text: string }) {
+  return <span className="arrow-row"><span className="arrow-row-text">{text}</span><span className="arrow-badge" aria-hidden="true"><Icon size={14} /></span></span>;
+}

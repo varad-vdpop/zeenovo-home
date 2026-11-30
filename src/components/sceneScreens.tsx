@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Avatar, Badge, Bars, Button, Checkbox, Combobox, DatePicker, Field, Glyph, Head, Input, Radios, Rows, Segment, Select, Stat, Switch, styles } from "./SceneUi";
+import { Avatar, Badge, Bars, Button, Checkbox, Combobox, DatePicker, Field, Flag, Glyph, Head, Input, Radios, Rows, Segment, Select, Stat, Suggestion, Switch, styles } from "./SceneUi";
 
 // The screens drawn in SceneBento cards, keyed by feature id (src/content/features.json), with a description of each
 // for screen readers. People, dates, medicines, devices and numbers are sample data.
@@ -73,24 +73,24 @@ const minorScenes: Record<string, ReactNode> = {
   </div>,
 
   customDrug: <div className={styles.panel}>
-    <Field label="Medicine"><Combobox value="Bilastine 20 mg tablet" query="anti" options={["Bilastine 20 mg tablet", "Desloratadine 5 mg tablet", "Fexofenadine 180 mg tablet"]} /></Field>
+    <Field label="Medicine"><Combobox value="Bilastine 20 mg tablet" query="anti" options={["Bilastine 20 mg tablet", "Desloratadine 5 mg tablet", "Fexofenadine 180 mg tablet"]} custom={["Bilastine 20 mg tablet", "Desloratadine 5 mg tablet"]} /></Field>
     <Field label="Directions"><Input value="1 tablet once daily, 1 hour before food" /></Field>
   </div>,
 
   selfCare: <div className={styles.panel}>
-    <p className={styles.panelHead}>Common cold and fever<small>3 selected</small></p>
-    <Checkbox checked label="Rest and drink plenty of fluids" />
-    <Checkbox checked label="Gargle warm salt water for a sore throat" />
-    <Checkbox checked label="Use a humidifier or steam to ease congestion" />
-    <Checkbox label="Check your temperature morning and evening" />
+    <p className={styles.panelHead}>Common cold and fever<small>Suggested self-care</small></p>
+    <Suggestion label="Rest and drink plenty of fluids" />
+    <Suggestion label="Gargle warm salt water for a sore throat" />
+    <Suggestion label="Use a humidifier or steam to ease congestion" />
+    <Suggestion label="Check your temperature morning and evening" />
   </div>,
 
   healthFlags: <div className={styles.panel}>
-    <p className={styles.panelHead}>Health flags<small>2 on the record</small></p>
-    <Switch flag="pregnant" label="Pregnant" />
-    <Switch flag="breastfeeding" on label="Breastfeeding" />
-    <Switch flag="allergic" on label="Allergic to medicine" detail="Penicillin" />
-    <Switch flag="immunocompromised" label="Immunocompromised" />
+    <p className={styles.panelHead}>Health flags<small>Shown on the record</small></p>
+    <Flag flag="pregnant" label="Pregnant" />
+    <Flag flag="breastfeeding" label="Breastfeeding" />
+    <Flag flag="allergic" label="Allergic to medicine" detail="Penicillin" />
+    <Flag flag="immunocompromised" label="Immunocompromised" />
   </div>,
 
   autoFollowup: <div className={styles.panel}>
@@ -104,9 +104,9 @@ const minorScenes: Record<string, ReactNode> = {
 
 const portalLabels: Record<string, string> = {
   medicineSig: "Choosing saved directions for allergic rhinitis",
-  customDrug: "Searching for a medicine and choosing it from the list, then entering directions",
-  selfCare: "Choosing self-care measures for a common cold and fever",
-  healthFlags: "Health flags on the patient's record: breastfeeding and a penicillin allergy",
+  customDrug: "Searching for a medicine, with two of the pharmacy's own custom medicines in the list, then entering directions",
+  selfCare: "Self-care suggested for a common cold and fever",
+  healthFlags: "Health flags shown on a patient's record: pregnant, breastfeeding, a penicillin allergy and immunocompromised",
   autoFollowup: "Automatic follow-up three days after the visit, with up to three attempts",
   patientLogins: "Secure sign-in with email, password and a one-time code",
   manageAppointments: "Rescheduling a flu vaccine to Wednesday, December 9 at 10:15 am on a calendar",
@@ -157,18 +157,18 @@ const vaccinationScenes: Record<string, ReactNode> = {
   </div>,
 
   groupBooking: <div className={styles.panel}>
-    <Head title="Group booking · Flu vaccine" note="Sat, Dec 12 · 10:30 am" />
+    <Head title="Group booking · Flu vaccine" note="3 people" />
     <Rows rows={[
-      { title: "Maria Lopez", detail: "Own record", lead: <Avatar initials="ML" /> },
-      { title: "Daniel Lopez", detail: "Own record", lead: <Avatar initials="DL" /> },
-      { title: "Sofia Lopez, 9", detail: "Own record", lead: <Avatar initials="SL" /> },
+      { title: "Maria Lopez", detail: "Sat, Dec 12 · 10:30 am", lead: <Avatar initials="ML" /> },
+      { title: "Daniel Lopez", detail: "Sat, Dec 12 · 11:15 am", lead: <Avatar initials="DL" /> },
+      { title: "Sofia Lopez, 9", detail: "Mon, Dec 14 · 4:00 pm", lead: <Avatar initials="SL" /> },
     ]} />
     <span className={styles.buttonRow}><Button outline><Glyph name="plus" />Add person</Button></span>
   </div>,
 
   walkIn: <div className={styles.panel}>
-    <Head title="Walk-in · Ahmed Khan" note="2:10 pm" />
-    <Field label="When"><Segment options={["See now", "Book for later"]} value="See now" /></Field>
+    <Head title="Ahmed Khan" note="2:10 pm" />
+    <Field label="When"><Segment options={["Walk-in", "Book for later"]} value="Walk-in" /></Field>
     <Field label="Service"><Select value="Flu vaccine" /></Field>
     <span className={styles.muted2}>Added to today's calendar, beside online bookings.</span>
   </div>,
@@ -176,17 +176,29 @@ const vaccinationScenes: Record<string, ReactNode> = {
 
 // Dose reminders ("More completed dose series")
 const reminderScenes: Record<string, ReactNode> = {
-  doseReminders: <div className={styles.panel}>
-    <span className={styles.mailHead}>
-      <span className={styles.mailFrom}><span className={styles.brandMark}>N</span><span><b>Northfield Pharmacy</b><small>To priya.shah@email.com</small></span></span>
-      <small>Feb 1, 9:00 am</small>
-    </span>
-    <span className={styles.mailBody}>
-      <b>Your second Shingrix dose is due</b>
-      <p>Hi Priya, your second dose of Shingrix is due from Monday, February 15. Book a time that suits you, or let us know if you've had it somewhere else.</p>
-      <span className={styles.mailFacts}><span><small>Vaccine</small>Shingrix · Dose 2 of 2</span><span><small>Due from</small>Mon, Feb 15</span></span>
-      <span className={styles.buttonRow} style={{ justifyContent: "flex-start" }}><Button>Book dose 2</Button><Button outline>I've had this dose</Button></span>
-    </span>
+  // The dose reminder email patients receive, as ZeeNovo sends it. It runs off the card's bottom edge.
+  doseReminders: <div className={styles.rmailStage}>
+    <div className={styles.rmail}>
+      <span className={styles.rmailTop}>
+        <span className={styles.rmailLogo}><Image src="/assets/zeenovo-navbar-logo.svg" alt="" width={143} height={45} /></span>
+        <small>Clinical appointments,<br />handled.</small>
+      </span>
+      <span className={styles.rmailBody}>
+        <i className={styles.rmailTag}>Reminder</i>
+        <b className={styles.rmailTitle}>Time for your next dose</b>
+        <p>Hi Priya Shah,</p>
+        <p>This is a friendly reminder from <b>Northfield Pharmacy</b> about your upcoming dose.</p>
+        <span className={styles.rmailDose}>
+          <i>Your dose</i>
+          <span><small>Service</small><b>Shingrix · Dose 2 of 2</b></span>
+        </span>
+        <span className={styles.rmailActions}>
+          <span className={styles.rmailPrimary}>Book appointment</span>
+          <span className={styles.rmailSecondary}>I already received this dose</span>
+        </span>
+        <p className={styles.rmailNote}>Follow your prescribed schedule and contact Northfield Pharmacy with any questions about your medication.</p>
+      </span>
+    </div>
   </div>,
 
   reminderBookingLink: <div className={`${styles.panel} ${styles.narrow}`}>
@@ -291,8 +303,16 @@ const appointmentScenes: Record<string, ReactNode> = {
   </div>,
 
   familyDoctor: <div className={styles.panel}>
-    <Field label="Family physician"><Combobox value="Dr. Daniel Reyes" query="Reyes" options={["Dr. Daniel Reyes", "Dr. Ana Reyes-Moore"]} /></Field>
-    <Checkbox checked label="Save for future visits and faxes" />
+    <span className={styles.fpHead}><b>Family physician</b><span>Patient doesn&apos;t have a family physician</span></span>
+    <span className={styles.fpSearch}><Select value="Name" /><Input lead="search" value="Daniel Reyes" /></span>
+    <span className={styles.fpGrid}>
+      <Field label="First name*"><span className={`${styles.input} ${styles.filled}`}>Daniel</span></Field>
+      <Field label="Last name*"><span className={`${styles.input} ${styles.filled}`}>Reyes</span></Field>
+      <Field label="Registration No*"><span className={`${styles.input} ${styles.filled}`}>84512</span></Field>
+      <Field label="City"><span className={`${styles.input} ${styles.filled}`}>London</span></Field>
+      <Field label="Phone*"><span className={`${styles.input} ${styles.filled}`}><i className={styles.dial}>+1</i>(519) 555-0186</span></Field>
+      <Field label="Fax*"><span className={`${styles.input} ${styles.filled}`}><i className={styles.dial}>+1</i>(519) 555-0193</span></Field>
+    </span>
   </div>,
 
   preVisitQuestionnaire: <div className={styles.panel}>
@@ -533,9 +553,9 @@ const moreLabels: Record<string, string> = {
   vaccineAutofill: "Saved vaccine preferences for the season: vaccine, lot and expiry fill in on every visit",
   vaccineEditVisit: "Changing the injection site for one visit without changing the saved preference",
   injections: "A three-dose vitamin B12 injection series: one given, one booked, one rebooking link scheduled",
-  groupBooking: "One group booking for three family members, each with their own record",
-  walkIn: "A walk-in seen now and added to today's calendar",
-  doseReminders: "A reminder email for a second Shingrix dose with a booking button",
+  groupBooking: "One group booking for three family members, each at their own time and with their own record",
+  walkIn: "Ahmed Khan as a walk-in at 2:10 pm, added to today's calendar",
+  doseReminders: "ZeeNovo's dose reminder email from Northfield Pharmacy: time for the second Shingrix dose, with buttons to book an appointment or say the dose was already received",
   reminderBookingLink: "Choosing a time for the next dose from the reminder",
   doseElsewhere: "A patient reporting the dose was given at another clinic",
   reminderHistory: "Reminders sent to a patient, each with its status",
@@ -545,10 +565,10 @@ const moreLabels: Record<string, string> = {
   poctPhysicianReport: "A physician report faxed from the test result",
   poctPatientReport: "The result email the patient receives: fasting blood glucose of 6.8 mmol/L, within the 4.0 to 7.0 target range",
   csvImport: "A CSV export of 2,418 patients uploaded successfully, with its columns matched to ZeeNovo and ready to import",
-  familyDoctor: "Finding the family physician by name and saving them for future visits",
+  familyDoctor: "Looking up the family physician by name: their name, registration number, city, phone and fax filled in",
   preVisitQuestionnaire: "A patient answering intake questions before the visit",
   readyForPharmacist: "Intake complete and the visit marked ready for the pharmacist",
-  voiceBooking: "A spoken request matched to a flu vaccine and booked for Saturday morning",
+  voiceBooking: "A patient booking an appointment by speaking on the ZeeNovo booking screen of their phone",
   trendDashboards: "The number of incidents by month from July to September",
   contributingFactors: "The contributing factors that come up most often",
   discovery: "Incident discovery by patient, pharmacist and nurse",

@@ -137,12 +137,12 @@ export const productPages: Record<string, PageContent> = {
         { title: "Renewal", text: "Tracked through to completion.", icon: "steps" },
         { title: "Transfer", text: "Incoming transfers in the same queue.", icon: "assessment" },
       ] },
-      { type: "features", variant: "workflow", eyebrow: "Request status", title: "Status on / every request.", description: "Every request carries a status from the moment it arrives.", art: "appointmentProfile", artAlt: "Patient profile in ZeeNovo", rows: [
+      { type: "features", variant: "workflow", eyebrow: "Request status", title: "Status on / every request.", description: "Every request carries a status from the moment it arrives.", art: "appointmentProfile", ui: "rxQueue", artAlt: "Prescription requests in one queue, each with its status", rows: [
         { title: "One queue", text: "Website and portal requests arrive in the same place.", icon: "steps" },
         { title: "Clear status", text: "Patients and staff see where each request stands.", icon: "progress" },
         { title: "Patients informed", text: "Portal users see their request status without calling.", icon: "assessment" },
       ] },
-      { type: "features", variant: "followup", eyebrow: "Injections", title: "Injection schedules / that keep themselves.", description: "Medicine injections are part of the Vaccinations and injections module, with screening, a full record and dose reminders.", art: "doseReminders", artAlt: "Dose reminders for two patients", rows: [
+      { type: "features", variant: "followup", eyebrow: "Injections", title: "Injection schedules / that keep themselves.", description: "Medicine injections are part of the Vaccinations and injections module, with screening, a full record and dose reminders.", art: "doseReminders", ui: "injectionSeries", artAlt: "A patient's injection series with each dose's status and its record", rows: [
         { title: "Booked like any service", text: "Injection appointments on the same calendar, with group booking.", icon: "plan" },
         { title: "Complete record", text: "DIN, lot, expiry, route and site on every injection.", icon: "outcomes" },
         { title: "Dose reminders", text: "An email with a link to book the next dose.", icon: "progress" },
@@ -161,7 +161,7 @@ export const productPages: Record<string, PageContent> = {
         { title: "Visit modes", text: "In person, phone or virtual.", icon: "globe" },
         { title: "Group bookings", text: "Families and clinics in one appointment.", icon: "pharmacist" },
       ] },
-      { type: "features", variant: "workflow", eyebrow: "Service control", title: "Control what / patients can book.", description: "Turn services on or off, collect a waitlist when a service is full and share a link for each one.", art: "appointmentProfile", artAlt: "A patient's upcoming appointments and waitlist entries", ui: "appointments", rows: [
+      { type: "features", variant: "workflow", eyebrow: "Service control", title: "Control what / patients can book.", description: "Turn services on or off, collect a waitlist when a service is full and share a link for each one.", art: "appointmentProfile", artAlt: "A service's booking link, waitlist and website settings", ui: "serviceDetail", rows: [
         { title: "Service on/off", text: "Turn online booking on or off per service.", icon: "safeguards" },
         { title: "Waitlist", text: "Full services collect a waitlist with a booking link.", icon: "plan" },
         { title: "Booking links and daily digest", text: "A direct link per service, and an email summary of upcoming appointments.", icon: "steps" },
@@ -279,7 +279,7 @@ export const productPages: Record<string, PageContent> = {
     blocks: [
       { type: "hero", eyebrow: "ZeeNovo Assure", title: "See the pattern / before it repeats.", description: "Incident trends by medication, process stage, contributing factor and discovery. The chart and the case sit in the same CQI discussion.", primary: assureDemo, secondary: trial, person: "independentPharmacist", extras: ["timer"] },
       {"type": "featureIndex", "eyebrow": "Analytics", "title": "What the dashboard / shows you.", "side": "Dashboards update as reports come in.", "groups": [{"title": "Analytics", "ids": ["trendDashboards", "contributingFactors", "discovery", "patientDemographics", "complianceDashboard"]}], "art": "analyticsChart", "artAlt": "Incident analytics chart", "wording": {"trendDashboards": "Incidents and near misses by degree of harm, medication and process stage.", "contributingFactors": "The human, system and environmental factors that keep repeating."}},
-      { type: "features", variant: "workflow", eyebrow: "What you can see", title: "Filter to the / cause, not the noise.", description: "Filter by degree of harm, medication, process stage, contributing factor and discovery.", art: "complianceList", artAlt: "Incident analytics categories", ui: "assureFilters", rows: [
+      { type: "features", variant: "workflow", eyebrow: "What you can see", title: "Filter to the / cause, not the noise.", description: "Filter by degree of harm, medication, process stage, contributing factor and discovery.", art: "complianceList", artAlt: "The Assure analytics dashboard", ui: "assureFilters", rows: [
         { title: "Incidents and near misses", text: "By degree of harm, medication and stage.", icon: "progress" },
         { title: "Repeating factors", text: "The contributing factors that keep appearing.", icon: "outcomes" },
         { title: "Follow-through", text: "Corrective actions and CQI follow-ups, open or complete.", icon: "plan" },

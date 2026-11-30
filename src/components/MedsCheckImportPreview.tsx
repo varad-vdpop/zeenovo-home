@@ -1,4 +1,4 @@
-import AppScreen, { clinicalNav, clinicalNavBottom } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./MedsCheckImportPreview.module.css";
 
 // ZeeNovo Clinical's MedsCheck review at its medication history step, for the Integrations page's "Data in" section:
@@ -28,7 +28,7 @@ const medicines = [
 const results = [["Ramipril 5 mg", "Capsule · oral"], ["Ramipril 10 mg", "Capsule · oral"], ["Ramipril 2.5 mg", "Capsule · oral"]] as const;
 
 export default function MedsCheckImportPreview() {
-  return <AppScreen className={styles.panel} nav={clinicalNav} navBottom={clinicalNavBottom} active="Patients" crumbs={["Patients", "Margaret Chen", "MedsCheck Annual"]} initials="AK"
+  return <AppScreen className={styles.panel} app="clinical" active="Patients" crumbs={["Home", "Patients", "Margaret Chen", "MedsCheck Annual"]}
     label="A MedsCheck review in ZeeNovo Clinical at the medication history step: a Kroll medication history PDF imported with four medicines, each matched to Health Canada's Drug Product Database, and the database search beside it">
     <div className={styles.head}>
       <div><b>MedsCheck Annual</b><small>Margaret Chen · DOB 1951-03-14</small></div>

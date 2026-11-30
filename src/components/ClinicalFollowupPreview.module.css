@@ -1,23 +1,9 @@
-/* Drawn on a 560-unit grid (--u is one unit) inside the glass frame used by the site's other product panels. */
-.frame {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid rgb(255 255 255 / 70%);
-  border-radius: 26px;
-  background: linear-gradient(118.478deg, rgb(255 255 255 / 47%), rgb(255 255 255 / 0%) 110.84%);
-  container-type: inline-size;
-}
-.panel {
-  --u: calc(100cqw / 560);
-  padding: calc(var(--u) * 20);
-  border-radius: calc(var(--u) * 16);
-  background: #fff;
-  color: #16133a;
-  font-family: var(--font-manrope), Arial, sans-serif;
-  text-align: left;
-}
+/* The app shell is drawn on a 700-unit grid (--u is one unit); the follow-ups panel inside it is the original design.
+   Narrow frames switch to a 400-unit grid without the sidebar. */
+.screen { --u: calc(100cqw / 700); }
+
+.panel { padding: calc(var(--u) * 18); border: 1px solid #ececf3; border-radius: calc(var(--u) * 14); background: #fff; }
 .panel p { margin: 0; }
-.panel svg { width: calc(var(--u) * 12); height: calc(var(--u) * 12); flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 .header { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 12); padding-bottom: calc(var(--u) * 14); border-bottom: 1px solid #f0f0f4; }
 .panel .title { font-size: calc(var(--u) * 16); font-weight: 700; letter-spacing: -0.01em; }
@@ -47,7 +33,3 @@
 .pending p { display: flex; align-items: center; gap: calc(var(--u) * 6); color: #52525b; font-size: calc(var(--u) * 10.5); }
 
 /* Narrow frames use a smaller grid so the type stays legible; the panel grows taller instead. */
-@container (max-width: 480px) {
-  .panel { --u: calc(100cqw / 400); }
-  .pending { flex-direction: column; align-items: flex-start; }
-}

@@ -73,7 +73,7 @@ export type FeaturesBlock = {
   /** Live product UI in the art panel instead of `art`. "sites" = the pharmacy website from the home Sites card.
       "followup" = the follow-ups screen from the Clinical page (ClinicalFollowupPreview).
       "appointments" = the Patient Portal appointments screen (AppointmentsPreview). */
-  ui?: "sites" | "followup" | "appointments" | "physician" | "recall" | "assureFilters" | "staffCompetency" | "clinicalFax" | "sopUpdate" | "medsImport" | "patientProfile" | "networkPrivacy";
+  ui?: "sites" | "followup" | "appointments" | "physician" | "recall" | "assureFilters" | "staffCompetency" | "clinicalFax" | "sopUpdate" | "medsImport" | "patientProfile" | "networkPrivacy" | "rxQueue" | "injectionSeries" | "serviceDetail";
   /** "workflow" only: the purple art panel on the left and the copy on the right. */
   reverse?: boolean;
 };
@@ -145,13 +145,29 @@ export type FormBlock = {
   consent?: string;
   submit: string;
   success: string;
-  aside?: { title: string; lines: string[] };
+  /** Contact details under the description, each with an icon and a title. */
+  contacts?: { icon: "mail" | "clock" | "help"; title: string; text: string; href?: string }[];
+  /** Opens the page: the header panel and its line artwork, the copy on the left and the form on the right. */
+  hero?: boolean;
+  /** The form card's own title and description. */
+  formTitle?: string;
+  formDescription?: string;
 };
 export type FormField =
   | { kind: "text" | "email" | "tel"; label: string; optional?: boolean; half?: boolean }
   | { kind: "select"; label: string; options: string[]; half?: boolean }
   | { kind: "checks"; label: string; options: string[] }
   | { kind: "textarea"; label: string; optional?: boolean };
+
+/** Index page for the blog, guides, case studies, roadmap and changelog (JournalIndex). */
+export type JournalBlock = {
+  type: "journal";
+  title: string;
+  description: string;
+  filters?: string[];
+  items: { tag: string; title: string; text: string; meta?: string; href?: string }[];
+  empty?: string;
+};
 
 export type ListBlock = {
   type: "list";
@@ -168,6 +184,18 @@ export type LegalBlock = {
   intro: string;
   summary?: string[];
   sections: { title: string; body?: string }[];
+  note?: string;
+};
+
+/** Privacy, terms, accessibility, DPA and sub-processors, laid out like a blog post (components/article/DocumentView). */
+export type DocumentBlock = {
+  type: "document";
+  title: string;
+  description: string;
+  updated?: string;
+  intro?: string;
+  summary?: string[];
+  sections: { title: string; body?: string; list?: string[]; table?: { columns: string[]; rows: string[][] } }[];
   note?: string;
 };
 
@@ -195,6 +223,8 @@ export type FeatureIndexBlock = {
   groups: { title: string; text?: string; ids: string[] }[];
   /** Several groups: show them as two lists of equal size, the second mirrored (panel on the left). */
   split?: boolean;
+  /** With `split`: a heading of its own for the second list. */
+  second?: { eyebrow: string; title: Heading; side?: string };
   /** Description to show instead of the catalogue text, by feature id, when the page speaks to a different
       audience (for example the Patients page says "your"). */
   wording?: Record<string, string>;
@@ -202,7 +232,7 @@ export type FeatureIndexBlock = {
 
 export type Block =
   | HeroBlock | SolutionHeroBlock | CardsBlock | RealityBlock | FeaturesBlock | TwoCardBlock | WaveBlock | StepsBlock
-  | ProductsGridBlock | CtaBlock | CalloutBlock | FaqBlock | PricingBlock | FactsBlock | FormBlock | ListBlock | LegalBlock | TableBlock | VersusBlock | EvidenceBlock | CompareBlock | RoiBlock | FeatureIndexBlock;
+  | ProductsGridBlock | CtaBlock | CalloutBlock | FaqBlock | PricingBlock | FactsBlock | FormBlock | ListBlock | JournalBlock | DocumentBlock | LegalBlock | TableBlock | VersusBlock | EvidenceBlock | CompareBlock | RoiBlock | FeatureIndexBlock;
 
 export type PageContent = {
   meta: { title: string; description: string };

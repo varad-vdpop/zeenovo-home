@@ -29,6 +29,7 @@ export const icon = {
   mic: "M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-6 9a6 6 0 0 0 12 0M12 18v3",
   eyeOff: "M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3.2 3.8M6.6 6.6C4.3 8.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4.2-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2",
   printer: "M7 8V3h10v5M6 17H4V9h16v8h-2M7 14h10v7H7z",
+  bulb: "M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z",
 } as const;
 
 export function Glyph({ name }: { name: keyof typeof icon }) {
@@ -52,13 +53,15 @@ export function Select({ value, options, open = false }: { value: string; option
     </span>}
   </span>;
 }
-export function Combobox({ value, query, options }: { value: string; query: string; options: string[] }) {
+/** `custom` names the options the pharmacy added itself; each gets a Custom pill. */
+export function Combobox({ value, query, options, custom = [] }: { value: string; query: string; options: string[]; custom?: string[] }) {
+  const name = (option: string) => <span className={styles.optionName}>{option}{custom.includes(option) && <em className={styles.customTag}>Custom</em>}</span>;
   return <span className={styles.selectWrap}>
-    <span className={`${styles.input} ${styles.select} ${styles.focused}`}>{value}<Glyph name="chevron" /></span>
+    <span className={`${styles.input} ${styles.select} ${styles.focused}`}>{name(value)}<Glyph name="chevron" /></span>
     <span className={styles.list}>
       <span className={styles.search}><Glyph name="search" />{query}<b /></span>
       {options.map((option) => <span key={option} className={`${styles.option} ${option === value ? styles.selected : ""}`}>
-        {option}{option === value && <Glyph name="check" />}
+        {name(option)}{option === value && <Glyph name="check" />}
       </span>)}
     </span>
   </span>;
@@ -68,6 +71,19 @@ export function Button({ children, outline = false }: { children: ReactNode; out
 }
 export function Checkbox({ label, checked = false }: { label: string; checked?: boolean }) {
   return <span className={`${styles.checkRow} ${checked ? styles.checkOn : ""}`}><i>{checked && <Glyph name="check" />}</i>{label}</span>;
+}
+/** A suggestion the app offers, shown for the pharmacist to read: nothing to tick. */
+export function Suggestion({ label }: { label: string }) {
+  return <span className={styles.suggestRow}><i><Glyph name="bulb" /></i>{label}</span>;
+}
+/** A health flag on the patient's record: its icon and name, with an optional detail. */
+export function Flag({ label, detail, flag }: { label: string; detail?: string; flag: "pregnant" | "breastfeeding" | "allergic" | "immunocompromised" }) {
+  return <span className={`${styles.switchRow} ${styles.flagRow}`}>
+    <span className={styles.switchLabel}>
+      <span className={`${styles.flagIcon} ${styles[flag]}`}><Image src={`/assets/clinical/hero-flag-${flag}.svg`} alt="" width={14} height={14} /></span>
+      {label}{detail && <small>{detail}</small>}
+    </span>
+  </span>;
 }
 export function Switch({ label, on = false, detail, flag }: { label: string; on?: boolean; detail?: string; flag?: "pregnant" | "breastfeeding" | "allergic" | "immunocompromised" }) {
   return <span className={styles.switchRow}>

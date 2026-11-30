@@ -54,15 +54,10 @@
 .notes li { padding: calc(var(--u) * 8) calc(var(--u) * 10); border-left: calc(var(--u) * 2.5) solid #b4abf0; border-radius: calc(var(--u) * 4); background: #f6f5ff; color: #3f3f46; font-size: calc(var(--u) * 10); line-height: 1.45; }
 .notesFoot { color: #71717a; font-size: calc(var(--u) * 9.5); }
 
-@container (max-width: 720px) {
-  .panel { --u: calc(100cqw / 640); }
-  .body { grid-template-columns: calc(var(--u) * 150) minmax(0, 1fr); }
-  .notes { display: none; }
-}
-@container (max-width: 460px) {
-  .panel { --u: calc(100cqw / 380); }
-  .summary { grid-template-columns: 1fr 1fr; }
-  .summary > div:last-child { display: none; }
-  .body { grid-template-columns: minmax(0, 1fr); }
-  .steps { display: none; }
+@media (min-width: 761px) {
+  @container (max-width: 720px) {
+    .panel { --u: calc(100cqw / 640); }
+    .body { grid-template-columns: calc(var(--u) * 150) minmax(0, 1fr); }
+    .notes { display: none; }
+  }
 }

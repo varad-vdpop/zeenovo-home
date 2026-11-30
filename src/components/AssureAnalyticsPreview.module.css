@@ -43,16 +43,10 @@
 .lavender { background: #c9cff7; }
 .note { color: #52525b; font-size: calc(var(--u) * 9.5); text-align: center; }
 
-@container (max-width: 720px) {
-  .panel { --u: calc(100cqw / 640); }
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stats > .stat:nth-child(n + 4) { display: none; }
-}
-@container (max-width: 460px) {
-  .panel { --u: calc(100cqw / 380); }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stats > .stat:nth-child(n + 3) { display: none; }
-  .segment i:not(.segmentOn) { display: none; }
-  .row3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .row3 > .card:last-child { display: none; }
+@media (min-width: 761px) {
+  @container (max-width: 720px) {
+    .panel { --u: calc(100cqw / 640); }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stats > .stat:nth-child(n + 4) { display: none; }
+  }
 }

@@ -206,7 +206,7 @@
 .reality {
   width: min(calc(100% - 34px), 1406px);
   margin: 70px auto 0;
-  padding: 80px 60px 92px;
+  padding: 72px 60px 72px;
   border-radius: 28px;
   background: #37288f;
   color: #fff;
@@ -252,12 +252,12 @@
   align-items: start;
   gap: 24px;
   width: min(100%, 1010px);
-  margin: 58px auto 0;
+  margin: 48px auto 0;
 }
 
+/* Each card is as tall as its words; the middle card sits lower and the last one higher, as before. */
 .realityCard {
-  min-height: 280px;
-  padding: 24px 26px 28px;
+  padding: 24px 26px 26px;
   border: 1px solid rgb(255 255 255 / 34%);
   border-radius: 24px;
   background: #eceefe;
@@ -265,12 +265,12 @@
   color: #111014;
 }
 
-.realityCard:nth-child(2) { margin-top: 58px; background: #fee4ca; }
+.realityCard:nth-child(2) { margin-top: 48px; background: #fee4ca; }
 .realityCard:nth-child(3) { margin-top: -16px; background: #d9f5f2; }
-.realityCard small { display: block; color: var(--purple); font-size: 10px; font-weight: 750; }
-.realityCard > span { display: block; height: 68px; color: #3d2ea8; font-family: Georgia, serif; font-size: 94px; font-weight: 700; line-height: 1; }
-.realityCard h3 { margin-top: 12px; font-size: 22px; letter-spacing: -.035em; line-height: 1.14; }
-.realityCard p { margin-top: 9px; color: rgb(22 19 58 / 58%); font: 400 13px/1.48 var(--font-manrope), Arial, sans-serif; }
+.realityCard small { display: block; color: var(--purple); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.realityCard > span { display: block; height: 46px; margin-top: 6px; color: #3d2ea8; font-family: Georgia, serif; font-size: 66px; font-weight: 700; line-height: 1; }
+.realityCard h3 { margin-top: 10px; color: #16133a; font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; text-wrap: balance; }
+.realityCard p { margin-top: 10px; color: rgb(22 19 58 / 72%); font: 400 15px/1.55 var(--font-manrope), Arial, sans-serif; text-wrap: pretty; }
 
 .motionReady .realityCard[data-visible="true"]:hover {
   border-color: rgb(255 255 255 / 60%);
@@ -420,7 +420,7 @@
   .heroSignal { top: 172px; right: 28px; width: 280px; }
   .ontarioMapFrame { top: 248px; right: 38px; width: 310px; }
   .realityGrid { gap: 16px; }
-  .realityCard { min-height: 305px; padding-inline: 20px; }
+  .realityCard { padding-inline: 20px; }
   .programCardsViewport { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 670px; margin-inline: auto; }
   .programCard:nth-child(even) { margin-top: 42px; }
   .programCard:nth-child(3) { margin-top: -8px; }
@@ -451,8 +451,8 @@
   .realityCard,
   .realityCard:nth-child(2),
   .realityCard:nth-child(3) { min-height: 0; margin-top: 0; padding: 22px; }
-  .realityCard > span { height: 53px; font-size: 74px; }
-  .realityCard h3 { margin-top: 7px; font-size: 21px; }
+  .realityCard > span { height: 42px; font-size: 60px; }
+  .realityCard h3 { margin-top: 8px; font-size: 19px; }
 
   .program { width: calc(100% - 40px); margin-top: 74px; padding-bottom: 0; }
   .splitHeading h2 br { display: none; }

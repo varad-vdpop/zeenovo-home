@@ -171,16 +171,16 @@
 /* Bottom edge lines up with the Dose Reminders panel in the card beside it. */
 .flowPreview { position: absolute; right: 32px; bottom: 44px; left: 32px; }
 
-.followup { height: 646px; margin-top: 11px; background: linear-gradient(to right, #b0e2eb 50%, #f1feff 50%); }
+.followup { height: 646px; margin-top: 96px; background: linear-gradient(to right, #b0e2eb 50%, #f1feff 50%); }
 .followupInner { position: relative; display: grid; width: min(100%, 1440px); height: 100%; grid-template-columns: 1fr 1fr; margin-inline: auto; }
 .followupVisual { position: relative; display: flex; align-items: center; justify-content: center; background: #b0e2eb; }
-.followupPreview { width: min(600px, 86%); }
+.followupPreview { width: min(780px, calc(100% - 48px)); padding: 12px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 26px; background: linear-gradient(118.478deg, rgb(255 255 255 / 47%), rgb(255 255 255 / 0%) 110.84%); backdrop-filter: blur(14.582px); }
 .followupCopy { padding: 79px 50px 0 75px; }
 .followupCopy h2 { margin-top: 24px; }
 .followupFeatures { gap: 22px; margin-top: 37px; }
 .followup .featureIcon { background: #cceff3; }
 
-.connected { position: relative; height: 525px; margin-top: 57px; overflow: hidden; color: #fff; background: #4035a1; }
+.connected { position: relative; height: 525px; margin-top: 96px; overflow: hidden; color: #fff; background: #4035a1; }
 .connectedWave { position: absolute; top: 0; right: 0; width: 745px; height: 525px; max-width: none; pointer-events: none; }
 .connected .sectionInner { position: relative; padding-top: 60px; }
 .connected .eyebrow { color: #fff; }
@@ -328,10 +328,10 @@
   .followup { height: auto; margin-top: 0; background: #b0e2eb; }
   .followupInner { display: flex; flex-direction: column; }
   .followupVisual { min-height: 350px; padding: 35px 20px; }
-  .followupPreview { width: 100%; max-width: 560px; }
+  .followupPreview { width: 100%; max-width: none; padding: 8px; border-radius: 18px; }
   .followupCopy { padding: 58px 20px 65px; background: #f1feff; }
 
-  .connected { height: auto; min-height: 600px; margin-top: 50px; }
+  .connected { height: auto; min-height: 600px; margin-top: 64px; }
   .connectedWave { right: -280px; opacity: .7; }
   .connected .sectionInner { padding-top: 57px; padding-bottom: 66px; }
   .connected h2 { margin-top: 16px; font-size: clamp(28px, 7.8vw, 37px); line-height: 1.2; }

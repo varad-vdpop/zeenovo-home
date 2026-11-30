@@ -17,7 +17,7 @@ import { HeroMenuPreview, HeroRevenuePreview } from "@/components/HeroVisuals";
 import { PoctScene, FormsScene } from "@/components/ServiceScenes";
 import { AssignSopScene, TeamAssessmentScene, SafetyScoreScene } from "@/components/AssureProgramScenes";
 import { TreatmentPreview, AppointmentPreview, PatientFlagsPreview, ReportingTimerPreview, AnalyticsPreview, NationalReportingPreview } from "@/components/ProductUiPreviews";
-import Icon from "@/components/Icon";
+import Icon, { ArrowLabel } from "@/components/Icon";
 
 function Arrow({ light = false }: { light?: boolean }) {
   return <span data-cta-icon aria-hidden="true" className={light ? "arrow arrow-light" : "arrow"}><Icon /></span>;
@@ -172,7 +172,7 @@ const services = [
 ] as const;
 
 function Services() {
-  return <section className="section services" id="services"><Tag>ZeeNovo Clinical</Tag><ScrollFade as="h2">Services You Can Deliver</ScrollFade><div className="service-grid">{services.map(([title,src,href])=><ScrollFade as="a" href={href} key={title}><div className="service-photo"><Cover src={src} alt={title} /></div><b>{title} <span><Icon /></span></b></ScrollFade>)}</div></section>;
+  return <section className="section services" id="services"><Tag>ZeeNovo Clinical</Tag><ScrollFade as="h2">Services You Can Deliver</ScrollFade><div className="service-grid">{services.map(([title,src,href])=><ScrollFade as="a" href={href} key={title}><div className="service-photo"><Cover src={src} alt={title} /></div><b><ArrowLabel text={title} /></b></ScrollFade>)}</div></section>;
 }
 
 function Philosophy() {

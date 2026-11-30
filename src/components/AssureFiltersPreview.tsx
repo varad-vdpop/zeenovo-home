@@ -1,4 +1,4 @@
-import AppScreen, { assureLogo, assureNav } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./AssureFiltersPreview.module.css";
 
 // Assure Analytics with its report categories and filters, for the Analytics page's "Filter to the cause, not the
@@ -42,7 +42,7 @@ const types = [["Wrong strength", 6], ["Wrong drug", 4], ["Wrong dose", 3], ["Wr
 const totals = [["Matching incidents", "16", "Near misses at dispensing"], ["Most common", "Wrong strength", "6 of 16"], ["Caught before pickup", "94%", "15 of 16"]] as const;
 
 export default function AssureFiltersPreview() {
-  return <AppScreen className={styles.panel} nav={assureNav} logo={assureLogo} active="Analytics" crumbs={["Home", "Analytics", "Incidents by type"]} initials="VP"
+  return <AppScreen className={styles.panel} app="assure" active="Analytics" crumbs={["Home", "Analytics", "Incidents by type"]} initials="VP"
     label="Assure Analytics filtered to near misses at the dispensing stage: 16 matching incidents, most often wrong strength, shown by type">
     <div className={styles.head}>
       <div><b>Incidents by type</b><small>16 incidents match these filters · Last 6 months</small></div>

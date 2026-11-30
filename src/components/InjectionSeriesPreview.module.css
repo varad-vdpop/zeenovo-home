@@ -1,0 +1,29 @@
+/* Drawn on a 640-unit grid (--u is one unit): a landscape web-app screen sized to sit whole in its half of the
+   section. Phones switch to a 380-unit grid. */
+.panel { --u: calc(100cqw / 640); }
+
+.head { display: flex; align-items: center; gap: calc(var(--u) * 10); }
+.headIcon { display: grid; flex: none; width: calc(var(--u) * 34); height: calc(var(--u) * 34); place-items: center; border-radius: calc(var(--u) * 9); background: #efedff; color: #3b309d; }
+.headIcon svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
+.head b { display: block; font-size: calc(var(--u) * 16); font-weight: 700; letter-spacing: -0.02em; }
+.head small { display: block; margin-top: calc(var(--u) * 2); color: #71717a; font-size: calc(var(--u) * 10.5); }
+
+.doses { display: grid; overflow: hidden; margin: 0; padding: 0; border: 1px solid #e6e6ee; border-radius: calc(var(--u) * 12); background: #fff; list-style: none; }
+.doses li { display: flex; align-items: center; gap: calc(var(--u) * 10); padding: calc(var(--u) * 10) calc(var(--u) * 14); }
+.doses li + li { border-top: 1px solid #f0f0f4; }
+.doseIcon { display: grid; flex: none; width: calc(var(--u) * 28); height: calc(var(--u) * 28); place-items: center; border-radius: 50%; }
+.doseIcon svg { width: calc(var(--u) * 13); height: calc(var(--u) * 13); }
+.doseText { flex: 1; min-width: 0; }
+.doseText b { display: block; font-size: calc(var(--u) * 11.5); font-weight: 600; }
+.doseText small { display: block; margin-top: calc(var(--u) * 1); color: #71717a; font-size: calc(var(--u) * 10); white-space: nowrap; }
+.badge { flex: none; padding: calc(var(--u) * 3) calc(var(--u) * 9); border-radius: 999px; font-size: calc(var(--u) * 9.5); font-style: normal; font-weight: 700; }
+.given { background: #e3f6ea; color: #12814a; }
+.booked { background: #eef3ff; color: #3f51d8; }
+.scheduled { background: #f1f1f5; color: #52525b; }
+
+.card { display: grid; gap: calc(var(--u) * 10); padding: calc(var(--u) * 14); border: 1px solid #e6e6ee; border-radius: calc(var(--u) * 12); background: #fff; }
+.panel .cardTitle { font-size: calc(var(--u) * 12); font-weight: 700; }
+.record { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 8); margin: 0; }
+.record > div { padding: calc(var(--u) * 7) calc(var(--u) * 10); border-radius: calc(var(--u) * 8); background: #f7f7fb; }
+.record dt { color: #71717a; font-size: calc(var(--u) * 9.5); }
+.record dd { margin: calc(var(--u) * 2) 0 0; overflow: hidden; font-size: calc(var(--u) * 11); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }

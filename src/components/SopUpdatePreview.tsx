@@ -1,4 +1,4 @@
-import AppScreen, { assureLogo, assureNav } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./SopUpdatePreview.module.css";
 
 // Assure's SOP update review, for the Clinical Content page's "We update the source. You approve what changes."
@@ -27,7 +27,7 @@ const history = [
 ] as const;
 
 export default function SopUpdatePreview() {
-  return <AppScreen className={styles.panel} nav={assureNav} logo={assureLogo} active="SOPs" crumbs={["Home", "SOPs", "Medication Dispensing"]} initials="VP"
+  return <AppScreen className={styles.panel} app="assure" active="SOPs" crumbs={["Home", "SOPs", "Medication Dispensing"]} initials="VP"
     label="An SOP update under review in Assure: ZeeNovo's version 3 of the Medication Dispensing SOP, with two of its three changes selected to adopt, the pharmacy's own edit kept, and the pharmacy still on its accepted version 2">
     <div className={styles.head}>
       <div><b>Medication Dispensing</b><small>You&apos;re on v2 · ZeeNovo v3 is ready to review</small></div>

@@ -1,4 +1,4 @@
-import AppScreen, { assureLogo, assureNav } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./AssureAnalyticsPreview.module.css";
 
 // The ZeeNovo Assure analytics dashboard for any Assure illustration: Assure's top bar and sidebar around the product's
@@ -14,7 +14,7 @@ const stats = [
 ] as const;
 
 export default function AssureAnalyticsPreview() {
-  return <AppScreen className={styles.panel} nav={assureNav} logo={assureLogo} active="Analytics" crumbs={["Home", "Analytics"]} initials="VP"
+  return <AppScreen className={styles.panel} app="assure" active="Analytics" crumbs={["Home", "Analytics"]} initials="VP"
     label="The ZeeNovo Assure analytics overview: 3 incidents reported, none this month, an average resolution of 0 days, 1 open incident over the last 6 months, with incidents by month, status, degree of harm and learnings">
     <b className={styles.title}>Overview</b>
 

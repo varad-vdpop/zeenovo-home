@@ -9,10 +9,14 @@ import c from "@/app/products/clinical/page.module.css";
 import m from "@/app/products/clinical/minor-ailments/page.module.css";
 import i from "@/app/solutions/independent-pharmacies/page.module.css";
 import b from "./blocks.module.css";
+import fh from "./formHero.module.css";
 import s from "./sections.module.css";
 import { art, icons, people, tileIcons, type TileIconKey } from "./media";
 import featureData from "@/content/features.json";
 import ArticleGrid from "./ArticleGrid";
+import JournalIndex from "./JournalIndex";
+import DocumentView from "@/components/article/DocumentView";
+import docStyles from "@/components/article/article.module.css";
 import RoleShowcase from "@/components/RoleShowcase";
 import SitesPreview from "@/components/SitesPreview";
 import AppointmentsPreview from "@/components/AppointmentsPreview";
@@ -20,8 +24,11 @@ import SceneBento from "@/components/SceneBento";
 import VoicePhoneArt from "@/components/VoicePhoneArt";
 import ClinicalFollowupPreview from "@/components/ClinicalFollowupPreview";
 import MedsCheckProviderPreview from "@/components/MedsCheckProviderPreview";
+import RxQueuePreview from "@/components/RxQueuePreview";
+import ServiceDetailPreview from "@/components/ServiceDetailPreview";
+import InjectionSeriesPreview from "@/components/InjectionSeriesPreview";
 import MedsCheckRecallPreview from "@/components/MedsCheckRecallPreview";
-import AssureFiltersPreview from "@/components/AssureFiltersPreview";
+import AssureAnalyticsPreview from "@/components/AssureAnalyticsPreview";
 import StaffCompetencyPreview from "@/components/StaffCompetencyPreview";
 import ClinicalFaxPreview from "@/components/ClinicalFaxPreview";
 import SopUpdatePreview from "@/components/SopUpdatePreview";
@@ -198,8 +205,8 @@ function Features({ block }: { block: T.FeaturesBlock }) {
       <div className={c.followupInner}>
         {block.ui === "followup"
           ? <div className={c.followupVisual}><div className={c.followupPreview}><ClinicalFollowupPreview /></div></div>
-          : block.ui === "recall" || block.ui === "patientProfile" || block.ui === "networkPrivacy"
-          ? <div className={c.followupVisual}><div className={b.appGlass}>{block.ui === "recall" ? <MedsCheckRecallPreview /> : block.ui === "patientProfile" ? <PortalProfilePreview /> : <NetworkPrivacyPreview />}</div></div>
+          : block.ui === "recall" || block.ui === "patientProfile" || block.ui === "networkPrivacy" || block.ui === "injectionSeries"
+          ? <div className={`${c.followupVisual} ${block.ui === "recall" ? b.followupWide : ""}`}><div className={b.appGlass}>{block.ui === "recall" ? <MedsCheckRecallPreview /> : block.ui === "patientProfile" ? <PortalProfilePreview /> : block.ui === "injectionSeries" ? <InjectionSeriesPreview /> : <NetworkPrivacyPreview />}</div></div>
           : block.art === "voicePhone"
           ? <div className={`${c.followupVisual} ${b.voiceVisual}`}><VoicePhoneArt label={block.artAlt} tone="dark" /></div>
           : <div className={c.followupVisual}><Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} /></div>}
@@ -208,7 +215,7 @@ function Features({ block }: { block: T.FeaturesBlock }) {
           <h2>{lines(block.title)}</h2>
           <p className={c.followupDescription}>{block.description}</p>
           <div className={c.followupFeatures}><FeatureRows rows={block.rows} purple={block.art === "voicePhone"} /></div>
-          {block.link && <Link className={`${s.textLink} ${b.featureLink}`} href={block.link.href}>{block.link.label} <span aria-hidden="true"><Icon /></span></Link>}
+          {block.link && <Link className={`${s.textLink} ${b.featureLink}`} href={block.link.href}><Icon size={18} />{block.link.label}</Link>}
         </ScrollFade>
       </div>
     </section>;
@@ -224,11 +231,11 @@ function Features({ block }: { block: T.FeaturesBlock }) {
         <h2>{lines(block.title)}</h2>
         <p className={c.workflowDescription}>{block.description}</p>
         <div className={c.workflowFeatures}><FeatureRows rows={block.rows} /></div>
-        {block.link && <Link className={`${s.textLink} ${b.featureLink}`} href={block.link.href}>{block.link.label} <span aria-hidden="true"><Icon /></span></Link>}
+        {block.link && <Link className={`${s.textLink} ${b.featureLink}`} href={block.link.href}><Icon size={18} />{block.link.label}</Link>}
       </ScrollFade>
       <div className={`${c.workflowArt} ${b.wfArt}`}>
-        <div className={`${c.workflowForm} ${b.wfForm} ${block.ui ? b.workflowUi : ""} ${block.ui === "appointments" || block.ui === "physician" || block.ui === "assureFilters" || block.ui === "staffCompetency" || block.ui === "clinicalFax" || block.ui === "sopUpdate" || block.ui === "medsImport" ? b.workflowWide : ""}`}>
-          {block.ui === "sites" ? <SitesPreview plain /> : block.ui === "appointments" ? <AppointmentsPreview /> : block.ui === "physician" ? <MedsCheckProviderPreview /> : block.ui === "assureFilters" ? <AssureFiltersPreview /> : block.ui === "staffCompetency" ? <StaffCompetencyPreview /> : block.ui === "clinicalFax" ? <ClinicalFaxPreview /> : block.ui === "sopUpdate" ? <SopUpdatePreview /> : block.ui === "medsImport" ? <MedsCheckImportPreview /> : <Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} style={{ width: "100%", height: "auto" }} />}
+        <div className={`${c.workflowForm} ${b.wfForm} ${block.ui ? b.workflowUi : ""} ${block.ui === "sites" ? b.workflowSitesWide : ""} ${block.ui === "appointments" || block.ui === "physician" || block.ui === "assureFilters" || block.ui === "staffCompetency" || block.ui === "clinicalFax" || block.ui === "sopUpdate" || block.ui === "medsImport" || block.ui === "rxQueue" || block.ui === "serviceDetail" ? b.workflowWide : ""}`}>
+          {block.ui === "sites" ? <SitesPreview plain /> : block.ui === "appointments" ? <AppointmentsPreview /> : block.ui === "physician" ? <MedsCheckProviderPreview /> : block.ui === "assureFilters" ? <AssureAnalyticsPreview /> : block.ui === "staffCompetency" ? <StaffCompetencyPreview /> : block.ui === "clinicalFax" ? <ClinicalFaxPreview /> : block.ui === "sopUpdate" ? <SopUpdatePreview /> : block.ui === "medsImport" ? <MedsCheckImportPreview /> : block.ui === "rxQueue" ? <RxQueuePreview /> : block.ui === "serviceDetail" ? <ServiceDetailPreview /> : <Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} style={{ width: "100%", height: "auto" }} />}
         </div>
       </div>
     </div>
@@ -348,6 +355,7 @@ function FeatureIndex({ block }: { block: T.FeatureIndexBlock }) {
       <SectionHead eyebrow={block.eyebrow} title={block.title} side={block.side} />
       {block.split ? <>
         <RoleShowcase groups={showcaseGroups.slice(0, half)} feature />
+        {block.second && <div className={b.secondHead}><SectionHead eyebrow={block.second.eyebrow} title={block.second.title} side={block.second.side} /></div>}
         <RoleShowcase groups={showcaseGroups.slice(half)} reverse feature />
       </> : <RoleShowcase groups={showcaseGroups} feature />}
     </div>
@@ -412,7 +420,7 @@ function Pricing({ block }: { block: T.PricingBlock }) {
       <div className={s.addons}>{block.addons.map((addon, index) => <ScrollFade as="article" className={`${s.addon} ${index % 2 ? s.tonePeach : s.toneLavender}`} delay={index * 60} responsiveDelay key={addon.title}>
         <h3>{addon.title}</h3>
         <p>{addon.text}</p>
-        <Link className={s.textLink} href={addon.action.href}>{addon.action.label} <span aria-hidden="true"><Icon /></span></Link>
+        <Link className={s.textLink} href={addon.action.href}><Icon size={18} />{addon.action.label}</Link>
       </ScrollFade>)}</div>
     </div>
   </section>;
@@ -544,14 +552,40 @@ function FormSection({ block }: { block: T.FormBlock }) {
         <p className={c.eyebrow}>{block.eyebrow}</p>
         <h2>{lines(block.title)}</h2>
         <p className={c.workflowDescription}>{block.description}</p>
-        {block.aside && <div className={c.workflowFeatures}>{block.aside.lines.map((line, index) => <div className={c.featureRow} key={line}>
-          <span className={c.featureIcon}><Image src={icons[(["progress", "outcomes", "plan", "steps"] as const)[index % 4]]} alt="" width={39} height={39} /></span>
-          <span><strong>{index === 0 ? block.aside!.title : ""}</strong><small>{line}</small></span>
-        </div>)}</div>}
+        {block.contacts && <Contacts items={block.contacts} />}
       </ScrollFade>
       <div className={`${c.workflowArt} ${b.panelArt}`}>
         <div className={`${c.workflowForm} ${b.panelFrame}`}><FormView block={block} /></div>
       </div>
+    </div>
+  </section>;
+}
+
+const contactIcons = {
+  mail: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm17 2-9 6-9-6",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2",
+  help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-2.5 7a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01",
+} as const;
+
+function Contacts({ items }: { items: NonNullable<T.FormBlock["contacts"]> }) {
+  return <ul className={fh.contacts}>{items.map((item) => <li key={item.title}>
+    <span className={fh.contactIcon}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={contactIcons[item.icon]} /></svg></span>
+    <span><strong>{item.title}</strong><small>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</small></span>
+  </li>)}</ul>;
+}
+
+/** Contact and Book a Demo open with the form: the header panel and its line artwork, the heading, description and
+    contact details on the left, and the form on the right. */
+function FormHero({ block }: { block: T.FormBlock }) {
+  return <section className={fh.hero}>
+    <HeroPattern anchor="bottom" className={`${b.headerPattern} ${fh.pattern}`} />
+    <div className={fh.inner}>
+      <div className={`${fh.copy} ${c.heroEnter}`}>
+        <h1>{lines(block.title)}</h1>
+        <p className={fh.description}>{block.description}</p>
+        {block.contacts && <Contacts items={block.contacts} />}
+      </div>
+      <div className={`${fh.formWrap} ${c.heroEnter}`}><FormView block={block} /></div>
     </div>
   </section>;
 }
@@ -572,9 +606,11 @@ function renderBlock(block: T.Block, index: number) {
     case "faq": return <Faq block={block} key={index} />;
     case "pricing": return <Pricing block={block} key={index} />;
     case "facts": return <Facts block={block} key={index} />;
-    case "form": return <FormSection block={block} key={index} />;
+    case "form": return block.hero ? <FormHero block={block} key={index} /> : <FormSection block={block} key={index} />;
     case "list": return <List block={block} key={index} />;
+    case "journal": return <JournalIndex key={index} title={block.title} description={block.description} filters={block.filters} items={block.items} empty={block.empty} />;
     case "legal": return <Legal block={block} key={index} />;
+    case "document": return <DocumentView block={block} key={index} />;
     case "table": return <Table block={block} key={index} />;
     case "versus": return <Versus block={block} key={index} />;
     case "evidence": return <Evidence block={block} key={index} />;
@@ -590,7 +626,9 @@ export function BlockList({ blocks }: { blocks: T.Block[] }) {
 }
 
 export default function BlockPage({ page }: { page: T.PageContent }) {
-  return <main className={`${c.page} ${m.page} ${i.page}`} style={{ "--section-max": "1312px", ...(page.gutter ? { "--block-gutter": `${page.gutter}px` } : {}) } as CSSProperties}>
+  // A document page clips instead of hiding overflow, so its table of contents can stay in view.
+  const documentPage = page.blocks.some((block) => block.type === "document");
+  return <main className={`${c.page} ${m.page} ${i.page} ${documentPage ? docStyles.documentPage : ""}`} style={{ "--section-max": "1312px", ...(page.gutter ? { "--block-gutter": `${page.gutter}px` } : {}) } as CSSProperties}>
     {page.blocks.map(renderBlock)}
   </main>;
 }

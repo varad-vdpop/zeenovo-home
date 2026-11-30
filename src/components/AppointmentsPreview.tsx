@@ -1,4 +1,4 @@
-import AppScreen, { portalNav, portalNavBottom } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./AppointmentsPreview.module.css";
 
 // The Patient Portal's Appointments screen, redrawn for the Appointments page's "Control what patients can book"
@@ -29,7 +29,7 @@ const cards = [
 ] as const;
 
 export default function AppointmentsPreview() {
-  return <AppScreen className={styles.panel} nav={portalNav} navBottom={portalNavBottom} active="Appointments" crumbs={["Home", "Appointments"]} initials="PS"
+  return <AppScreen className={styles.panel} app="portal" active="Appointments" crumbs={["Home", "Appointments"]} initials="PS"
     label="The ZeeNovo Patient Portal appointments screen: two waitlist entries waiting for an invitation and four booked visits (a minor ailment, a COVID-19 vaccine, a strep throat test and a travel health consult), filtered to this month">
       <div className={styles.head}>
         <div><b>Appointments</b><small>Review upcoming and past pharmacy bookings.</small></div>

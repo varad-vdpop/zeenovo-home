@@ -30,9 +30,3 @@
 .privacy small { display: block; color: #52525b; font-size: calc(var(--u) * 10); }
 .access { display: flex; flex-basis: 100%; align-items: center; gap: calc(var(--u) * 6); padding-top: calc(var(--u) * 8); border-top: 1px solid #e3e0fb; color: #52525b; font-size: calc(var(--u) * 10); }
 .access svg { color: #3b309d; }
-
-@container (max-width: 460px) {
-  .panel { --u: calc(100cqw / 380); }
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .fields span:nth-child(n + 3) { display: none; }
-}

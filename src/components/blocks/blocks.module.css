@@ -236,6 +236,10 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 @media (max-width: 760px) {
   .appGlass { width: 100%; padding: 8px; border-radius: 18px; }
 }
+/* A wide app screen in a follow-up section's visual: as large as fits whole inside the coloured half. */
+@media (min-width: 1200px) {
+  .followupWide > .appGlass { width: calc(100% - 64px); }
+}
 @media (max-width: 760px) {
   /* On phones the panel grows with the product screen instead of cropping it at a fixed height. */
   .wfArt:has(.workflowUi) { height: auto; padding: 40px 0 48px; background: #3b309d; }
@@ -372,8 +376,9 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 .headerCentered.headerCentered + section[class*="workflow"] { margin-top: 60px; }
 
 /* Evidence: one card per assessor question, two to a row. */
-.evidenceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 44px; }
-.evidenceCard { display: grid; align-content: start; justify-items: start; gap: 12px; padding: 26px 28px 28px; border: 1px solid #ececf3; border-radius: 22px; background: #f7f8fc; }
+/* Three cards a row; each "Where it lives" box fills the rest of its card, so a row ends level. */
+.evidenceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 44px; }
+.evidenceCard { display: grid; grid-template-rows: auto auto 1fr; justify-items: start; gap: 12px; padding: 26px 28px 28px; border: 1px solid #ececf3; border-radius: 22px; background: #f7f8fc; }
 .evidenceCard h3 { color: #16133a; font-size: 20px; font-weight: 500; letter-spacing: -0.2px; line-height: 1.35; }
 .evidenceCard p { padding: 14px 16px; border: 1px solid #ececf3; border-radius: 14px; background: #fff; color: #3f3f46; font-size: 15px; line-height: 1.55; justify-self: stretch; }
 .evidenceCard p small { display: block; margin-bottom: 3px; color: #a1a1aa; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
@@ -381,6 +386,9 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 .evidenceAssure { background: #efedff; color: #2b1f8f; }
 .evidenceClinical { background: #e3f6ea; color: #12814a; }
 .evidenceMagistral { background: #fdebd7; color: #9a4a06; }
+@media (max-width: 1199px) {
+  .evidenceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 860px) {
   .evidenceGrid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
 }
@@ -389,3 +397,16 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
   .evidenceCard h3 { font-size: 18px; }
   .evidenceCard p { font-size: 14px; }
 }
+
+/* The storefront (Sites) screen in the left-hand panel: a wide desktop site in a browser-height window, starting
+   48px in and clipped where the purple panel ends, so it reads as a landscape page rather than a square. */
+@media (min-width: 761px) {
+  .workflowUi.workflowSitesWide { --sites-units: 880; --sites-crop: 440px; left: 48px; width: 900px; transform: translateY(-50%); }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .workflowUi.workflowSitesWide { --sites-crop: 400px; left: 28px; width: 760px; }
+}
+
+/* The second half of a split feature list opens with its own heading, set apart from the first half. */
+.secondHead { margin-top: 112px; }
+@media (max-width: 760px) { .secondHead { margin-top: 72px; } }

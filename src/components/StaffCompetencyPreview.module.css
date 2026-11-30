@@ -51,15 +51,9 @@
 .sop small { display: block; color: #71717a; font-size: calc(var(--u) * 9.5); white-space: nowrap; }
 .assign { display: inline-flex; align-items: center; gap: calc(var(--u) * 6); padding: calc(var(--u) * 7) calc(var(--u) * 12); border-radius: calc(var(--u) * 8); background: #3b309d; color: #fff; font-size: calc(var(--u) * 11); font-weight: 600; white-space: nowrap; }
 
-@container (max-width: 720px) {
-  .panel { --u: calc(100cqw / 640); }
-  .tabs i:last-child { display: none; }
-}
-@container (max-width: 460px) {
-  .panel { --u: calc(100cqw / 380); }
-  .primary, .tabs { display: none; }
-  .modules { grid-template-columns: minmax(0, 1fr); }
-  .tableHead, .row { grid-template-columns: minmax(0, 1.6fr) minmax(0, .6fr) minmax(0, .9fr); }
-  .tableHead i:nth-child(4), .progress { display: none; }
-  .suggest { display: none; }
+@media (min-width: 761px) {
+  @container (max-width: 720px) {
+    .panel { --u: calc(100cqw / 640); }
+    .tabs i:last-child { display: none; }
+  }
 }

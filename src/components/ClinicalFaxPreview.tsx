@@ -1,4 +1,4 @@
-import AppScreen, { clinicalNav, clinicalNavBottom } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./ClinicalFaxPreview.module.css";
 
 // ZeeNovo Clinical's appointment at its Communication step, for the Documentation and eFax page's "Your choice on every
@@ -28,7 +28,7 @@ const documents = [
 ] as const;
 
 export default function ClinicalFaxPreview() {
-  return <AppScreen className={styles.panel} nav={clinicalNav} navBottom={clinicalNavBottom} active="Appointments" crumbs={["Appointments", "Minor ailment"]} initials="AK"
+  return <AppScreen className={styles.panel} app="clinical" active="Appointments" crumbs={["Home", "Appointments", "Minor ailment"]}
     label="A minor ailment appointment in ZeeNovo Clinical at its communication step: the doctor notification faxed to the family physician, and the prescription and appointment details ready to fax or download">
     <div className={styles.head}>
       <div><b>Minor ailment appointment</b><small>Pink eye · Thu, Dec 10 · 2:30 pm</small></div>

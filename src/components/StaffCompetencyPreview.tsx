@@ -1,4 +1,4 @@
-import AppScreen, { assureLogo, assureNav } from "./AppScreen";
+import AppScreen from "./AppScreen";
 import styles from "./StaffCompetencyPreview.module.css";
 
 // Assure's team assessments, for the SOPs and Training page's "Assess staff on the work they do" section: the role
@@ -28,7 +28,7 @@ const modules = [
 ] as const;
 
 export default function StaffCompetencyPreview() {
-  return <AppScreen className={styles.panel} nav={assureNav} logo={assureLogo} active="Team assessments" crumbs={["Home", "Team assessments"]} initials="VP"
+  return <AppScreen className={styles.panel} app="assure" active="Team assessments" crumbs={["Home", "Team assessments"]} initials="VP"
     label="Assure team assessments for pharmacists and managers: progress, score and risk level for each person, with one manager's module scores and an SOP suggested as a refresher for medication safety">
     <div className={styles.head}>
       <div><b>Team assessments</b><small>43 modules · 258 questions · scored by module</small></div>

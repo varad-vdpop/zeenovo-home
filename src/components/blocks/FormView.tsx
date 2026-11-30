@@ -1,13 +1,62 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import b from "./blocks.module.css";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import f from "./form.module.css";
 import type { FormBlock } from "./types";
 
-// Styled as the approved Clinical "Profile details" panel: white panel, uppercase field labels,
-// two-column fields, and the dark "Continue" button.
+// A form in the shadcn/ui style: the form's own title and description, labelled fields in two columns, checkboxes as
+// bordered options and a full-width submit button.
 // Review build only: the form validates and shows the success message, but sends nothing.
 // Wire it to ZeeNovo's CRM or email endpoint before launch.
+
+const placeholders: Record<string, string> = { email: "you@yourpharmacy.ca", tel: "(416) 555-0100" };
+
+/** A dropdown in the shadcn/ui style: a trigger showing the choice, and a list of options in a card that opens under
+    it. Keyboard: arrows move, Enter or Space picks, Escape closes. A hidden input carries the value, and the form's
+    own validation, for submitting. */
+function Select({ name, options }: { name: string; options: string[] }) {
+  const [value, setValue] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const listId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
+
+  const choose = (option: string) => { setValue(option); setOpen(false); trigger.current?.focus(); };
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") { setOpen(false); return; }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!open) { setOpen(true); setActive(Math.max(0, options.indexOf(value))); return; }
+      setActive((index) => (index + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length);
+    }
+    if ((event.key === "Enter" || event.key === " ") && open) { event.preventDefault(); choose(options[active]); }
+  };
+
+  return <div className={f.selectRoot} ref={root}>
+    <button ref={trigger} type="button" className={`${f.input} ${f.selectTrigger} ${value ? "" : f.placeholder}`} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId}
+      onClick={() => { setOpen(!open); setActive(Math.max(0, options.indexOf(value))); }} onKeyDown={onKeyDown}>
+      <span>{value || "Select"}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+    <input className={f.hiddenValue} name={name} value={value} required onChange={() => {}} tabIndex={-1} aria-hidden="true" onFocus={() => trigger.current?.focus()} />
+    {open && <ul className={f.menu} id={listId} role="listbox" aria-label={name}>
+      {options.map((option, index) => <li key={option} role="option" aria-selected={option === value}
+        className={`${f.menuItem} ${index === active ? f.menuActive : ""}`} onPointerEnter={() => setActive(index)} onClick={() => choose(option)}>
+        {option}
+        {option === value && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>}
+      </li>)}
+    </ul>}
+  </div>;
+}
+
 export default function FormView({ block }: { block: FormBlock }) {
   const [sent, setSent] = useState(false);
 
@@ -16,30 +65,34 @@ export default function FormView({ block }: { block: FormBlock }) {
     setSent(true);
   }
 
-  return <form className={b.panel} onSubmit={onSubmit}>
-    <div className={b.panelHeading}>Your details</div>
-    <div className={b.fields}>
+  return <form className={f.card} onSubmit={onSubmit}>
+    <div className={f.cardHead}>
+      <h2>{block.formTitle ?? "Your details"}</h2>
+      {block.formDescription && <p>{block.formDescription}</p>}
+    </div>
+    <div className={f.fields}>
       {block.fields.map((field) => {
         if (field.kind === "checks") {
-          return <fieldset key={field.label} className={b.full}><legend className={b.label}>{field.label}</legend>
-            <div className={b.checks}>{field.options.map((option) => <label key={option} className={b.check}><input type="checkbox" name={field.label} value={option} />{option}</label>)}</div>
+          return <fieldset key={field.label} className={`${f.item} ${f.full}`}><legend className={f.label}>{field.label}</legend>
+            <div className={f.options} style={{ marginTop: 8 }}>{field.options.map((option) => <label key={option} className={f.option}><input type="checkbox" name={field.label} value={option} />{option}</label>)}</div>
           </fieldset>;
         }
-        const className = field.kind === "textarea" || !("half" in field && field.half) ? b.full : "";
+        const full = field.kind === "textarea" || !("half" in field && field.half);
         const optional = "optional" in field && field.optional;
-        return <label key={field.label} className={className}>
-          <span className={b.label}>{field.label}{optional ? " (optional)" : ""}</span>
+        const Wrapper = field.kind === "select" ? "div" : "label";
+        return <Wrapper key={field.label} className={`${f.item} ${full ? f.full : ""}`}>
+          <span className={f.label}>{field.label}{optional && <small>Optional</small>}</span>
           {field.kind === "select"
-            ? <select className={b.field} name={field.label} defaultValue=""><option value="" disabled>Select</option>{field.options.map((option) => <option key={option}>{option}</option>)}</select>
+            ? <Select name={field.label} options={field.options} />
             : field.kind === "textarea"
-              ? <textarea className={`${b.field} ${b.textarea}`} name={field.label} required={!optional} />
-              : <input className={b.field} type={field.kind} name={field.label} required={!optional} />}
-        </label>;
+              ? <textarea className={`${f.input} ${f.textarea}`} name={field.label} required={!optional} />
+              : <input className={f.input} type={field.kind} name={field.label} required={!optional} placeholder={placeholders[field.kind]} autoComplete={field.kind === "email" ? "email" : field.kind === "tel" ? "tel" : undefined} />}
+        </Wrapper>;
       })}
     </div>
-    {block.consent && <p className={b.consent}>{block.consent}</p>}
-    <div className={b.actions}>
-      {sent ? <p className={b.sent} role="status">{block.success}</p> : <button className={b.continue} type="submit">{block.submit}</button>}
-    </div>
+    {block.consent && <p className={f.consent}>{block.consent}</p>}
+    {sent
+      ? <p className={f.sent} role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>{block.success}</p>
+      : <button className={f.submit} type="submit">{block.submit}</button>}
   </form>;
 }

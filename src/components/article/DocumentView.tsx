@@ -1,0 +1,43 @@
+import type { DocumentBlock } from "@/components/blocks/types";
+import ArticleToc from "./ArticleToc";
+import styles from "./article.module.css";
+
+// Privacy, terms, accessibility, the data processing agreement and sub-processors, laid out like a blog post: a left-aligned
+// header with its pill, then the table of contents on the left and the text on the right. Phones get no table of contents.
+
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export default function DocumentView({ block }: { block: DocumentBlock }) {
+  const sections = block.sections.map((section) => ({ ...section, id: slug(section.title) }));
+  return <div className={styles.document}>
+    <header className={styles.docHead}>
+      <span className="tag"><span aria-hidden="true">★</span>Trust and legal</span>
+      <h1>{block.title}</h1>
+      <p className={styles.description}>{block.description}</p>
+      {block.updated && <p className={styles.byline}>Last updated {block.updated}</p>}
+    </header>
+
+    <div className={styles.layout}>
+      <ArticleToc sections={sections.map(({ id, title }) => ({ id, title }))} />
+      <article className={styles.body}>
+        {block.intro && <p className={styles.lead}>{block.intro}</p>}
+        {block.summary && <div className={styles.summary}>
+          <strong>In plain language</strong>
+          <ul>{block.summary.map((line) => <li key={line}>{line}</li>)}</ul>
+        </div>}
+        {sections.map((section) => <section key={section.id} id={section.id}>
+          <h2>{section.title}</h2>
+          {section.body && <p>{section.body}</p>}
+          {section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
+          {section.table && <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
+              <tbody>{section.table.rows.map((row) => <tr key={row.join("|")}>{row.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+            </table>
+          </div>}
+        </section>)}
+        {block.note && <p className={styles.note}>{block.note}</p>}
+      </article>
+    </div>
+  </div>;
+}

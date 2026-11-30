@@ -34,16 +34,12 @@
 .card li:last-child { color: #16133a; font-weight: 500; }
 .card p { margin: 0; padding: calc(var(--u) * 8) calc(var(--u) * 12) calc(var(--u) * 12); color: #3b309d; font-size: calc(var(--u) * 10.5); font-weight: 600; }
 
-@container (max-width: 720px) {
-  .panel { --u: calc(100cqw / 600); }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cards > .card:nth-child(n + 5) { display: none; }
+@media (min-width: 761px) {
+  @container (max-width: 720px) {
+    .panel { --u: calc(100cqw / 600); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards > .card:nth-child(n + 5) { display: none; }
+  }
 }
 
 /* Narrow frames: one column of cards, on a smaller grid so the type stays legible. */
-@container (max-width: 460px) {
-  .panel { --u: calc(100cqw / 380); }
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .cards > .card:nth-child(n + 3) { display: none; }
-  .toolbar { flex-wrap: wrap; }
-}

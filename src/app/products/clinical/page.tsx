@@ -301,9 +301,10 @@ const rewriteWording: Record<string, string> = {
 
 const allFeatures: Block = {
   ...clinicalFeatures,
-  side: "Ten areas of clinical work. Each one opens to show the features behind it.",
+  side: "Five areas of the visit itself. Each one opens to show the features behind it.",
   groups: clinicalFeatures.groups.map((group) => ({ ...group, text: tabText[group.title] ?? group.text })),
   split: true,
+  second: { eyebrow: "After the visit", title: "Follow-up, records / and billing.", side: "Five areas that carry each visit forward, on the same patient record." },
   wording: { ...clinicalFeatures.wording, ...rewriteWording },
 };
 

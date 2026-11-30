@@ -45,9 +45,9 @@ export default function SceneBento({ label, features }: { label: string; feature
   return <div className={styles.grid}>
     {features.map((feature, index) => {
       const lead = index === 0;
-      const voice = lead && feature.id === "voiceBooking";
+      const voice = feature.id === "voiceBooking";
       const style = { "--span": spans[index], "--span-md": spanMd(index) } as CSSProperties;
-      const className = [styles.card, lead ? styles.lead : tones[(index - 1) % tones.length], voice ? styles.leadVoice : "", voice && spans[0] === 2 ? styles.leadVoiceNarrow : ""].join(" ");
+      const className = [styles.card, lead ? styles.lead : tones[(index - 1) % tones.length], voice ? (lead ? styles.leadVoice : styles.voiceCard) : "", voice && lead && spans[0] === 2 ? styles.leadVoiceNarrow : ""].join(" ");
       const placed = voice ? undefined : lead ? leadPattern : cardPatterns[(index - 1) % cardPatterns.length];
       return <article key={feature.id} className={className} style={style}>
         <div className={styles.copy}>
@@ -56,7 +56,7 @@ export default function SceneBento({ label, features }: { label: string; feature
           <p>{feature.text}</p>
         </div>
         {voice
-          ? <div className={styles.phone}><VoicePhoneArt /></div>
+          ? <div className={styles.phone}><VoicePhoneArt label={sceneLabels[feature.id] ?? feature.title} tone={lead ? "light" : "dark"} /></div>
           : <div className={`${styles.scene} ${inter.className}`} role="img" aria-label={sceneLabels[feature.id] ?? feature.title}>
             {placed && <span className={styles.patternLayer}><PatternLines {...placed} /></span>}
             {scenes[feature.id]}

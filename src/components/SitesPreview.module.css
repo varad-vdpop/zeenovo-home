@@ -4,8 +4,11 @@
 .frame { width: 100%; padding: 10px 0 0 10px; border: 1px solid rgb(255 255 255 / 80%); border-right: 0; border-bottom: 0; border-radius: 24px 0 0; background: linear-gradient(118deg, rgb(255 255 255 / 70%), rgb(255 255 255 / 20%)); container-type: inline-size; }
 .frame.plain { padding: 0; border: 0; border-radius: 0; background: none; }
 
+/* A parent can widen the layout (--sites-units, default 720) and crop the window to a browser viewport height
+   (--sites-crop), so the page reads as a wide desktop site that continues below the fold. */
 .window {
-  --u: calc(100cqw / 720);
+  --u: calc(100cqw / var(--sites-units, 720));
+  height: var(--sites-crop, auto);
   --blue: #2b8ce7;
   --navy: #0b1b3f;
   --tint: #edf5fe;

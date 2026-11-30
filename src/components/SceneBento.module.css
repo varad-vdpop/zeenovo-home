@@ -57,6 +57,8 @@
 .option { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; border-radius: 5px; color: #27272a; font-size: 13.5px; white-space: nowrap; }
 .selected { background: #efedff; color: #2b1f8f; font-weight: 500; }
 .selected svg { color: #3b309d; }
+.optionName { display: inline-flex; min-width: 0; align-items: center; gap: 8px; }
+.customTag { flex: none; padding: 1px 7px; border: 1px solid #d9d4fb; border-radius: 999px; background: #f6f4ff; color: #3b309d; font-size: 11px; font-style: normal; font-weight: 600; line-height: 1.4; }
 .otp { display: flex; align-items: center; gap: 10px; }
 .otpGroup { display: flex; }
 .otpGroup i { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #e4e4e7; border-left-width: 0; font-size: 15px; font-style: normal; font-weight: 500; }
@@ -154,6 +156,10 @@
 .switchRow i::after { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; content: ""; }
 .switchRow .switchOn { background: #3b309d; }
 .switchRow .switchOn::after { left: 16px; }
+.flagRow { justify-content: flex-start; }
+.suggestRow { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #fff; color: #27272a; font-size: 13.5px; line-height: 1.35; }
+.suggestRow i { display: grid; width: 26px; height: 26px; flex: none; place-items: center; border-radius: 7px; background: #f3f1ff; color: #3b309d; }
+.suggestRow i svg { width: 14px; height: 14px; }
 .segment { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; border-radius: 8px; background: #f4f4f5; }
 .segment i { display: grid; height: 32px; place-items: center; border-radius: 6px; color: #71717a; font-size: 13.5px; font-style: normal; font-weight: 600; }
 .segment .segmentOn { background: #fff; color: #2b1f8f; box-shadow: inset 0 0 0 1px #b4abf0; }
@@ -359,3 +365,54 @@
 .ringMetric small { color: #16133a; font-size: 12.5px; font-weight: 500; text-align: center; }
 .ring { display: grid; width: 96px; height: 96px; place-items: center; border-radius: 50%; }
 .ring b { display: grid; width: 74px; height: 74px; place-items: center; border-radius: 50%; background: #fff; color: #3b309d; font-size: 17px; font-weight: 700; }
+
+/* Dose reminder email, drawn as ZeeNovo sends it: purple header with the logo, a reminder tag, the dose and two
+   buttons. The stage fills the space under the copy and runs to the card's bottom edge; the email is placed in it
+   from the top, so its height never sets the row's height and the card's edge crops it. */
+.rmailStage { position: relative; z-index: 1; flex: 1; min-height: 400px; margin-bottom: calc(var(--pad) * -1); }
+.rmail { position: absolute; top: 0; right: 0; left: 0; overflow: hidden; border-radius: 16px; color: #16133a; }
+.rmailTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 3px solid #22c3f3; background: #5a0fc8; }
+.rmailLogo { display: grid; padding: 6px 11px; border-radius: 9px; background: #fff; }
+.rmailLogo img { width: 96px; height: auto; }
+.rmailTop small { color: rgb(255 255 255 / 88%); font-size: 11.5px; font-weight: 600; line-height: 1.35; text-align: right; }
+.rmailBody { display: grid; gap: 10px; background: #fff; padding: 16px 20px 24px; }
+.rmailBody p { margin: 0; color: #3f3f46; font-size: 13.5px; line-height: 1.55; }
+.rmailBody p b { color: #16133a; font-weight: 700; }
+.rmailTag { justify-self: start; padding: 5px 11px; border-radius: 999px; background: #fdebe2; color: #b4421b; font-size: 10.5px; font-style: normal; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.rmailBody .rmailTitle { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.rmailDose { display: grid; overflow: hidden; border: 1px solid #ececf3; border-radius: 12px; }
+.rmailDose > i { padding: 9px 16px; border-bottom: 1px solid #ececf3; background: #f5f5fa; color: #5a0fc8; font-size: 11.5px; font-style: normal; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.rmailDose > span { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; font-size: 13.5px; }
+.rmailDose small { color: #52525b; font-size: 13px; }
+.rmailDose b { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.rmailActions { display: grid; justify-items: center; gap: 10px; padding-top: 4px; }
+.rmailPrimary, .rmailSecondary { padding: 10px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.rmailPrimary { border: 2px solid #2f6bf2; background: #5a0fc8; color: #fff; }
+.rmailSecondary { border: 1px solid #ddd0f7; background: #f1eafd; color: #5a0fc8; }
+.rmailBody .rmailNote { color: #6b6b7b; font-size: 12px; }
+@media (max-width: 760px) { .rmailStage { min-height: 420px; } }
+
+/* Family physician lookup, as in the visit's Family physician step: search by name and the details filled in. */
+.fpHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -18px -20px 0; padding: 12px 20px; border-bottom: 1px solid #ececf3; border-radius: 16px 16px 0 0; background: #f3f5ff; }
+.fpHead b { color: #3f51d8; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.fpHead span { padding: 6px 10px; overflow: hidden; border: 1px solid #c7cdf8; border-radius: 8px; background: #fff; color: #2b1f8f; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.fpSearch { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+.fpSearch .input { color: #3f3f46; }
+.fpGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.fpGrid .label { color: #52525b; font-size: 12.5px; font-weight: 400; }
+.filled { border-color: #d6def8; background: #e8eefd; }
+.dial { display: inline-flex; align-self: stretch; align-items: center; margin: 0 4px 0 -4px; padding-right: 8px; border-right: 1px solid #cfd8f5; color: #71717a; font-style: normal; }
+
+/* Voice-based booking in a pastel card: copy across the top, the voice booking phone below it on the right, running
+   off the card's bottom edge, over the home card's arcs. */
+.voiceCard { min-height: 500px; }
+.voiceCard .copy { position: relative; z-index: 1; }
+.voiceCard .phone { --phone-width: 90%; --arcs-shift: 30%; }
+/* Centred under the copy rather than set to the right, as it is in a wide lead card. */
+.voiceCard .phone img { right: auto; left: 50%; transform: translate(-50%, 29.2%); }
+@media (max-width: 760px) { .voiceCard { min-height: 470px; } .voiceCard .phone { --phone-width: 86%; } }
+@container (max-width: 480px) {
+  .fpHead { flex-wrap: wrap; }
+  .fpHead span { white-space: normal; }
+  .dial { display: none; }
+}

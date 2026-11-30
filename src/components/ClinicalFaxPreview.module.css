@@ -41,12 +41,9 @@
 .download { border: 1px solid #e4e4e7; background: #fff; color: #27272a; }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 10); padding-top: calc(var(--u) * 10); border-top: 1px solid #f0f0f4; color: #71717a; font-size: calc(var(--u) * 10); }
 
-@container (max-width: 720px) {
-  .panel { --u: calc(100cqw / 640); }
-  .body { grid-template-columns: calc(var(--u) * 176) minmax(0, 1fr); }
-}
-@container (max-width: 460px) {
-  .panel { --u: calc(100cqw / 380); }
-  .complete, .steps { display: none; }
-  .body { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 761px) {
+  @container (max-width: 720px) {
+    .panel { --u: calc(100cqw / 640); }
+    .body { grid-template-columns: calc(var(--u) * 176) minmax(0, 1fr); }
+  }
 }

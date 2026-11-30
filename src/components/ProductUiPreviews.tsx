@@ -91,9 +91,8 @@ export function NationalReportingPreview() {
       <span className={styles.submitBadge}>Anonymised</span>
     </div>
     <div className={styles.submitRows}>{submissions.map(item => <div className={styles.submitRow} key={item.detail}>
-      <span className={`${styles.submitStatus} ${item.sent ? "" : styles.submitQueued}`}><StatusIcon completed={item.sent} /></span>
       <div className={styles.submitText}><b>{item.type}</b><span>{item.detail}</span></div>
-      <span className={`${styles.submitPill} ${item.sent ? "" : styles.submitPillQueued}`}>{item.sent ? "Sent" : "Queued"}</span>
+      <span className={`${styles.submitPill} ${item.sent ? "" : styles.submitPillQueued}`}><StatusIcon completed={item.sent} />{item.sent ? "Sent" : "Queued"}</span>
     </div>)}</div>
   </div></div>;
 }

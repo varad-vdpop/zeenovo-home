@@ -2,9 +2,11 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding-top: 88px;
+  /* The original footer's background: from the page's near-white into deep violet, so the footer grows out of the page
+     above it. The content starts low enough to sit on the darker part. */
+  padding-top: 164px;
   color: #fff;
-  background: #260096;
+  background: linear-gradient(180deg, #f9fafe 0%, #d7dffe 6.1712%, #acbcff 15.484%, #8b8ee6 28.585%, #260096 63.942%, #0c0030 100%);
   font-family: var(--font-manrope), Arial, sans-serif;
 }
 
@@ -122,13 +124,18 @@
   overflow: hidden;
   container-type: inline-size;
 }
-/* The word is 3.98em wide, so 25.1cqw fills the frame exactly. Its lower part runs past the footer's bottom edge. */
+/* The word is 3.98em wide, so 25.1cqw fills the frame exactly. Its lower part runs past the footer's bottom edge.
+   As in the original footer, it is white fading to clear, at 38% opacity, so it sits back behind the content. */
 .wordmark {
   display: block;
   margin-bottom: -0.2em;
-  color: #fff;
+  color: transparent;
+  background: linear-gradient(180deg, #fff 22.917%, rgb(255 255 255 / 0%) 72.772%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: .38;
   font-size: 25.1cqw;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.03em;
   text-align: center;
@@ -153,7 +160,7 @@
 }
 
 @media (max-width: 760px) {
-  .footer { padding-top: 64px; }
+  .footer { padding-top: 115px; }
   .inner { width: calc(100% - 40px); }
   .top { flex-direction: column; align-items: flex-start; gap: 28px; padding-bottom: 36px; }
   .contact { align-items: flex-start; }
