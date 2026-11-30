@@ -350,7 +350,7 @@
   .feature-appointments,
   .feature-flags,
   .team,
-  .nidr { width: auto; margin: 0; }
+  .nidr { width: auto; margin: 0; justify-self: stretch; }
 }
 
 @media (max-width: 1300px) {
