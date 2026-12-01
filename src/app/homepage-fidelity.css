@@ -561,7 +561,7 @@
 
 /* National reporting card: generic submission list in place of the partner logo. */
 /* No backing box: the card spans the full width inside the card's padding and sets its own height. */
-.nidr-logo.nidr-logo { display: block; width: auto; height: auto; margin-top: 44px; border-radius: 0; background: none; }
+.nidr-logo.nidr-logo { display: block; width: auto; height: auto; margin-top: 28px; border-radius: 0; background: none; }
 .nidr-logo > [role="img"] { width: 100%; }
 @media (max-width: 1199px) { .nidr p br { display: none; } }
 @media (max-width: 760px) {

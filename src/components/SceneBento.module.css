@@ -107,6 +107,26 @@
 .photo { position: relative; height: 230px; overflow: hidden; border-radius: 12px; background: #eef0ff; }
 .photoCircle { position: absolute; right: -40px; bottom: -70px; width: 240px; height: 240px; border-radius: 50%; background: #dfe3ff; }
 .photo img { position: absolute; bottom: -60px; left: 50%; width: auto; height: 290px; max-width: none; transform: translateX(-50%); }
+/* Patient profile (portal): the patient's details, then their family physician with a round photo. */
+.profile { gap: 14px; }
+.profileHead { display: flex; align-items: center; gap: 12px; }
+.profileAvatar { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 50%; background: #4a0fbf; color: #fff; font-size: 14px; font-weight: 700; }
+.profileName { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.profileName b { font-size: 15px; font-weight: 600; }
+.profileName small, .profileGrid small, .doctorContact small { color: #71717a; font-size: 12px; font-weight: 500; }
+.profileEdit { padding: 5px 12px; border: 1px solid #e4e4e7; border-radius: 8px; color: #3f3f46; font-size: 12.5px; font-weight: 600; }
+.profileGrid, .doctorContact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.profileGrid > span, .doctorContact > span { display: grid; gap: 4px; min-width: 0; }
+.profileGrid b, .doctorContact b { overflow: hidden; font-size: 13.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.doctor { display: grid; gap: 12px; padding: 14px; border-radius: 12px; background: #f6f4ff; }
+.doctorLabel { color: #4a0fbf; font-size: 12px; font-weight: 600; }
+.doctorRow { display: flex; align-items: center; gap: 12px; }
+.doctorPhoto { position: relative; width: 44px; height: 44px; flex: none; overflow: hidden; border-radius: 50%; background: #dfe3ff; }
+.doctorPhoto img { position: absolute; top: -13px; left: -65px; width: 150px; height: auto; max-width: none; }
+@media (max-width: 760px) { .profileGrid > span:last-child { grid-column: 1 / -1; } }
+.doctorText { display: grid; gap: 3px; min-width: 0; }
+.doctorText b { font-size: 14.5px; font-weight: 600; }
+.doctorText small { color: #52525b; font-size: 12.5px; }
 
 @media (prefers-reduced-motion: reduce) {
   .otpActive b { animation: none; }
@@ -231,6 +251,85 @@
 .cells > span { padding: 9px 12px; border-top: 1px solid #f0f0f4; }
 .cells > span:nth-child(-n + 3) { border-top: 0; background: #fafafa; color: #71717a; font-size: 12px; font-weight: 600; }
 .cells .hidden { color: #a1a1aa; font-style: italic; }
+
+/* Enterprise dashboard pieces (privacy bento): heading with a grey description, purple bars on a pale track, and the
+   dashed "Insufficient data" pill with a crossed-out eye wherever a figure is below the privacy threshold. */
+.ent { gap: 16px; }
+.entHead { display: grid; gap: 4px; }
+.entHead > b { font-size: 14.5px; font-weight: 600; }
+.entHead > b small { margin-left: 4px; color: #9a9aa6; font-size: 12.5px; font-weight: 500; }
+.entHead > small { color: #71717a; font-size: 12.5px; line-height: 1.4; }
+.entHidden { display: inline-flex; flex: none; align-items: center; gap: 5px; padding: 2px 8px; border: 1px dashed #d4d4dc; border-radius: 999px; color: #6b6b76; font-size: 11.5px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+.panel .entHidden svg { width: 12px; height: 12px; stroke-width: 1.8; }
+.entTrack { position: relative; display: block; height: 7px; overflow: hidden; border-radius: 99px; background: #efeff4; }
+.entTrack b { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: #4a0fbf; }
+
+/* One grid for all rows, so the bars line up; a hidden row's pill spans the bar and value columns. */
+.entBars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 13px 12px; font-size: 13px; }
+.entBar { display: contents; }
+.entBar > span:first-child { color: #3f3f46; white-space: nowrap; }
+.entBar strong { min-width: 34px; font-weight: 600; text-align: right; }
+.entBar .entHidden { grid-column: 2 / 4; justify-self: start; }
+
+.entMap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 24px; }
+.entMapArt { display: grid; gap: 10px; }
+.entMapArt img { width: 100%; height: auto; }
+.entLegend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: #71717a; font-size: 10.5px; white-space: nowrap; }
+.entLegend i { width: 7px; height: 7px; border-radius: 50%; background: #cbbdf5; }
+.entLegend i:nth-of-type(2) { background: #a58cec; }
+.entLegend i:nth-of-type(3) { background: #7b4fdc; }
+.entLegend i:nth-of-type(4) { background: #4a0fbf; }
+.entLegend .entLegendHidden { margin-left: 8px; background: #c3c3cc; }
+.entProvinces { display: grid; }
+.entProvince { display: grid; gap: 7px; padding: 9px 0; border-top: 1px solid #f0f0f4; }
+.entProvince:first-child { border-top: 0; padding-top: 0; }
+.entProvince:last-child { padding-bottom: 0; }
+.entProvinceTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.entProvinceTop > span { white-space: nowrap; }
+.entProvinceTop small { margin-left: 6px; color: #9a9aa6; font-size: 11.5px; }
+.entProvinceTop strong { font-weight: 600; }
+
+.entTable { display: grid; overflow: hidden; border: 1px solid #ececf1; border-radius: 10px; font-size: 13px; }
+.entThead, .entTrow { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px; padding: 10px 14px; }
+.entThead { background: #f8f8fb; color: #71717a; font-size: 11.5px; font-weight: 500; }
+.entThead > span:not(:first-child), .entTrow > span { justify-self: end; text-align: right; }
+.entTrow { min-height: 44px; border-top: 1px solid #f0f0f4; }
+.entTrow b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.entTrow > span { font-weight: 500; }
+
+.entKey { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px 16px; font-size: 13px; line-height: 1.45; }
+.entKey > span:nth-child(odd) { display: flex; min-width: 112px; color: #9a9aa6; font-size: 12px; }
+.entKey u { text-decoration: underline dotted; text-underline-offset: 3px; }
+.entKey > span:nth-child(even) { color: #3f3f46; }
+
+.entRates { display: grid; }
+.entRate { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 64px; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid #f0f0f4; font-size: 13px; }
+.entRate:first-child { border-top: 0; padding-top: 0; }
+.entRate:last-child { padding-bottom: 0; }
+.entRate > b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.entRate > span { display: grid; justify-items: end; gap: 1px; }
+.entRate strong { font-weight: 600; }
+.entRate small { color: #9a9aa6; font-size: 11.5px; }
+
+@container (max-width: 460px) {
+  .entMap { grid-template-columns: minmax(0, 1fr); }
+  .entMapArt { width: min(100%, 300px); justify-self: center; }
+}
+@media (max-width: 760px) {
+  .entMap { grid-template-columns: minmax(0, 1fr); }
+  .entMapArt { width: min(100%, 300px); justify-self: center; }
+  /* Phones: the table keeps one figure column, and each rate puts its bar under the pharmacy name. */
+  .entThead, .entTrow { grid-template-columns: minmax(0, 1fr) auto; padding: 9px 12px; }
+  .entThead > :nth-child(3), .entTrow > :nth-child(3) { display: none; }
+  .entTrow b { white-space: normal; }
+  .entRate { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 14px; }
+  .entRate > b { grid-area: 1 / 1; }
+  .entRate > i { grid-area: 2 / 1; }
+  .entRate > span { grid-area: 1 / 2 / 3 / 3; }
+  .entKey { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .entKey > span:nth-child(odd) { min-width: 0; }
+  .entKey > span:nth-child(odd):not(:first-child) { margin-top: 10px; }
+}
 /* Segmented options stay on one line. */
 .segment i { min-width: 0; overflow: hidden; padding: 0 6px; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -366,31 +465,31 @@
 .ring { display: grid; width: 96px; height: 96px; place-items: center; border-radius: 50%; }
 .ring b { display: grid; width: 74px; height: 74px; place-items: center; border-radius: 50%; background: #fff; color: #3b309d; font-size: 17px; font-weight: 700; }
 
-/* Dose reminder email, drawn as ZeeNovo sends it: purple header with the logo, a reminder tag, the dose and two
-   buttons. The stage fills the space under the copy and runs to the card's bottom edge; the email is placed in it
+/* Dose reminder: the stage fills the space under the copy and runs to the card's bottom edge; the inbox is placed in it
    from the top, so its height never sets the row's height and the card's edge crops it. */
 .rmailStage { position: relative; z-index: 1; flex: 1; min-height: 400px; margin-bottom: calc(var(--pad) * -1); }
-.rmail { position: absolute; top: 0; right: 0; left: 0; overflow: hidden; border-radius: 16px; color: #16133a; }
-.rmailTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 3px solid #22c3f3; background: #5a0fc8; }
-.rmailLogo { display: grid; padding: 6px 11px; border-radius: 9px; background: #fff; }
-.rmailLogo img { width: 96px; height: auto; }
-.rmailTop small { color: rgb(255 255 255 / 88%); font-size: 11.5px; font-weight: 600; line-height: 1.35; text-align: right; }
-.rmailBody { display: grid; gap: 10px; background: #fff; padding: 16px 20px 24px; }
-.rmailBody p { margin: 0; color: #3f3f46; font-size: 13.5px; line-height: 1.55; }
-.rmailBody p b { color: #16133a; font-weight: 700; }
-.rmailTag { justify-self: start; padding: 5px 11px; border-radius: 999px; background: #fdebe2; color: #b4421b; font-size: 10.5px; font-style: normal; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.rmailBody .rmailTitle { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-.rmailDose { display: grid; overflow: hidden; border: 1px solid #ececf3; border-radius: 12px; }
-.rmailDose > i { padding: 9px 16px; border-bottom: 1px solid #ececf3; background: #f5f5fa; color: #5a0fc8; font-size: 11.5px; font-style: normal; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-.rmailDose > span { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; font-size: 13.5px; }
-.rmailDose small { color: #52525b; font-size: 13px; }
-.rmailDose b { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
-.rmailActions { display: grid; justify-items: center; gap: 10px; padding-top: 4px; }
-.rmailPrimary, .rmailSecondary { padding: 10px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
-.rmailPrimary { border: 2px solid #2f6bf2; background: #5a0fc8; color: #fff; }
-.rmailSecondary { border: 1px solid #ddd0f7; background: #f1eafd; color: #5a0fc8; }
-.rmailBody .rmailNote { color: #6b6b7b; font-size: 12px; }
 @media (max-width: 760px) { .rmailStage { min-height: 420px; } }
+
+/* The patient's inbox: the dose reminder sits at the top, unread, above the patient's other mail. */
+.mbox { position: absolute; top: 0; right: 0; left: 0; display: grid; padding: 18px 18px 0; border-radius: 16px; background: #fff; color: #16133a; }
+.mboxTop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px; }
+.mboxTop b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.mboxTop small { color: #5a0fc8; font-size: 12.5px; font-weight: 600; }
+.mboxSearch { display: flex; align-items: center; gap: 8px; margin: 12px 0 8px; padding: 9px 12px; border-radius: 10px; background: #f4f4f8; color: #8a8799; font-size: 13px; }
+.mboxSearch svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mboxRow { display: flex; gap: 12px; padding: 12px; border-bottom: 1px solid #f0f0f4; }
+.mboxRow:last-child { border-bottom: 0; }
+.mboxUnread { border-bottom-color: transparent; border-radius: 12px; background: #f3efff; }
+.mboxAvatar { display: grid; flex: none; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #eeeef3; color: #5c5a6e; font-size: 12px; font-weight: 700; }
+.mboxUnread .mboxAvatar { background: #5a0fc8; color: #fff; }
+.mboxText { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.mboxLine { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.mboxLine b { overflow: hidden; color: #3f3d52; font-size: 13.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.mboxLine small { flex: none; color: #8a8799; font-size: 11.5px; }
+.mboxSubject { overflow: hidden; color: #3f3d52; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.mboxPreview { overflow: hidden; color: #8a8799; font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+.mboxUnread .mboxLine b, .mboxUnread .mboxSubject { color: #16133a; font-weight: 700; }
+.mboxUnread .mboxLine small { color: #5a0fc8; font-weight: 700; }
 
 /* Family physician lookup, as in the visit's Family physician step: search by name and the details filled in. */
 .fpHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -18px -20px 0; padding: 12px 20px; border-bottom: 1px solid #ececf3; border-radius: 16px 16px 0 0; background: #f3f5ff; }
@@ -401,6 +500,8 @@
 .fpGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .fpGrid .label { color: #52525b; font-size: 12.5px; font-weight: 400; }
 .filled { border-color: #d6def8; background: #e8eefd; }
+.fpGrid + .buttonRow .button { gap: 6px; }
+.fpGrid + .buttonRow svg { width: 15px; height: 15px; }
 .dial { display: inline-flex; align-self: stretch; align-items: center; margin: 0 4px 0 -4px; padding-right: 8px; border-right: 1px solid #cfd8f5; color: #71717a; font-style: normal; }
 
 /* Voice-based booking in a pastel card: copy across the top, the voice booking phone below it on the right, running
@@ -416,3 +517,39 @@
   .fpHead span { white-space: normal; }
   .dial { display: none; }
 }
+
+/* Injection medicine details: the product's pale blue title band across the top of the panel */
+.medCard { padding-top: 0; overflow: hidden; }
+.panel .medBand { margin: 0 -20px 2px; padding: 12px 20px; background: #f2f5ff; color: #3f51d8; font-size: 13.5px; font-weight: 500; }
+
+/* Physician report: a one-page document, and the fax that delivered it */
+.report { gap: 14px; background: #f7f7fb; }
+.paper { display: grid; gap: 12px; padding: 18px 20px 20px; border: 1px solid #e6e6ee; border-radius: 10px; background: #fff; }
+.paperHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid #4a0fbf; }
+.paperHead img { width: 84px; height: auto; }
+.paperHead small { color: #71717a; font-size: 11.5px; }
+.paperTitle { font-size: 15px; font-weight: 600; }
+.paperRows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+.paperRows > span { display: grid; gap: 2px; font-size: 13px; }
+.paperRows small { color: #71717a; font-size: 11.5px; }
+.paperRows b { font-weight: 700; }
+.paperLines { display: grid; gap: 7px; padding-top: 2px; }
+.paperLines i { height: 6px; border-radius: 99px; background: #f0f0f4; }
+.paperLines i:nth-child(2) { width: 86%; }
+.paperLines i:nth-child(3) { width: 58%; }
+.faxed { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e6e6ee; border-radius: 10px; background: #fff; }
+.faxedIcon { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 8px; background: #efedff; color: #4a0fbf; }
+.faxed > span:nth-child(2) { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.faxed b { font-size: 13px; font-weight: 600; }
+.faxed small { color: #71717a; font-size: 12px; }
+
+/* Patient result email: the email's content in the white panel, with the attached report */
+.resultMailBody { display: grid; justify-items: start; gap: 9px; }
+.resultMailTag { padding: 3px 10px; border-radius: 999px; background: #efedff; color: #4a0fbf; font-size: 10.5px; font-style: normal; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.resultMailBody > b { font-size: 16px; font-weight: 700; }
+.resultMailBody > span:not(.resultMailFile) { color: #52525b; font-size: 13px; line-height: 1.5; }
+.resultMailFile { display: flex; align-items: center; gap: 10px; margin-top: 4px; padding: 8px 12px 8px 8px; border: 1px solid #e6e6ee; border-radius: 10px; }
+.resultMailFile > span:last-child { display: grid; gap: 1px; }
+.resultMailFile b { font-size: 12.5px; font-weight: 600; }
+.resultMailFile small { color: #71717a; font-size: 11.5px; }
+.pdf { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 7px; background: #fdecec; color: #c62828; font-size: 9.5px; font-weight: 800; }

@@ -4,7 +4,9 @@
 .screen {
   display: grid;
   grid-template-columns: calc(var(--u) * var(--side, 150)) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  /* A screen can set --screen-height to show as a cropped tab: the sidebar fits, the page runs off the bottom. */
+  height: var(--screen-height, auto);
   overflow: hidden;
   border: 1px solid #dcd9ef;
   border-radius: calc(var(--u) * 16);
@@ -49,7 +51,7 @@
 .promo i { display: inline-flex; justify-content: center; align-items: center; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 2); padding: calc(var(--u) * 5) 0; border-radius: calc(var(--u) * 6); background: #3f51d8; color: #fff; font-size: calc(var(--u) * 8.5); font-style: normal; font-weight: 600; white-space: nowrap; }
 .promo i svg { width: calc(var(--u) * 9); height: calc(var(--u) * 9); }
 
-.main { display: grid; align-content: start; gap: calc(var(--u) * 12); min-width: 0; padding: calc(var(--u) * 14); }
+.main { display: grid; grid-auto-rows: max-content; align-content: start; gap: calc(var(--u) * 12); min-width: 0; padding: calc(var(--u) * 14); }
 
 /* Smaller frames drop the greeting from the top bar. Phones show the same screen as desktops, scaled down. */
 @container (max-width: 700px) {

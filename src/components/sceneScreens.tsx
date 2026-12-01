@@ -52,16 +52,30 @@ const portalScenes: Record<string, ReactNode> = {
     <Button>Book dose 2 · Mon, Feb 15, 11:00 am</Button>
   </div>,
 
-  patientProfile: <div className={`${styles.panel} ${styles.physician}`}>
-    <div className={styles.photo}>
-      <span className={styles.photoCircle} aria-hidden="true" />
-      <Image src="/assets/independent-pharmacies-hero.png" alt="" width={1086} height={1448} sizes="240px" />
-    </div>
-    <div className={styles.stack}>
-      <Field label="Family physician"><Input value="Dr. Daniel Reyes" /></Field>
-      <Field label="Clinic"><Input value="Elm Street Family Health" /></Field>
-      <Field label="Fax"><Input value="(519) 555-0193" /></Field>
-    </div>
+  // The patient's own profile in the portal: their details, and the family physician the pharmacy has on file.
+  patientProfile: <div className={`${styles.panel} ${styles.profile}`}>
+    <span className={styles.profileHead}>
+      <span className={styles.profileAvatar}>PS</span>
+      <span className={styles.profileName}><b>Priya Shah</b><small>My profile</small></span>
+      <span className={styles.profileEdit}>Edit</span>
+    </span>
+    <span className={styles.profileGrid}>
+      <span><small>Date of birth</small><b>Mar 14, 1986</b></span>
+      <span><small>Health card</small><b>•••• ••• 482</b></span>
+      <span><small>Phone</small><b>(519) 555-0142</b></span>
+      <span><small>Email</small><b>priya.shah@email.com</b></span>
+    </span>
+    <span className={styles.doctor}>
+      <span className={styles.doctorLabel}>Family physician</span>
+      <span className={styles.doctorRow}>
+        <span className={styles.doctorPhoto}><Image src="/assets/independent-pharmacies-hero.png" alt="" width={1086} height={1448} sizes="120px" /></span>
+        <span className={styles.doctorText}><b>Dr. Daniel Reyes</b><small>Elm Street Family Health</small></span>
+      </span>
+      <span className={styles.doctorContact}>
+        <span><small>Phone</small><b>(519) 555-0186</b></span>
+        <span><small>Fax</small><b>(519) 555-0193</b></span>
+      </span>
+    </span>
   </div>,
 };
 
@@ -89,7 +103,7 @@ const minorScenes: Record<string, ReactNode> = {
     <p className={styles.panelHead}>Health flags<small>Shown on the record</small></p>
     <Flag flag="pregnant" label="Pregnant" />
     <Flag flag="breastfeeding" label="Breastfeeding" />
-    <Flag flag="allergic" label="Allergic to medicine" detail="Penicillin" />
+    <Flag flag="allergic" label="Allergic to medicine" />
     <Flag flag="immunocompromised" label="Immunocompromised" />
   </div>,
 
@@ -113,7 +127,7 @@ const portalLabels: Record<string, string> = {
   portalRx: "Requesting a new prescription: image uploaded, pick-up chosen and a date set",
   portalReminders: "Answering two follow-up questions by choosing one answer each",
   portalDoseReplies: "Booking the second vaccine dose for Monday, February 15 at 11:00 am on a calendar",
-  patientProfile: "Family physician details on the patient's profile",
+  patientProfile: "The patient's own profile in the portal, with their details and their family physician, Dr. Daniel Reyes of Elm Street Family Health",
 };
 
 // Vaccinations ("Public immunization at clinic speed")
@@ -147,21 +161,29 @@ const vaccinationScenes: Record<string, ReactNode> = {
     <span className={styles.muted2}>Your saved preference stays Left deltoid.</span>
   </div>,
 
-  injections: <div className={styles.panel}>
-    <Head title="Vitamin B12 injection" note="Series of 3" />
-    <Rows rows={[
-      { title: "Dose 1", detail: "Given Nov 3", status: "Given", tone: "ok" },
-      { title: "Dose 2", detail: "Booked Dec 1, 10:00 am", status: "Booked", tone: "info" },
-      { title: "Dose 3", detail: "Rebooking link sends Dec 22", status: "Scheduled", tone: "neutral" },
-    ]} />
+  // The medicine details step of an injection visit, as in the product: a pale blue title band, then the fields.
+  injections: <div className={`${styles.panel} ${styles.medCard}`}>
+    <p className={styles.medBand}>Medicine details</p>
+    <span className={styles.pair}>
+      <Field label="Medicine name*"><Input value="Prolia" /></Field>
+      <Field label="Strength*"><Input value="60 mg" /></Field>
+    </span>
+    <span className={styles.pair}>
+      <Field label="DIN*"><Input value="02343541" /></Field>
+      <Field label="Lot*"><Input value="1162843" /></Field>
+    </span>
+    <span className={styles.pair}>
+      <Field label="Expiry date*"><Input lead="calendar" value="01/25/2027" /></Field>
+      <Field label="Site of administration*"><Select value="Right arm" /></Field>
+    </span>
   </div>,
 
   groupBooking: <div className={styles.panel}>
     <Head title="Group booking · Flu vaccine" note="3 people" />
     <Rows rows={[
       { title: "Maria Lopez", detail: "Sat, Dec 12 · 10:30 am", lead: <Avatar initials="ML" /> },
-      { title: "Daniel Lopez", detail: "Sat, Dec 12 · 11:15 am", lead: <Avatar initials="DL" /> },
-      { title: "Sofia Lopez, 9", detail: "Mon, Dec 14 · 4:00 pm", lead: <Avatar initials="SL" /> },
+      { title: "Daniel Lopez", detail: "Sat, Dec 12 · 10:40 am", lead: <Avatar initials="DL" /> },
+      { title: "Sofia Lopez", detail: "Sat, Dec 12 · 10:50 am", lead: <Avatar initials="SL" /> },
     ]} />
     <span className={styles.buttonRow}><Button outline><Glyph name="plus" />Add person</Button></span>
   </div>,
@@ -176,28 +198,25 @@ const vaccinationScenes: Record<string, ReactNode> = {
 
 // Dose reminders ("More completed dose series")
 const reminderScenes: Record<string, ReactNode> = {
-  // The dose reminder email patients receive, as ZeeNovo sends it. It runs off the card's bottom edge.
+  // The patient's inbox with the dose reminder at the top, unread, among their other mail. It runs off the card's
+  // bottom edge.
   doseReminders: <div className={styles.rmailStage}>
-    <div className={styles.rmail}>
-      <span className={styles.rmailTop}>
-        <span className={styles.rmailLogo}><Image src="/assets/zeenovo-navbar-logo.svg" alt="" width={143} height={45} /></span>
-        <small>Clinical appointments,<br />handled.</small>
-      </span>
-      <span className={styles.rmailBody}>
-        <i className={styles.rmailTag}>Reminder</i>
-        <b className={styles.rmailTitle}>Time for your next dose</b>
-        <p>Hi Priya Shah,</p>
-        <p>This is a friendly reminder from <b>Northfield Pharmacy</b> about your upcoming dose.</p>
-        <span className={styles.rmailDose}>
-          <i>Your dose</i>
-          <span><small>Service</small><b>Shingrix · Dose 2 of 2</b></span>
+    <div className={styles.mbox}>
+      <span className={styles.mboxTop}><b>Inbox</b><small>1 unread</small></span>
+      <span className={styles.mboxSearch}><Glyph name="search" />Search mail</span>
+      {[
+        { from: "Northfield Pharmacy", initials: "NP", subject: "Time for your next dose", preview: "Hi Priya Shah, your Shingrix dose 2 of 2 is due. Book appointment", time: "9:02 am", unread: true },
+        { from: "Maria Lopez", initials: "ML", subject: "Dinner on Friday?", preview: "We're thinking 7 at our place. Let me know if that works", time: "Yesterday" },
+        { from: "Daniel Wong", initials: "DW", subject: "Photos from the weekend", preview: "Here are the ones from the trail. The last one is my favourite", time: "Jan 30" },
+        { from: "Northfield Pharmacy", initials: "NP", subject: "Appointment confirmed", preview: "Shingrix dose 1 of 2, Tue, Dec 15 at 10:30 am", time: "Dec 15" },
+      ].map((mail) => <span key={mail.subject} className={`${styles.mboxRow} ${mail.unread ? styles.mboxUnread : ""}`}>
+        <span className={styles.mboxAvatar}>{mail.initials}</span>
+        <span className={styles.mboxText}>
+          <span className={styles.mboxLine}><b>{mail.from}</b><small>{mail.time}</small></span>
+          <span className={styles.mboxSubject}>{mail.subject}</span>
+          <span className={styles.mboxPreview}>{mail.preview}</span>
         </span>
-        <span className={styles.rmailActions}>
-          <span className={styles.rmailPrimary}>Book appointment</span>
-          <span className={styles.rmailSecondary}>I already received this dose</span>
-        </span>
-        <p className={styles.rmailNote}>Follow your prescribed schedule and contact Northfield Pharmacy with any questions about your medication.</p>
-      </span>
+      </span>)}
     </div>
   </div>,
 
@@ -256,24 +275,30 @@ const testingScenes: Record<string, ReactNode> = {
     <Checkbox label="Last eye exam date" />
   </div>,
 
-  poctPhysicianReport: <div className={styles.panel}>
-    <Head title="Physician report" note="Blood glucose" />
-    <Field label="To"><Input value="Dr. Daniel Reyes · (519) 555-0193" /></Field>
-    <span className={styles.buttonRow}><Badge tone="ok">Faxed 2:14 pm</Badge><Button outline><Glyph name="printer" />Send again</Button></span>
+  // The physician report as a one-page document, and the fax that took it to the family physician.
+  poctPhysicianReport: <div className={`${styles.panel} ${styles.report}`}>
+    <span className={styles.paper}>
+      <span className={styles.paperHead}><Image src="/assets/zeenovo-navbar-logo.svg" alt="" width={143} height={45} /><small>Point-of-care test report</small></span>
+      <b className={styles.paperTitle}>Physician report</b>
+      <span className={styles.paperRows}>
+        <span><small>Patient</small>Priya Shah</span>
+        <span><small>Test</small>Blood glucose, fasting</span>
+        <span><small>Result</small><b>6.8 mmol/L</b></span>
+        <span><small>Tested</small>Feb 10, 9:40 am</span>
+      </span>
+      <span className={styles.paperLines}><i /><i /><i /></span>
+    </span>
+    <span className={styles.faxed}><span className={styles.faxedIcon}><Glyph name="send" /></span><span><b>Faxed to Dr. Daniel Reyes</b><small>(519) 555-0193 · 9:52 am</small></span><Badge tone="ok">Delivered</Badge></span>
   </div>,
 
+  // The email the patient receives: a short note and the report attached.
   poctPatientReport: <div className={styles.panel}>
-    <span className={styles.mailHead}>
-      <span className={styles.mailFrom}><span className={styles.brandMark}>N</span><span><b>Your test result</b><small>Northfield Pharmacy · To priya.shah@email.com</small></span></span>
+    <span className={styles.resultMailBody}>
+      <i className={styles.resultMailTag}>Test result</i>
+      <b>Your test result is ready</b>
+      <span>Hi Priya, Northfield Pharmacy has attached your blood glucose report.</span>
+      <span className={styles.resultMailFile}><span className={styles.pdf}>PDF</span><span><b>blood-glucose-report.pdf</b><small>84 KB</small></span></span>
     </span>
-    <span className={styles.result}>
-      <span className={styles.resultTop}><small>Blood glucose · fasting</small><Badge tone="ok">In target</Badge></span>
-      <b>6.8 <em>mmol/L</em></b>
-      <span className={styles.range}><i style={{ left: "70%" }} /></span>
-      <span className={styles.rangeScale}><span>4.0</span><span>Target 4.0 to 7.0 mmol/L</span><span>7.0</span></span>
-    </span>
-    <span className={styles.mailFacts}><span><small>Tested</small>Feb 10 · 9:40 am</span><span><small>Device</small>Accu-Chek Guide</span></span>
-    <span className={styles.submitRow}><span><Glyph name="check" />Sent 9:52 am</span><Button outline><Glyph name="send" />Resend</Button></span>
   </div>,
 };
 
@@ -313,6 +338,7 @@ const appointmentScenes: Record<string, ReactNode> = {
       <Field label="Phone*"><span className={`${styles.input} ${styles.filled}`}><i className={styles.dial}>+1</i>(519) 555-0186</span></Field>
       <Field label="Fax*"><span className={`${styles.input} ${styles.filled}`}><i className={styles.dial}>+1</i>(519) 555-0193</span></Field>
     </span>
+    <span className={styles.buttonRow}><Button>Save &amp; Next<Glyph name="right" /></Button></span>
   </div>,
 
   preVisitQuestionnaire: <div className={styles.panel}>
@@ -435,38 +461,55 @@ const incidentScenes: Record<string, ReactNode> = {
 };
 
 // Multi-location groups privacy ("The same privacy rules on every screen")
+// The enterprise dashboard's own pieces: the province map, the member pharmacy table, bar breakdowns and the hidden
+// figure markers. A figure below the privacy threshold shows the dashed "Insufficient data" pill, never a zero.
+const Hidden = () => <span className={styles.entHidden}><Glyph name="eyeOff" />Insufficient data</span>;
+const EntBars = ({ rows }: { rows: [string, string | null, number][] }) => <span className={styles.entBars}>
+  {rows.map(([name, value, share]) => <span key={name} className={styles.entBar}>
+    <span>{name}</span>
+    {value === null
+      ? <Hidden />
+      : <><i className={styles.entTrack}><b style={{ width: `${share}%` }} /></i><strong>{value}</strong></>}
+  </span>)}
+</span>;
+
 const privacyScenes: Record<string, ReactNode> = {
-  minimumCohort: <div className={styles.panel}>
-    <Head title="Flu vaccines by location" note="This month" />
-    <span className={styles.cells}>
-      <span>Location</span><span>Visits</span><span>Completed</span>
-      <span>Elm Street</span><span>212</span><span>96%</span>
-      <span>King Street</span><span>148</span><span>94%</span>
-      <span>Riverside</span><span className={styles.hidden}>Insufficient data</span><span className={styles.hidden}>—</span>
+  minimumCohort: <div className={`${styles.panel} ${styles.ent}`}>
+    <span className={styles.entHead}><b>Services by province</b><small>Completed services this month, by province.</small></span>
+    <span className={styles.entMap}>
+      <span className={styles.entMapArt}>
+        <Image src="/assets/enterprise-services-map.svg" alt="" width={480} height={414} unoptimized />
+        <span className={styles.entLegend}><span>Fewer</span><i /><i /><i /><i /><span>More</span><i className={styles.entLegendHidden} /><span>Insufficient data</span></span>
+      </span>
+      <span className={styles.entProvinces}>
+        {([["Ontario", "1,048", 100], ["Alberta", "480", 46], ["British Columbia", "306", 29], ["Nova Scotia", "175", 17], ["Saskatchewan", null, 0]] as const).map(([name, value, share]) => <span key={name} className={styles.entProvince}>
+          <span className={styles.entProvinceTop}><span>{name}</span>{value === null ? <Hidden /> : <strong>{value}</strong>}</span>
+          {value !== null && <i className={styles.entTrack}><b style={{ width: `${share}%` }} /></i>}
+        </span>)}
+      </span>
     </span>
   </div>,
 
-  suppression: <div className={styles.panel}>
-    <span className={styles.cells}>
-      <span>Age band</span><span>Visits</span><span>Share</span>
-      <span>18 to 44</span><span className={styles.hidden}>Protected</span><span className={styles.hidden}>—</span>
-      <span>45 to 64</span><span className={styles.hidden}>Protected</span><span className={styles.hidden}>—</span>
-      <span>All ages</span><span>360</span><span>100%</span>
+  suppression: <div className={`${styles.panel} ${styles.ent}`}>
+    <span className={styles.entHead}><b>Member pharmacies <small>18</small></b><small>Some figures are hidden so they can&apos;t be worked out from the network totals.</small></span>
+    <span className={styles.entTable}>
+      <span className={styles.entThead}><span>Pharmacy</span><span>Services completed</span><span>Unique patients</span></span>
+      {([["Hamilton Mountain Drugs", "23", "18"], ["Prairie Care", "0", "0"], ["Dartmouth Crossing Pharmacy", null, null], ["Riverside Drugs", null, null]] as const).map(([name, services, patients]) => <span key={name} className={styles.entTrow}>
+        <b>{name}</b>
+        <span>{services ?? <Hidden />}</span>
+        <span>{patients ?? <Hidden />}</span>
+      </span>)}
     </span>
   </div>,
 
-  privacyFilters: <div className={styles.panel}>
-    <span className={styles.pair}>
-      <Field label="Location"><Select value="Riverside" /></Field>
-      <Field label="Age band"><Select value="65 and over" /></Field>
-    </span>
-    <span className={styles.alert}><Glyph name="lock" /><span><b>Insufficient data</b>This filter would show a group below the privacy threshold.</span></span>
+  privacyFilters: <div className={`${styles.panel} ${styles.ent}`}>
+    <span className={styles.entHead}><b>Booking origin</b><small>Where this month&apos;s bookings came from.</small></span>
+    <EntBars rows={[["Pharmacy website", "1,120", 100], ["Booked by staff", "702", 63], ["Chain site", "640", 57], ["ZeeNovo directory", null, 0]]} />
   </div>,
 
-  privacyBroaderCuts: <div className={styles.panel}>
-    <Field label="Period"><Segment options={["Day", "Week", "Month"]} value="Month" /></Field>
-    <Field label="Age"><Segment options={["Under 45", "45 to 64", "65+"]} value="65+" /></Field>
-    <span className={styles.muted2}>Daily figures are too small for this group, so monthly totals are shown.</span>
+  privacyBroaderCuts: <div className={`${styles.panel} ${styles.ent}`}>
+    <span className={styles.entHead}><b>Assessments by condition</b><small>Smaller conditions are grouped together.</small></span>
+    <EntBars rows={[["Urinary tract infection", "182", 100], ["Dermatitis", "121", 66], ["Acne", "96", 53], ["Allergic rhinitis", "78", 43], ["Shingles", null, 0]]} />
   </div>,
 
   noPatientData: <div className={styles.panel}>
@@ -478,19 +521,23 @@ const privacyScenes: Record<string, ReactNode> = {
     ]} />
   </div>,
 
-  privacySameRules: <div className={styles.panel}>
-    <Rows rows={[
-      { title: "Cards and charts", status: "Same rules", tone: "ok" },
-      { title: "Tables and rankings", status: "Same rules", tone: "ok" },
-      { title: "Comparisons and downloads", status: "Same rules", tone: "ok" },
-    ]} />
+  privacySameRules: <div className={`${styles.panel} ${styles.ent}`}>
+    <span className={styles.entHead}><b>Reading hidden figures</b><small>Figures that can&apos;t be shown are marked, never shown as zero.</small></span>
+    <span className={styles.entKey}>
+      <span><Hidden /></span><span>Too few to show without risk to privacy.</span>
+      <span><u>Not recorded</u></span><span>ZeeNovo doesn&apos;t record this figure yet.</span>
+      <span>–</span><span>Nothing to measure this month.</span>
+    </span>
   </div>,
 
-  privacyContext: <div className={styles.panel}>
-    <Stat label="Follow-ups completed" value="72%" note="Response rate 81%" tone="info" />
-    <span className={styles.stats}>
-      <Stat label="Completed" value="144" />
-      <Stat label="Sent" value="200" />
+  privacyContext: <div className={`${styles.panel} ${styles.ent}`}>
+    <span className={styles.entHead}><b>Appointment completion</b><small>Completed out of booked, per pharmacy.</small></span>
+    <span className={styles.entRates}>
+      {([["Lakeshore Apothecary", "88.9%", "72 of 81", 89], ["Whyte Ave Pharmacy", "88.9%", "64 of 72", 89], ["Glebe Apothecary", "92.1%", "58 of 63", 92], ["Commercial Drive Rx", "87.2%", "41 of 47", 87]] as const).map(([name, rate, count, share]) => <span key={name} className={styles.entRate}>
+        <b>{name}</b>
+        <i className={styles.entTrack}><b style={{ width: `${share}%` }} /></i>
+        <span><strong>{rate}</strong><small>{count}</small></span>
+      </span>)}
     </span>
   </div>,
 };
@@ -552,18 +599,18 @@ const moreLabels: Record<string, string> = {
   quickVaccineFlow: "Quick Complete for a publicly funded flu vaccine: screening and consent done, route and site filled in",
   vaccineAutofill: "Saved vaccine preferences for the season: vaccine, lot and expiry fill in on every visit",
   vaccineEditVisit: "Changing the injection site for one visit without changing the saved preference",
-  injections: "A three-dose vitamin B12 injection series: one given, one booked, one rebooking link scheduled",
+  injections: "The medicine details of a Prolia injection: strength, DIN, lot, expiry date and site of administration",
   groupBooking: "One group booking for three family members, each at their own time and with their own record",
   walkIn: "Ahmed Khan as a walk-in at 2:10 pm, added to today's calendar",
-  doseReminders: "ZeeNovo's dose reminder email from Northfield Pharmacy: time for the second Shingrix dose, with buttons to book an appointment or say the dose was already received",
+  doseReminders: "A patient's inbox with an unread dose reminder from Northfield Pharmacy at the top: time for the second Shingrix dose",
   reminderBookingLink: "Choosing a time for the next dose from the reminder",
   doseElsewhere: "A patient reporting the dose was given at another clinic",
   reminderHistory: "Reminders sent to a patient, each with its status",
   poct: "Recording a blood glucose result with the testing device",
   poctDevices: "Three registered testing devices, one due for a check",
   poctWorkflows: "The diabetes-enhanced testing workflow with its extra checks",
-  poctPhysicianReport: "A physician report faxed from the test result",
-  poctPatientReport: "The result email the patient receives: fasting blood glucose of 6.8 mmol/L, within the 4.0 to 7.0 target range",
+  poctPhysicianReport: "A one-page physician report of a blood glucose test, faxed to the family physician and delivered",
+  poctPatientReport: "The email the patient receives from the pharmacy: their test result is ready, with the report attached as a PDF",
   csvImport: "A CSV export of 2,418 patients uploaded successfully, with its columns matched to ZeeNovo and ready to import",
   familyDoctor: "Looking up the family physician by name: their name, registration number, city, phone and fax filled in",
   preVisitQuestionnaire: "A patient answering intake questions before the visit",
@@ -578,13 +625,13 @@ const moreLabels: Record<string, string> = {
   caseManagement: "Incident cases with owners and statuses",
   actionPlans: "An action plan with three steps, two done",
   deidentify: "Patient and staff details hidden in shared reports",
-  minimumCohort: "Results by location, with a small location shown as insufficient data",
-  suppression: "Figures protected so they can't be worked out from the total",
-  privacyFilters: "A filter combination blocked because the group would be too small",
-  privacyBroaderCuts: "Monthly periods and broad age bands used instead of narrower cuts",
+  minimumCohort: "A map of completed services by province, with Saskatchewan shown as insufficient data",
+  suppression: "The member pharmacy table, with small pharmacies' figures hidden as insufficient data",
+  privacyFilters: "Bookings by origin, with the ZeeNovo directory hidden as insufficient data",
+  privacyBroaderCuts: "Assessments by condition, with smaller conditions grouped and shingles hidden as insufficient data",
   noPatientData: "Patient details that are never shown on the dashboard",
-  privacySameRules: "The same privacy rules on cards, charts, tables and downloads",
-  privacyContext: "A completion rate shown with its numerator, denominator and response rate",
+  privacySameRules: "The markers used for hidden figures: insufficient data, not recorded, and nothing to measure",
+  privacyContext: "Appointment completion for each pharmacy, shown as a rate with the counts behind it",
   performanceView: "Estimated revenue for the month by service",
   billingPins: "The billing PIN shown for a minor ailment visit in Ontario",
   followupTracking: "Three follow-ups with their status and treatment outcome: scheduled, recovered and complete, and persistent symptoms",

@@ -78,21 +78,22 @@ function StatusIcon({ completed = false }: { completed?: boolean }) {
 }
 
 // Generic stand-in for the national reporting card: a submission list, no third-party logo.
+// The ISMP Canada reporting list in ZeeNovo Assure: incident number, incident type and date, and where each report is.
 const submissions = [
-  { type: "Near miss", detail: "Wrong strength caught at final check", sent: true },
-  { type: "Incident", detail: "Label directions corrected", sent: true },
-  { type: "Near miss", detail: "Look-alike product selected", sent: false },
+  { id: "ZA-INC / 1 / 26 / 0010", type: "Incorrect Strength", date: "Nov 24, 2026", sent: false },
+  { id: "ZA-INC / 1 / 26 / 0009", type: "Incorrect Prescriber", date: "Nov 6, 2026", sent: true },
+  { id: "ZA-INC / 1 / 26 / 0008", type: "Incorrect Quantity", date: "Nov 6, 2026", sent: true },
 ];
+const submitTabs = [["Needs review", 1], ["Sent", 2], ["Problems", 0], ["All", 3]] as const;
 
 export function NationalReportingPreview() {
-  return <div className={styles.submitPanel} role="img" aria-label="Incident reports with patient details removed, sent for national reporting"><div className={styles.submitCard}>
-    <div className={styles.submitHeader}>
-      <div><div className={styles.submitHeading}>National reporting</div><div className={styles.submitSubtitle}>Patient details removed before sending</div></div>
-      <span className={styles.submitBadge}>Anonymised</span>
-    </div>
-    <div className={styles.submitRows}>{submissions.map(item => <div className={styles.submitRow} key={item.detail}>
-      <div className={styles.submitText}><b>{item.type}</b><span>{item.detail}</span></div>
-      <span className={`${styles.submitPill} ${item.sent ? "" : styles.submitPillQueued}`}><StatusIcon completed={item.sent} />{item.sent ? "Sent" : "Queued"}</span>
+  return <div className={styles.submitPanel} role="img" aria-label="ISMP Canada reporting in ZeeNovo Assure: one incident needs review, two have been sent to ISMP Canada"><div className={styles.submitCard}>
+    <div className={styles.submitHeading}>ISMP Canada reporting</div>
+    <div className={styles.submitSubtitle}>Personal information removed, checked, then sent</div>
+    <div className={styles.submitTabs}>{submitTabs.map(([label, count]) => <span key={label} className={label === "All" ? styles.submitTabActive : ""}>{label}<i>{count}</i></span>)}</div>
+    <div className={styles.submitRows}>{submissions.map(item => <div className={styles.submitRow} key={item.id}>
+      <div className={styles.submitText}><b>{item.id}</b><span>{item.type} · {item.date}</span></div>
+      <span className={`${styles.submitPill} ${item.sent ? "" : styles.submitPillQueued}`}><StatusIcon completed={item.sent} />{item.sent ? "Sent" : "Needs review"}</span>
     </div>)}</div>
   </div></div>;
 }

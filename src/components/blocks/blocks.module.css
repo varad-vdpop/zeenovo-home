@@ -39,6 +39,9 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 
 /* Follow-up section with content-led height: the copy needs its own bottom padding once the fixed height is gone. */
 .leadFollowup.leadFollowup { height: auto; min-height: 646px; margin-top: 0; }
+/* The inner grid fills the section's min-height, so the visual reaches its bottom edge (no strip of the section's
+   background under a phone that runs off the bottom). */
+.leadFollowup.leadFollowup > div { min-height: inherit; }
 .leadFollowup.leadFollowup > div > div:last-child { padding-bottom: 79px; }
 
 /* Clinical workflow section holding a real form or calculator. */
@@ -398,14 +401,15 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
   .evidenceCard p { font-size: 14px; }
 }
 
-/* The storefront (Sites) screen in the left-hand panel: a wide desktop site in a browser-height window, starting
-   48px in and clipped where the purple panel ends, so it reads as a landscape page rather than a square. */
-@media (min-width: 761px) {
-  .workflowUi.workflowSitesWide { --sites-units: 880; --sites-crop: 440px; left: 48px; width: 900px; transform: translateY(-50%); }
+/* The storefront (Sites) screen in the left-hand panel: a desktop site, centred and whole inside the purple half,
+   tall enough to show the hero and the service cards under it. */
+@media (min-width: 1200px) {
+  .workflowUi.workflowSitesWide { --sites-units: 760; width: calc(100% - 96px); }
 }
 @media (min-width: 761px) and (max-width: 1199px) {
-  .workflowUi.workflowSitesWide { --sites-crop: 400px; left: 28px; width: 760px; }
+  .workflowUi.workflowSitesWide { width: calc(100% - 56px); }
 }
+
 
 /* The second half of a split feature list opens with its own heading, set apart from the first half. */
 .secondHead { margin-top: 112px; }

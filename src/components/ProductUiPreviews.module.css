@@ -123,13 +123,15 @@
 .metricTrend > div:first-child { display: flex; align-items: center; gap: 1.489cqw; padding: 1.489cqw 2.98cqw; border-radius: 100cqw; background: #f0fdf4; color: #00a63e; font-weight: 600; }
 .metricTrend .icon { width: 4.471cqw; height: 4.471cqw; }
 
-.submitPanel { aspect-ratio: 340 / 248; color: #16133a; font-family: var(--font-jakarta), Arial, sans-serif; }
+.submitPanel { aspect-ratio: 340 / 284; color: #16133a; font-family: var(--font-jakarta), Arial, sans-serif; }
 .submitCard { position: absolute; inset: 0; padding: 5.6cqw 5.6cqw 0; border-radius: 4.7cqw; background: #fff; overflow: hidden; box-shadow: 0 2.4cqw 6cqw rgba(59, 48, 157, .08); }
-.submitHeader { display: flex; justify-content: space-between; align-items: flex-start; gap: 3cqw; }
 .submitHeading { font-size: 4.5cqw; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
 .submitSubtitle { margin-top: 1.2cqw; color: #6b6880; font-size: 3cqw; letter-spacing: 0; line-height: 1.45; }
-.submitBadge { flex: none; padding: 1.3cqw 2.8cqw; border-radius: 100cqw; background: #eef2ff; color: #3b309d; font-size: 2.8cqw; font-weight: 600; letter-spacing: .01em; line-height: 1.25; }
-.submitRows { display: flex; flex-direction: column; gap: 2.2cqw; margin-top: 4.4cqw; }
+.submitTabs { display: grid; grid-template-columns: 1.45fr 1fr 1.2fr .8fr; margin-top: 4cqw; padding: .9cqw; border-radius: 2.4cqw; background: #f3f4f8; }
+.submitTabs span { display: flex; justify-content: center; align-items: center; gap: 1.1cqw; padding: 1.5cqw 0; border-radius: 1.7cqw; color: #6b6880; font-size: 2.6cqw; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.submitTabs i { color: #9a98aa; font-style: normal; }
+.submitTabs .submitTabActive { background: #fff; color: #16133a; font-weight: 600; }
+.submitRows { display: flex; flex-direction: column; gap: 2.2cqw; margin-top: 3cqw; }
 .submitRow { display: flex; align-items: center; gap: 3cqw; padding: 2.5cqw 3.4cqw; border-radius: 3cqw; background: #f6f8ff; }
 .submitText { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: .9cqw; font-size: 3.2cqw; line-height: 1.3; }
 .submitText b { font-weight: 600; letter-spacing: -0.005em; }

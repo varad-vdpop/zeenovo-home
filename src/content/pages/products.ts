@@ -118,7 +118,7 @@ export const productPages: Record<string, PageContent> = {
         { title: "Interpreted", text: "The pharmacist records the interpretation and next step.", icon: "dayFollowups" },
         { title: "Documented", text: "A physician report to fax and a patient report by email.", icon: "dayRevenue" },
       ] },
-      {"type": "featureIndex", "eyebrow": "Key features", "title": "Testing that stays / with the visit.", "side": "Blood glucose, blood pressure, haemoglobin and COVID-19.", "groups": [{"title": "Point-of-care testing", "ids": ["poct", "poctDevices", "poctWorkflows", "poctPhysicianReport", "poctPatientReport"]}], "art": "assessmentPanel", "artAlt": "Guided safety check in an assessment"},
+      {"type": "featureIndex", "eyebrow": "Key features", "title": "Testing that stays / with the visit.", "side": "Blood glucose, blood pressure, haemoglobin and COVID-19.", "groups": [{"title": "Point-of-care testing", "ids": ["poct", "poctDevices", "poctPhysicianReport", "poctPatientReport"]}], "art": "assessmentPanel", "artAlt": "Guided safety check in an assessment"},
       { type: "faq", eyebrow: "Questions", title: "Common questions.", items: [
         { q: "Does it connect to my testing device?", a: "Not today. Results are entered by hand." },
         { q: "Who interprets the result?", a: "The pharmacist interprets the result and decides the next step." },

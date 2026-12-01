@@ -188,7 +188,7 @@ function ReportCards() {
     <ScrollFade as="article" className="report-card fast"><h3>Guided Incident<br />Reporting</h3><p>Structured fields for what happened, the process<br />stage, discovery and contributing factors.</p><ReportingTimerPreview /></ScrollFade>
     <ScrollFade as="article" className="report-card analytics"><h3>CQI With a Paper Trail</h3><p>Link incidents, record the learning and give<br />every action an owner and a due date.</p><AnalyticsPreview animated /></ScrollFade>
     <ScrollFade as="article" className="report-card team"><h3>SOPs and Staff Competency</h3><p>Assign the current SOP version, track sign-off<br />and assess staff by role.</p><Button href="/products/assure/incident-reporting">Explore</Button><Image className="team-wave" src={asset.reportingWave} alt="" width={787} height={181} /><div className="team-photo"><Cover src={asset.teamPhoto} alt="Healthcare team" /></div></ScrollFade>
-    <ScrollFade as="article" className="report-card nidr"><h3>Submitted to ISMP Canada</h3><p>Incident data goes to ISMP Canada&apos;s National<br />Incident Data Repository.</p><div className="nidr-logo"><NationalReportingPreview /></div></ScrollFade>
+    <ScrollFade as="article" className="report-card nidr"><h3>Submitted to ISMP Canada</h3><p>Incident data goes to ISMP Canada&apos;s National <br />Incident Data Repository.</p><div className="nidr-logo"><NationalReportingPreview /></div></ScrollFade>
   </div>
   {/* SOPs, role-based staff assessments and the pharmacy self-assessment, each with its Assure screen. */}
   <div className="report-grid-more">
