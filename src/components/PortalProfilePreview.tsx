@@ -17,7 +17,7 @@ function Glyph({ name }: { name: keyof typeof icon }) {
 }
 
 export default function PortalProfilePreview() {
-  return <AppScreen className={styles.panel} app="portal" active="Profile" crumbs={["Home", "Profile"]} initials="PS"
+  return <AppScreen className={styles.panel} app="portal" phonePage active="Profile" crumbs={["Home", "Profile"]} initials="PS"
     label="A patient's profile in the ZeeNovo Patient Portal: their own details, their family doctor saved once for every visit, and a note that the record is stored in Canada with every access logged">
     <div className={styles.head}>
       <div><b>Profile</b><small>Only you and Northfield Pharmacy see your details.</small></div>

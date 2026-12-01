@@ -36,8 +36,10 @@
 .userIcon svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); fill: #16133a; stroke: none; }
 
 /* Sidebar */
-.sidebar { display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 16); padding: calc(var(--u) * 14) calc(var(--u) * 10); border-right: 1px solid #ececf1; background: #fff; }
+.sidebar { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 16); overflow: hidden; padding: calc(var(--u) * 14) calc(var(--u) * 10); border-right: 1px solid #ececf1; background: #fff; }
 .navTop, .navBottom { display: grid; align-content: start; gap: calc(var(--u) * 3); }
+/* A screen cropped to a tab can leave out the foot of the sidebar (View website, Help) instead of half showing it. */
+.navBottom { display: var(--nav-bottom, grid); }
 .navItem { display: flex; align-items: center; gap: calc(var(--u) * 7); padding: calc(var(--u) * 6) calc(var(--u) * 9); border-radius: calc(var(--u) * 7); color: #27272a; font-size: calc(var(--u) * 10); font-weight: 500; white-space: nowrap; }
 .sidebar svg { width: calc(var(--u) * 11); height: calc(var(--u) * 11); }
 .navItem.navOn { background: #3f51d8; color: #fff; }
@@ -51,9 +53,46 @@
 .promo i { display: inline-flex; justify-content: center; align-items: center; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 2); padding: calc(var(--u) * 5) 0; border-radius: calc(var(--u) * 6); background: #3f51d8; color: #fff; font-size: calc(var(--u) * 8.5); font-style: normal; font-weight: 600; white-space: nowrap; }
 .promo i svg { width: calc(var(--u) * 9); height: calc(var(--u) * 9); }
 
+/* Magistral: its own flask mark, the app switch and the pharmacy's account in the top bar, and a grouped sidebar. */
+.magistralLogo { display: flex; flex: none; align-items: center; gap: calc(var(--u) * 7); width: calc(var(--u) * (var(--side, 150) - 16)); }
+.magistralLogo i { display: grid; width: calc(var(--u) * 22); height: calc(var(--u) * 22); place-items: center; border-radius: calc(var(--u) * 6); background: #3f51d8; color: #fff; }
+.magistralLogo i svg { width: calc(var(--u) * 13); height: calc(var(--u) * 13); }
+.magistralLogo > span { display: grid; line-height: 1.1; }
+.magistralLogo b { font-size: calc(var(--u) * 10.5); font-weight: 700; }
+.magistralLogo sup { color: #3f51d8; font-size: .55em; }
+.magistralLogo small { color: #71717a; font-size: calc(var(--u) * 8); }
+.magistral .topbar { gap: calc(var(--u) * 12); padding: calc(var(--u) * 10) calc(var(--u) * 18) calc(var(--u) * 10) calc(var(--u) * 22); }
+.magistral .crumbs { margin-left: 0; }
+.appSwitch { display: flex; padding: calc(var(--u) * 3); border: 1px solid #e4e4e7; border-radius: calc(var(--u) * 8); background: #f4f4f7; font-size: calc(var(--u) * 8.5); white-space: nowrap; }
+.appSwitch > * { display: inline-flex; align-items: center; gap: calc(var(--u) * 4); padding: calc(var(--u) * 4) calc(var(--u) * 6); border-radius: calc(var(--u) * 6); color: #52525b; font-weight: 500; }
+.appSwitch b { background: #fff; color: #3f51d8; font-weight: 600; }
+.appSwitch svg { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
+.account { display: flex; align-items: center; gap: calc(var(--u) * 6); white-space: nowrap; }
+.account i { display: grid; width: calc(var(--u) * 22); height: calc(var(--u) * 22); place-items: center; border-radius: 50%; background: #3f51d8; color: #fff; font-size: calc(var(--u) * 8); font-style: normal; font-weight: 700; }
+.account > span { display: grid; line-height: 1.2; }
+.account b { font-size: calc(var(--u) * 9.5); font-weight: 700; }
+.account small { color: #71717a; font-size: calc(var(--u) * 8); }
+.navGroup { display: grid; gap: calc(var(--u) * 1); }
+.navGroup + .navGroup { margin-top: calc(var(--u) * 10); }
+.navHeading { padding: calc(var(--u) * 2) calc(var(--u) * 10) calc(var(--u) * 5); color: #71717a; font-size: calc(var(--u) * 6.4); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+/* The screens are cropped tabs, so the foot of the sidebar is never in view; it is left out rather than half shown. */
+.magistral .sidebar { min-width: 0; overflow: hidden; }
+.magistral .navBottom { display: none; }
+.magistral .sidebar { padding: calc(var(--u) * 16) calc(var(--u) * 12); }
+.magistral .navItem { gap: calc(var(--u) * 8); padding: calc(var(--u) * 6) calc(var(--u) * 10); font-size: calc(var(--u) * 9.5); }
+.magistral .main { gap: calc(var(--u) * 14); padding: calc(var(--u) * 18); }
+.magistral .navTop { gap: 0; }
+
 .main { display: grid; grid-auto-rows: max-content; align-content: start; gap: calc(var(--u) * 12); min-width: 0; padding: calc(var(--u) * 14); }
 
 /* Smaller frames drop the greeting from the top bar. Phones show the same screen as desktops, scaled down. */
 @container (max-width: 700px) {
   .hello { display: none; }
+}
+/* Phones, for screens that ask for it: the page alone, larger, under a top bar with the menu button. */
+@container (max-width: 520px) {
+  .phonePage .sidebar, .phonePage .appSwitch, .phonePage .account > span, .phonePage .crumbs, .phonePage .switch { display: none; }
+  .phonePage .main { grid-column: 1 / -1; }
+  .phonePage .menu { display: grid; place-items: center; }
+  .phonePage .menu svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
 }

@@ -27,7 +27,7 @@ const doses = [
 ] as const;
 
 export default function InjectionSeriesPreview() {
-  return <AppScreen className={styles.panel} app="clinicalAdmin" active="Appointments" crumbs={["Home", "Appointments", "Sarah Johnson"]}
+  return <AppScreen className={styles.panel} app="clinicalAdmin" phonePage active="Appointments" crumbs={["Home", "Appointments", "Sarah Johnson"]}
     label="A Prolia injection appointment in ZeeNovo Clinical at its Dose Reminders step: dose 1 completed on 2 June 2026, and doses 2 and 3 scheduled for 2 December 2026 and 2 June 2027">
     <AppointmentFlow
       steps={injectionSteps}

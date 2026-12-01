@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import type { TabGroup } from "@/components/blocks/FeatureTabs";
 import styles from "./RoleShowcase.module.css";
@@ -12,7 +12,8 @@ const STEP_MS = 4000;
 
 /** Role headings on the left (one open at a time, advancing on a timer), the open role's points on the right.
     Every role's text stays in the markup, so all of it remains readable by search engines and screen readers. */
-export default function RoleShowcase({ groups, reverse = false, feature = false }: { groups: TabGroup[]; reverse?: boolean; feature?: boolean }) {
+/** A group with a `screen` shows that app screen in the panel; its points stay in the markup for screen readers. */
+export default function RoleShowcase({ groups, reverse = false, feature = false }: { groups: (TabGroup & { screen?: ReactNode })[]; reverse?: boolean; feature?: boolean }) {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -72,7 +73,8 @@ export default function RoleShowcase({ groups, reverse = false, feature = false 
         <Image className={`${styles.lines} ${styles.linesB}`} src="/assets/clinical/workflow-lines.svg" alt="" width={940} height={758} />
         {groups.map((group, index) => (
           <div key={group.title} className={styles.panel} data-open={index === active} aria-hidden={index !== active}>
-            <div className={styles.frame}>
+            {group.screen && <div className={styles.screen}>{group.screen}</div>}
+            <div className={group.screen ? styles.visuallyHidden : styles.frame}>
               <ul className={styles.card} aria-label={`${group.title}: what ZeeNovo does`}>
                 {group.items.map(item => (
                   <li className={styles.item} key={item.title}>

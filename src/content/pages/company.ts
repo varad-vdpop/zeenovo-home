@@ -5,7 +5,6 @@ import type { PageContent } from "@/components/blocks/types";
 // Claims still awaiting sign-off are logged in copy-review/open-items/4-company.md, not on the page.
 
 const demo = { label: "Book a Demo", href: "/book-a-demo" };
-const trial = { label: "Start Free Trial", href: "https://auth.zeenovo.com/signup" };
 const contact = { label: "Contact Us", href: "/company/contact" };
 const ctaDefault = { type: "cta", eyebrow: "Get started", title: "See ZeeNovo with / your own services.", action: demo } as const;
 
@@ -16,21 +15,82 @@ export const companyPages: Record<string, PageContent> = {
   "/pricing": {
     meta: { title: "ZeeNovo pricing | No per-user fees", description: "Clinical C$29.99/month, Assure C$19.99/month, both C$44.99/month. Unlimited users and a pharmacy website on every plan." },
     blocks: [
-      { type: "hero", eyebrow: "Pricing", title: "Simple pricing. / No per-user fees.", description: "Every plan includes unlimited users and your pharmacy website. Prices are in Canadian dollars.", primary: trial, secondary: demo },
       {
         type: "pricing",
+        title: "Simple pricing. / No per-user fees.",
+        description: "Every plan includes unlimited users and your pharmacy website. Prices are in Canadian dollars.",
         plans: [
-          { name: "Assure", text: "Incident reporting, CQI and SOP compliance for one pharmacy.", price: "C$19.99", annual: "or C$199 a year", features: ["Incident and near-miss reporting", "Submission to ISMP Canada", "CQI meetings and corrective actions", "Pharmacy self-assessment", "Staff competency assessments", "SOP library and sign-off", "Safety analytics"], action: { label: "Start with Assure", href: "https://auth.zeenovo.com/signup" } },
-          { name: "Combo", text: "Clinical and Assure on one account, for less than both separately.", price: "C$44.99", annual: "or C$449.99 a year", featured: true, badge: "Most popular", features: ["Everything in Clinical", "Everything in Assure"], action: { label: "Get the Combo", href: "https://auth.zeenovo.com/signup" } },
-          { name: "Clinical", text: "Booking, guided clinical visits, documentation and follow-up.", price: "C$29.99", annual: "or C$299 a year", features: ["Minor ailments", "Vaccinations and injections", "Prescription requests", "Automated email follow-up", "Documents and physician fax", "Billing PINs"], action: { label: "Start with Clinical", href: "https://auth.zeenovo.com/signup" } },
-        ],
-        included: "ZeeNovo Sites, your pharmacy website with live booking, is included with Assure, Clinical and Combo.",
-        addons: [
-          { title: "ZeeNovo Magistral", text: "Non-sterile compounding records and batch control. Early access. Price on request.", action: { label: "Ask about early access", href: "/company/contact" } },
-          { title: "Patient Portal", text: "A patient login to book by voice, manage appointments, request prescriptions and answer follow-ups. Price on request.", action: { label: "See the Patient Portal", href: "/products/patient-portal" } },
-          { title: "ZeeNovo Enterprise", text: "Launching soon. Branded group booking, network dashboards and one inbox for every member pharmacy. Enterprise agreement.", action: { label: "See ZeeNovo Enterprise", href: "/solutions/multi-location-groups" } },
+          {
+            name: "Assure", text: "Incident reporting, CQI and SOP compliance for one pharmacy.", monthly: 19.99, yearly: 199,
+            features: [
+              { title: "Incident and near-miss reporting", text: "What happened, the stage, who caught it and why." },
+              { title: "Submission to ISMP Canada" },
+              { title: "CQI meetings and corrective actions", text: "Attendees, minutes, linked incidents and follow-ups in one record." },
+              { title: "Pharmacy self-assessment", text: "63 questions across six safety domains, with a score and an action plan." },
+              { title: "Staff competency assessments" },
+              { title: "SOP library and sign-off" },
+              { title: "Safety analytics" },
+            ],
+            action: { label: "Start with Assure", href: "https://auth.zeenovo.com/signup" },
+          },
+          {
+            name: "Combo", text: "Clinical and Assure on one account, for less than both separately.", monthly: 44.99, yearly: 449.99, featured: true, badge: "Most popular",
+            features: [
+              { title: "Everything in Clinical and Assure", plus: true },
+              { title: "Clinical services", text: "Minor ailments, vaccinations, injections and prescription requests." },
+              { title: "Follow-up and documents", text: "Automated email follow-up, visit documents and physician fax." },
+              { title: "Patient safety", text: "Incident reporting, submission to ISMP Canada and CQI meetings." },
+              { title: "Compliance", text: "Self-assessment, staff competency, SOP sign-off and safety analytics." },
+              { title: "One account for both" },
+              { title: "Less than both separately" },
+            ],
+            action: { label: "Get the Combo", href: "https://auth.zeenovo.com/signup" },
+          },
+          {
+            name: "Clinical", text: "Booking, guided clinical visits, documentation and follow-up.", monthly: 29.99, yearly: 299,
+            features: [
+              { title: "Minor ailments" },
+              { title: "Vaccinations and injections", text: "Screening and consent before every vaccine or injection." },
+              { title: "Prescription requests", text: "Website and portal requests arrive in one queue." },
+              { title: "Automated email follow-up", text: "You review a response only when it is flagged." },
+              { title: "Documents and physician fax", text: "Documents created from the visit, faxed without leaving ZeeNovo." },
+              { title: "Billing PINs" },
+            ],
+            action: { label: "Start with Clinical", href: "https://auth.zeenovo.com/signup" },
+          },
         ],
         facts: ["No credit card to start", "Cancel anytime", "Unlimited users", "Website included", "Set up in under a day"],
+        addonsTitle: "Add-ons and / enterprise.",
+        addonsText: "Compounding, a patient login and software for pharmacy groups. Priced on request.",
+        addons: [
+          { product: "Magistral", status: "Early access", text: "Non-sterile compounding records and batch control. Price on request.", visual: "magistral", action: { label: "Ask about early access", href: "/company/contact" } },
+          { product: "Patient Portal", status: "Add-on", text: "A patient login to book by voice, manage visits, request prescriptions and answer follow-ups. Price on request.", visual: "portal", action: { label: "See the Patient Portal", href: "/products/patient-portal" } },
+          { product: "Enterprise", status: "Launching soon", text: "Branded group booking, network dashboards and one inbox for every member pharmacy. Enterprise agreement.", visual: "enterprise", action: { label: "See ZeeNovo Enterprise", href: "/solutions/multi-location-groups" } },
+        ],
+        compare: [
+          { title: "Every plan", rows: [
+            { label: "Unlimited users", values: [true, true, true] },
+            { label: "ZeeNovo Sites website with live booking", values: [true, true, true] },
+            { label: "Free trial, no credit card", values: [true, true, true] },
+          ] },
+          { title: "Clinical", rows: [
+            { label: "Minor ailments", values: [false, true, true] },
+            { label: "Vaccinations and injections", values: [false, true, true] },
+            { label: "Prescription requests", values: [false, true, true] },
+            { label: "Automated email follow-up", values: [false, true, true] },
+            { label: "Documents and physician fax", values: [false, true, true] },
+            { label: "Billing PINs", values: [false, true, true] },
+          ] },
+          { title: "Assure", rows: [
+            { label: "Incident and near-miss reporting", values: [true, true, false] },
+            { label: "Submission to ISMP Canada", values: [true, true, false] },
+            { label: "CQI meetings and corrective actions", values: [true, true, false] },
+            { label: "Pharmacy self-assessment", values: [true, true, false] },
+            { label: "Staff competency assessments", values: [true, true, false] },
+            { label: "SOP library and sign-off", values: [true, true, false] },
+            { label: "Safety analytics", values: [true, true, false] },
+          ] },
+        ],
       },
       {
         type: "faq", eyebrow: "Pricing FAQ", title: "Before you start.", items: [

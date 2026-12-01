@@ -7,10 +7,10 @@
 .summary small { color: #8a8a96; font-size: calc(var(--u) * 7); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .summary b { overflow: hidden; font-size: calc(var(--u) * 9); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 
-.body { display: grid; grid-template-columns: calc(var(--u) * var(--steps, 150)) minmax(0, 1fr); gap: calc(var(--u) * 12); align-items: start; }
+.body { display: grid; grid-template-columns: calc(var(--u) * var(--steps, 150)) minmax(0, 1fr); gap: calc(var(--u) * 12); align-items: stretch; }
 
 /* The visit's steps: a filled blue check when done, a numbered ring when not, joined by a line */
-.steps { display: grid; margin: 0; padding: calc(var(--u) * 12) calc(var(--u) * 12); border: 1px solid #e6e6ee; border-radius: calc(var(--u) * 12); background: #fff; list-style: none; }
+.steps { display: grid; align-content: start; margin: 0; padding: calc(var(--u) * 12) calc(var(--u) * 12); border: 1px solid #e6e6ee; border-radius: calc(var(--u) * 12); background: #fff; list-style: none; }
 .steps li { position: relative; display: flex; height: calc(var(--u) * 30); align-items: center; gap: calc(var(--u) * 8); color: #27272a; font-size: calc(var(--u) * 9.5); font-weight: 500; white-space: nowrap; }
 .steps li:not(:last-child)::after { position: absolute; top: calc(50% + var(--u) * 9); left: calc(var(--u) * 8.5); width: calc(var(--u) * 1.5); height: calc(var(--u) * 12); border-radius: 1px; background: #e4e4ec; content: ""; }
 .steps li.done:not(:last-child)::after { background: #3f51d8; }
@@ -19,14 +19,21 @@
 .steps .done .dot { border-color: #3f51d8; background: #3f51d8; color: #fff; }
 .steps .current { color: #3f51d8; }
 
-/* The open step: a card with its pale blue title band, and Back and Next under it */
-.column { display: grid; gap: calc(var(--u) * 12); min-width: 0; }
+/* The open step: a card with its pale blue title band, as tall as the steps beside it. Back and Next sit under both, at
+   the right. */
+.column { display: grid; min-width: 0; }
 .card { overflow: hidden; border: 1px solid #e6e6ee; border-radius: calc(var(--u) * 12); background: #fff; }
 .card .band { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 8); margin: 0; padding: calc(var(--u) * 9) calc(var(--u) * 14); background: #f2f5ff; color: #3f51d8; font-size: calc(var(--u) * 10); font-weight: 500; }
 .band > span { display: inline-flex; align-items: center; gap: calc(var(--u) * 5); }
 .content { display: grid; gap: calc(var(--u) * 10); padding: calc(var(--u) * 12) calc(var(--u) * 14) calc(var(--u) * 14); }
-.actions { display: flex; justify-content: center; gap: calc(var(--u) * 8); }
+.actions { display: flex; justify-content: flex-end; gap: calc(var(--u) * 8); }
 .actions > span { display: inline-flex; align-items: center; gap: calc(var(--u) * 5); padding: calc(var(--u) * 6) calc(var(--u) * 13); border-radius: calc(var(--u) * 7); font-size: calc(var(--u) * 10); font-weight: 600; white-space: nowrap; }
 .actions svg { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
 .back { border: 1px solid #dfe3f7; background: #fff; color: #3f51d8; }
 .next { background: #3f51d8; color: #fff; }
+
+/* Phones: the open step's card across the full width; the steps list is left out. */
+@container (max-width: 520px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .steps { display: none; }
+}

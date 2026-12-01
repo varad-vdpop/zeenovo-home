@@ -135,6 +135,11 @@
 .item strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .item p { margin: 4px 0 0; color: #64748b; font-size: 14.5px; line-height: 1.55; }
 
+/* An app screen in the panel, in the same glass frame. */
+.screen { padding: 10px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 24px; background: linear-gradient(118.478deg, rgb(255 255 255 / 47%), rgb(255 255 255 / 0%) 110.84%); backdrop-filter: blur(14.582px); }
+.feature .stage:has(.screen) { padding: 32px; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 @media (max-width: 1100px) {
   .showcase { gap: 40px; }
   .stage { min-height: 480px; padding: 40px; }
@@ -145,6 +150,8 @@
   .showcase { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
   .reverse { margin-top: 56px; }
   .feature .stage { padding: 20px 16px; }
+  .feature .stage:has(.screen) { padding: 16px 12px; }
+  .screen { padding: 6px; border-radius: 16px; }
   .feature .frame { padding: 8px; border-radius: 20px; }
   .feature .card { padding: 4px 18px; }
   .feature .item { gap: 12px; padding: 16px 0; }

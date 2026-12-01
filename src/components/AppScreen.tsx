@@ -11,6 +11,9 @@ import styles from "./AppScreen.module.css";
 //             side: Dashboard to Fax log; Settings and Help & Support below.
 //   clinicalAdmin: the same top bar. Sidebar, admin side: the 14 Clinical sections; View
 //             website and Help & Support below.
+//   magistral: the flask mark with "Zeenovo / Magistral", Home › breadcrumb, the Clinical / Magistral / Assure switch and
+//             the pharmacy's account. Sidebar: Dashboard to Patients, then the Operations, Records & compliance and
+//             Pharmacy groups under their headings. The foot of the sidebar is left out.
 //   assure:   ZeeNovo Assure logo and avatar only. Sidebar: the 9 Assure sections; the "Manage Clinical Appointments"
 //             card and Help & Support below.
 
@@ -45,6 +48,13 @@ const icon = {
   menu: "M4 6h16M4 12h16M4 18h16",
   repeat: "M20 11a8 8 0 0 0-14.7-4M4 4v4h4m-4 5a8 8 0 0 0 14.7 4M20 20v-4h-4",
   fax: "M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z",
+  flask: "M9 3h6m-5 0v6l-5 9.2A1.9 1.9 0 0 0 6.7 21h10.6a1.9 1.9 0 0 0 1.7-2.8L14 9V3M7.5 15h9",
+  risk: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5v5m0 3h.01",
+  box: "m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 18v-9m8-4.5L12 12 4 7.5",
+  wrench: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.7-.7-2.3 2.6-2.6Z",
+  dollar: "M12 3v18m4.5-13.5C16.5 6 14.5 5 12 5S7.5 6 7.5 8s2 2.6 4.5 3.2 4.5 1.3 4.5 3.3S14.5 19 12 19s-4.5-1-4.5-2.5",
+  thermo: "M10 4a2 2 0 1 1 4 0v10.3a4 4 0 1 1-4 0V4Z",
+  quality: "M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Zm-3 9 2 2 4-4",
 } as const;
 
 export type AppIcon = keyof typeof icon;
@@ -65,12 +75,20 @@ export const clinicalAdminNav: readonly AppNavItem[] = [
   ["Waitlist", "waitlist"], ["Services", "services"], ["Billing", "billing"], ["Analytics", "analytics"],
   ["Preferences", "preferences"], ["Settings", "settings"],
 ];
+// Magistral's sidebar comes in groups, each after the first under a small heading.
+export const magistralNav: readonly { heading?: string; items: readonly AppNavItem[] }[] = [
+  { items: [["Dashboard", "dashboard"], ["Rx & Compounding", "list"], ["Formulations", "flask"], ["Risk Assessment", "risk"], ["Batch Records", "review"], ["Patients", "patients"]] },
+  { heading: "Operations", items: [["Ingredients & Stock", "box"], ["Equipment", "wrench"], ["Pricing & Billing", "dollar"]] },
+  { heading: "Records & compliance", items: [["SOPs", "sops"], ["Logs", "thermo"], ["Quality", "quality"]] },
+  { heading: "Pharmacy", items: [["Settings", "settings"]] },
+];
 export const assureNav: readonly AppNavItem[] = [["Dashboard", "dashboard"], ["Incidents", "incidents"], ["CQI Meetings", "meetings"], ["Pharmacy Assessments", "review"], ["Team assessments", "team"], ["SOPs", "sops"], ["Analytics", "analytics"], ["Billing", "billing"], ["Settings", "settings"]];
 
 const apps = {
   portal: { nav: portalNav, bottom: [["Profile", "edit"], ["Help & Support", "help"]] as readonly AppNavItem[], logo: { src: "/assets/zeenovo-navbar-logo.svg", width: 143, height: 45 } },
   clinical: { nav: clinicalNav, bottom: [["Settings", "settings"], ["Help & Support", "help"]] as readonly AppNavItem[], logo: { src: "/assets/zeenovo-navbar-logo.svg", width: 143, height: 45 } },
   clinicalAdmin: { nav: clinicalAdminNav, bottom: [["Help & Support", "help"]] as readonly AppNavItem[], logo: { src: "/assets/zeenovo-navbar-logo.svg", width: 143, height: 45 } },
+  magistral: { nav: magistralNav.flatMap((group) => group.items), bottom: [["Help & Support", "help"]] as readonly AppNavItem[], logo: { src: "/assets/zeenovo-navbar-logo.svg", width: 143, height: 45 } },
   assure: { nav: assureNav, bottom: [["Help & Support", "help"]] as readonly AppNavItem[], logo: { src: "/assets/ui-previews/assure-logo.png", width: 236, height: 72 } },
 } as const;
 
@@ -85,29 +103,37 @@ type Props = {
   crumbs?: readonly string[];
   /** Portal and Assure show the user's initials. */
   initials?: string;
+  /** On phones, show the page alone under a top bar with the menu button, without the sidebar (Magistral always does). */
+  phonePage?: boolean;
   children: ReactNode;
 };
 
-export default function AppScreen({ app, label, className, active, crumbs = [], initials = "", children }: Props) {
+export default function AppScreen({ app, label, className, active, crumbs = [], initials = "", phonePage = false, children }: Props) {
   const { nav, bottom, logo } = apps[app];
   const item = ([text, glyph]: AppNavItem) => <span key={text} className={`${styles.navItem} ${text === active ? styles.navOn : ""}`}><Glyph name={glyph} />{text}</span>;
   return <div className={styles.frame}>
-    <div className={`${styles.screen} ${styles[app]} ${className}`} role="img" aria-label={label}>
+    <div className={`${styles.screen} ${styles[app]} ${phonePage || app === "magistral" ? styles.phonePage : ""} ${className}`} role="img" aria-label={label}>
       <div className={styles.topbar}>
         <span className={styles.menu}><Glyph name="menu" /></span>
-        <Image className={styles.logo} src={logo.src} alt="" width={logo.width} height={logo.height} />
+        {app === "magistral"
+          ? <span className={styles.magistralLogo}><i><Glyph name="flask" /></i><span><b>Zeenovo<sup>®</sup></b><small>Magistral</small></span></span>
+          : <Image className={styles.logo} src={logo.src} alt="" width={logo.width} height={logo.height} />}
         {app !== "assure" && crumbs.length > 0 && <span className={styles.crumbs}>{crumbs.map((crumb, index) => index < crumbs.length - 1
           ? <span key={crumb}>{crumb}<Glyph name="right" /></span>
           : <b key={crumb}>{crumb}</b>)}</span>}
         <span className={styles.topRight}>
-          {app === "clinical" || app === "clinicalAdmin"
+          {app === "magistral"
+            ? <><span className={styles.appSwitch}><span><Glyph name="services" />Clinical</span><b><Glyph name="flask" />Magistral</b><span><Glyph name="quality" />Assure</span></span><span className={styles.account}><i>NP</i><span><b>Northfield Pharmacy</b><small>Pharmacy account</small></span></span></>
+            : app === "clinical" || app === "clinicalAdmin"
             ? <><span className={styles.switch}>Go to ZeeNovo Assure<Glyph name="arrow" /></span><span className={styles.hello}>Hi, Northfield Pharmacy</span><span className={styles.userIcon}><Glyph name="user" /></span></>
             : <span className={styles.avatar}>{initials}</span>}
         </span>
       </div>
       <div className={styles.sidebar}>
         <span className={styles.navTop}>
-          {nav.map(item)}
+          {app === "magistral"
+            ? magistralNav.map((group) => <span key={group.items[0][0]} className={styles.navGroup}>{group.heading && <small className={styles.navHeading}>{group.heading}</small>}{group.items.map(item)}</span>)
+            : nav.map(item)}
         </span>
         <span className={styles.navBottom}>
           {app === "clinicalAdmin" && <span className={styles.viewWebsite}>View website</span>}

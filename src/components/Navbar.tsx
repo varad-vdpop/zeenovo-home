@@ -125,7 +125,27 @@ export default function Navbar() {
         </Link>
         <LayoutGroup id="zeenovo-desktop-navigation">
           <nav className={styles.links} aria-label="Main navigation">
-            {navigationMenus.map((menu) => (
+            {navigationMenus.map((menu) => menu.sections.length === 0 ? (
+              // A menu with no sections (Pricing) is a plain link to its page.
+              <Link
+                key={menu.label}
+                href={menu.href}
+                className={activeMenu === menu.label ? styles.activeLink : ""}
+                onMouseEnter={() => {
+                  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                    setPointerNavigation(true);
+                    setActiveMenu(menu.label);
+                  }
+                }}
+                onFocus={() => setActiveMenu(menu.label)}
+                onClick={() => setActiveMenu(null)}
+              >
+                {activeMenu === menu.label && (
+                  <motion.span className={styles.activePill} layoutId="active-tab" initial={false} style={{ borderRadius: 8 }} transition={tabTransition} aria-hidden="true" />
+                )}
+                <span className={styles.linkLabel}>{menu.label}</span>
+              </Link>
+            ) : (
               <button
                 key={menu.label}
                 type="button"
@@ -244,7 +264,7 @@ export default function Navbar() {
                 <p className={styles.mobileEyebrow}>Explore</p>
                 <span className={styles.mobileHome}>Home</span>
                 {navigationMenus.map((menu) => menu.sections.length === 0 ? (
-                  <span className={`${styles.mobileCategory} ${styles.staticCategory}`} key={menu.label}>{menu.label}</span>
+                  <Link className={styles.mobileCategory} href={menu.href} key={menu.label} onClick={closeMobile}>{menu.label}<FigmaArrow direction="right" /></Link>
                 ) : (
                   <button className={styles.mobileCategory} type="button" key={menu.label} onClick={() => setMobileMenu(menu)}>
                     {menu.label}<FigmaArrow direction="right" />

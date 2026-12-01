@@ -37,6 +37,7 @@
 .logo img { display: block; }
 .links { gap: 4px; }
 .links button,
+.links a,
 .patientLogin {
   color: #625b6d;
   font-size: 14px;
@@ -44,7 +45,8 @@
   line-height: 20px;
   white-space: nowrap;
 }
-.links button {
+.links button,
+.links a {
   position: relative;
   padding: 8px 16px;
   border: 0;
@@ -63,7 +65,8 @@
 }
 .linkLabel { position: relative; z-index: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .links button:hover { color: #2b108e; }
+  .links button:hover,
+  .links a:hover { color: #2b108e; }
 }
 
 .actions { gap: 12px; }
@@ -160,7 +163,8 @@
   .navbar { padding-right: 18px; }
   .leftGroup { gap: 12px; }
   .links { gap: 0; }
-  .links button { padding-inline: 6px; font-size: 13px; }
+  .links button,
+  .links a { padding-inline: 6px; font-size: 13px; }
   .actions { gap: 6px; }
   .patientLogin { padding-inline: 6px; font-size: 13px; }
 }
@@ -261,7 +265,6 @@
     text-align: left;
   }
   .mobileCategory { cursor: pointer; }
-  .staticCategory { cursor: default; }
   .mobileCategory .arrowFrame { width: 26px; height: 26px; }
   .mobileDemo {
     display: flex;

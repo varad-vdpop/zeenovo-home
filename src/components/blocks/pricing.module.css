@@ -1,0 +1,130 @@
+/* Pricing page. The header matches the blog (journal.module.css .head). Under it: a Monthly / Yearly switch, the
+   three plans in one panel with the featured plan raised above it, the shared facts, the add-ons with their app
+   screens, and a table comparing the plans. Same rail as the blog: 64px from the edge, 36px on tablets, 20px on phones. */
+.page { width: min(calc(100% - 128px), 1312px); margin: 0 auto; padding: 196px 0 120px; color: #16133a; }
+
+/* Monthly / Yearly */
+.switch { position: relative; display: flex; width: max-content; margin: 48px auto 0; padding: 5px; border: 1px solid #e6e7f0; border-radius: 14px; background: #f5f6fb; }
+.switch button { position: relative; display: flex; height: 42px; align-items: center; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: #5c5a6e; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: color .16s ease; }
+.switch button:hover,
+.switchOn { color: #16133a !important; }
+.switch button:focus-visible { outline: 2px solid #3f51d8; outline-offset: 2px; }
+.switchPill { position: absolute; inset: 0; border: 1px solid #e2e3ee; border-radius: 10px; background: #fff; }
+.switchLabel { position: relative; display: inline-flex; align-items: center; gap: 10px; }
+.switchLabel i { padding: 4px 8px; border-radius: 999px; background: #ddf5ee; color: #12573f; font-size: 12px; font-style: normal; font-weight: 600; line-height: 1; }
+
+/* Plans: one panel, the featured plan raised above and below it. */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 72px; border: 1px solid #e8e9f2; border-radius: 28px; background: #f7f8fc; }
+.plan { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 40px 36px 44px; }
+.featured { z-index: 1; margin: -28px 0; padding-top: 48px; padding-bottom: 72px; border: 1.5px solid #cfc8f7; border-radius: 28px; background: radial-gradient(120% 60% at 50% 0%, #f1eeff 0%, rgb(241 238 255 / 0%) 70%), #fff; }
+.planHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.plan h2 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 32px; }
+.badge { padding: 8px 12px; border-radius: 999px; background: #ddf5ee; color: #1c0868; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.planText { min-height: 46px; margin-top: 8px; color: #5c5a6e; font-size: 15px; line-height: 23px; text-wrap: pretty; }
+.price { margin-top: 36px; }
+.amount { display: flex; align-items: baseline; gap: 10px; }
+.amount b { color: #16133a; font-size: 60px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.045em; line-height: 1; }
+.featured .amount b { color: #2b108e; }
+.amount small { color: #5c5a6e; font-size: 15px; font-weight: 500; }
+.billed { margin-top: 12px; color: #5c5a6e; font-size: 14px; line-height: 20px; }
+.billed s { color: #9a98aa; }
+.planAction.planAction { width: 100%; margin-top: 28px; font-size: 16px; }
+
+.features { display: grid; gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.features li { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; column-gap: 12px; }
+.features li > span { display: grid; gap: 3px; }
+.features b { font-size: 15px; font-weight: 600; line-height: 21px; }
+.features small { color: #5c5a6e; font-size: 14px; line-height: 21px; }
+.plusItem b { color: #5c5a6e; font-weight: 500; }
+
+.checkIcon,
+.plusIcon { width: 20px; height: 20px; flex: none; margin-top: 1px; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.checkIcon { stroke: #2b108e; }
+.plusIcon { stroke: #8a8799; }
+
+/* Under the plans: what every plan has, and the link to the table. */
+.after { display: grid; justify-items: center; gap: 22px; margin-top: 64px; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin: 0; padding: 0; list-style: none; }
+.facts li { display: inline-flex; align-items: center; gap: 8px; color: #3f3d52; font-size: 15px; font-weight: 500; }
+.facts .checkIcon { margin: 0; }
+.compareLink { display: inline-flex; align-items: center; gap: 6px; color: #5c5a6e; font-size: 15px; font-weight: 500; transition: color .16s ease; }
+.compareLink:hover { color: #2b108e; }
+.compareLink svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+
+/* Add-ons: copy and features on the left, the app screen on the right. */
+.addonsHead { display: grid; justify-items: center; gap: 16px; margin-top: 160px; text-align: center; }
+.addonsHead .tag { align-self: center; }
+.addonsHead h2 { font-size: clamp(36px, 4vw, 52px); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; }
+.addonsHead p { max-width: 520px; color: #5c5a6e; font-size: 18px; line-height: 1.55; text-wrap: balance; }
+/* Add-on cards: the home page's compact product cards (homepage-fidelity.css), three in a row. The app screen is
+   drawn wider than the card so it stays legible and runs off the card's right and bottom edges. */
+.addons.addons { gap: 24px; margin-top: 64px; }
+.addon h3 { padding-right: 116px; }
+/* Desktop: the cards share two rows, so the buttons and the screens start on the same line in all three. */
+@media (min-width: 961px) {
+  .addons.addons { grid-template-rows: auto 380px; }
+  .addon.addon { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-height: 0; }
+  .addon :global(.compact-actions) { margin-top: auto; }
+  .addonArt.addonArt { min-height: 0; }
+}
+.addonArt > div { right: auto !important; width: 640px; overflow: hidden; border-radius: 16px 0 0 0; }
+.addonArt > .enterprise { width: 560px; }
+
+/* Compare plans */
+.compare { margin-top: 160px; scroll-margin-top: 120px; }
+.compare > h2 { font-size: clamp(32px, 3.4vw, 44px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+.table { margin-top: 40px; }
+.row { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); }
+.row > span { display: flex; min-width: 0; align-items: center; padding: 16px 20px; border-bottom: 1px solid #ececf3; font-size: 15px; line-height: 21px; }
+.row > span:not(:first-child) { justify-content: center; text-align: center; }
+.row > span:first-child { padding-left: 0; color: #3f3d52; }
+.tableHead { position: sticky; top: 88px; z-index: 2; background: #fff; }
+.tableHead > span { flex-direction: column; gap: 4px; padding-block: 20px; }
+.tableHead > span:not(:first-child) { align-items: center; }
+.tableHead b { font-size: 18px; font-weight: 600; }
+.tableHead small { color: #5c5a6e; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tableAction.tableAction { height: 40px; margin-top: 10px; padding: 0 16px; border-radius: 11px; font-size: 14px; }
+.groupRow > span { padding-top: 36px; border-bottom-color: #dcdde8; }
+.groupRow > span:first-child { color: #16133a; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.colFeatured { background: #f6f4ff; }
+.tableHead .colFeatured { border-radius: 16px 16px 0 0; }
+.dash { display: block; width: 12px; height: 1.5px; border-radius: 1px; background: #c4c3cf; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 1199px) {
+  .page { width: calc(100% - 72px); }
+  .plan { padding-inline: 28px; }
+  .amount b { font-size: 52px; }
+}
+@media (max-width: 960px) {
+  .plans { grid-template-columns: minmax(0, 1fr); gap: 16px; border: 0; background: none; }
+  .plan { border: 1px solid #e8e9f2; border-radius: 24px; background: #f7f8fc; }
+  .featured { order: -1; margin: 0; padding-bottom: 44px; border: 1.5px solid #cfc8f7; background: radial-gradient(120% 40% at 50% 0%, #f1eeff 0%, rgb(241 238 255 / 0%) 70%), #fff; }
+  .planText { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .page { width: calc(100% - 40px); padding-top: 140px; }
+  .switch { margin-top: 36px; }
+  .switch button { padding: 0 16px; font-size: 14px; }
+  .plans { margin-top: 44px; }
+  .plan { padding: 30px 22px 32px; }
+  .featured { padding-top: 32px; }
+  .amount b { font-size: 48px; }
+  .after { margin-top: 44px; }
+  .facts { justify-content: flex-start; gap: 10px 20px; }
+  .addonsHead { margin-top: 110px; }
+  .addonsHead p { font-size: 16px; }
+  .addons.addons { margin-top: 44px; gap: 16px; }
+  .addonArt.addonArt { height: 300px; }
+  .addon.addon p { font-size: 14px; line-height: 21px; }
+  .addon h3 { padding-right: 132px; }
+  .addonArt > div { width: 540px; }
+  .addonArt > .enterprise { width: 460px; }
+  .compare { margin-top: 110px; }
+  .row { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, .8fr)); }
+  .row > span { padding: 13px 6px; font-size: 14px; }
+  .tableHead { top: 72px; }
+  .tableHead b { font-size: 15px; }
+  .tableHead small,
+  .tableAction.tableAction { display: none; }
+}

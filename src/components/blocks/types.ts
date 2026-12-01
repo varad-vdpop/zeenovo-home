@@ -1,3 +1,4 @@
+import type { MagistralScreenKey } from "@/components/MagistralScreens";
 import type { ArtKey, IconKey, PersonKey, TileIconKey } from "./media";
 
 // Page content schema. Every block renders with an approved section from the built pages.
@@ -73,7 +74,7 @@ export type FeaturesBlock = {
   /** Live product UI in the art panel instead of `art`. "sites" = the pharmacy website from the home Sites card.
       "followup" = the follow-ups screen from the Clinical page (ClinicalFollowupPreview).
       "appointments" = the Patient Portal appointments screen (AppointmentsPreview). */
-  ui?: "sites" | "followup" | "appointments" | "physician" | "recall" | "assureFilters" | "staffCompetency" | "clinicalFax" | "sopUpdate" | "medsImport" | "patientProfile" | "networkPrivacy" | "rxQueue" | "injectionSeries" | "serviceDetail";
+  ui?: "sites" | "followup" | "appointments" | "physician" | "recall" | "assureFilters" | "staffCompetency" | "clinicalFax" | "sopUpdate" | "medsImport" | "patientProfile" | "networkPrivacy" | "rxQueue" | "injectionSeries" | "serviceDetail" | "magistralRelease";
   /** "workflow" only: the purple art panel on the left and the copy on the right. */
   reverse?: boolean;
 };
@@ -126,12 +127,43 @@ export type CalloutBlock = {
 // FAQ accordion, pricing cards, article cards, legal text and tables. Facts reuse the home results counters.
 export type FaqBlock = { type: "faq"; eyebrow: string; title: Heading; items: { q: string; a: string }[] };
 
+/** One line in a plan's feature list: a title, an optional line under it, and `plus` for "Everything in …" lines. */
+export type PlanFeature = { title: string; text?: string; plus?: boolean };
+export type PricingPlan = {
+  name: string;
+  text: string;
+  /** Price per month when billed monthly, and the price for a year when billed yearly, in Canadian dollars. */
+  monthly: number;
+  yearly: number;
+  badge?: string;
+  featured?: boolean;
+  features: PlanFeature[];
+  action: Link;
+};
+/** An add-on card, drawn like the home page's compact product cards: the status tag, the name ("ZeeNovo" then the
+    product in bold), the description and the button on top, and the product's app screen under them. */
+export type PricingAddon = {
+  product: string;
+  status: string;
+  text: string;
+  action: Link;
+  visual: "magistral" | "portal" | "enterprise";
+};
+/** A row in the compare table: one entry per plan, in plan order. `true` is a check, `false` a dash. */
+export type CompareGroup = { title: string; rows: { label: string; values: (boolean | string)[] }[] };
+
+/** The pricing page: a centred title and description, a Monthly / Yearly switch, the plans in one panel with the
+    featured plan raised, the add-ons with their app screens, then a table comparing the plans. */
 export type PricingBlock = {
   type: "pricing";
-  plans: { name: string; text: string; price: string; annual: string; badge?: string; features: string[]; action: Link; featured?: boolean }[];
-  included: string;
-  addons: { title: string; text: string; action: Link }[];
+  title: Heading;
+  description: string;
+  plans: PricingPlan[];
   facts: string[];
+  addonsTitle: Heading;
+  addonsText: string;
+  addons: PricingAddon[];
+  compare: CompareGroup[];
 };
 
 export type FactsBlock = { type: "facts"; items: { value: string; label: string }[] };
@@ -220,7 +252,8 @@ export type FeatureIndexBlock = {
   side?: string;
   art?: ArtKey;
   artAlt?: string;
-  groups: { title: string; text?: string; ids: string[] }[];
+  /** `screen`: an app screen to show in the panel in place of the feature list (the list stays for screen readers). */
+  groups: { title: string; text?: string; ids: string[]; screen?: MagistralScreenKey }[];
   /** Several groups: show them as two lists of equal size, the second mirrored (panel on the left). */
   split?: boolean;
   /** With `split`: a heading of its own for the second list. */

@@ -27,6 +27,7 @@ import MedsCheckProviderPreview from "@/components/MedsCheckProviderPreview";
 import RxQueuePreview from "@/components/RxQueuePreview";
 import ServiceDetailPreview from "@/components/ServiceDetailPreview";
 import InjectionSeriesPreview from "@/components/InjectionSeriesPreview";
+import { MagistralReleasedBatch, magistralScreens, type MagistralScreenKey } from "@/components/MagistralScreens";
 import MedsCheckRecallPreview from "@/components/MedsCheckRecallPreview";
 import AssureAnalyticsPreview from "@/components/AssureAnalyticsPreview";
 import StaffCompetencyPreview from "@/components/StaffCompetencyPreview";
@@ -43,6 +44,7 @@ import FaqList from "./FaqList";
 import FormView from "./FormView";
 import { lines } from "./lines";
 import RoiCalculator from "./RoiCalculator";
+import PricingPage from "./PricingPage";
 import type * as T from "./types";
 import Icon from "@/components/Icon";
 
@@ -205,8 +207,8 @@ function Features({ block }: { block: T.FeaturesBlock }) {
       <div className={c.followupInner}>
         {block.ui === "followup"
           ? <div className={c.followupVisual}><div className={c.followupPreview}><ClinicalFollowupPreview /></div></div>
-          : block.ui === "recall" || block.ui === "patientProfile" || block.ui === "networkPrivacy" || block.ui === "injectionSeries"
-          ? <div className={`${c.followupVisual} ${block.ui === "recall" ? b.followupWide : ""}`}><div className={b.appGlass}>{block.ui === "recall" ? <MedsCheckRecallPreview /> : block.ui === "patientProfile" ? <PortalProfilePreview /> : block.ui === "injectionSeries" ? <InjectionSeriesPreview /> : <NetworkPrivacyPreview />}</div></div>
+          : block.ui === "recall" || block.ui === "patientProfile" || block.ui === "networkPrivacy" || block.ui === "injectionSeries" || block.ui === "magistralRelease"
+          ? <div className={`${c.followupVisual} ${block.ui === "recall" || block.ui === "injectionSeries" ? b.followupWide : ""}`}><div className={b.appGlass}>{block.ui === "recall" ? <MedsCheckRecallPreview /> : block.ui === "patientProfile" ? <PortalProfilePreview /> : block.ui === "injectionSeries" ? <InjectionSeriesPreview /> : block.ui === "magistralRelease" ? <MagistralReleasedBatch /> : <NetworkPrivacyPreview />}</div></div>
           : block.art === "voicePhone"
           ? <div className={`${c.followupVisual} ${b.voiceVisual}`}><VoicePhoneArt label={block.artAlt} tone="dark" /></div>
           : <div className={c.followupVisual}><Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} /></div>}
@@ -337,10 +339,16 @@ function FeatureBento({ block, features }: { block: T.FeatureIndexBlock; feature
 
 /** Features from features.json. One group renders as a bento grid; several groups render as the auto-advancing list
     from the home page ("Built for every role"): group headings on the left, the open group's features on the right. */
+function renderScreen(key: MagistralScreenKey) {
+  const Screen = magistralScreens[key];
+  return <Screen />;
+}
+
 function FeatureIndex({ block }: { block: T.FeatureIndexBlock }) {
   const groups = block.groups.map((group) => ({
     title: group.title,
     text: group.text,
+    screen: group.screen,
     items: group.ids.map((id) => {
       const feature = featureCatalogue[id];
       if (!feature) throw new Error(`Unknown feature id "${id}" in features.json`);
@@ -348,7 +356,7 @@ function FeatureIndex({ block }: { block: T.FeatureIndexBlock }) {
     }),
   }));
   if (groups.length === 1) return <FeatureBento block={block} features={groups[0].items} />;
-  const showcaseGroups = groups.map((group) => ({ ...group, items: group.items.map((feature) => ({ title: feature.title, text: feature.text, src: tileIcons[feature.icon] })) }));
+  const showcaseGroups = groups.map(({ screen, ...group }) => ({ ...group, screen: screen && renderScreen(screen), items: group.items.map((feature) => ({ title: feature.title, text: feature.text, src: tileIcons[feature.icon] })) }));
   const half = Math.ceil(showcaseGroups.length / 2);
   return <section className={s.section}>
     <div className={b.rail}>
@@ -395,35 +403,9 @@ function Faq({ block }: { block: T.FaqBlock }) {
   </section>;
 }
 
-/** Plan cards with the recommended plan highlighted, then what every plan includes and the add-ons. */
+/** The pricing page (PricingPage), with the add-ons' app screens rendered here on the server. */
 function Pricing({ block }: { block: T.PricingBlock }) {
-  return <section className={s.section}>
-    <div className={b.rail}>
-      <div className={s.plans}>{block.plans.map((plan, index) => <ScrollFade as="article" className={`${s.plan} ${plan.featured ? s.planFeatured : ""}`} delay={index * 60} responsiveDelay key={plan.name}>
-        {plan.featured && <Image className={s.planLines} src="/assets/clinical/workflow-lines.svg" alt="" width={940} height={758} />}
-        {plan.badge && <span className={s.planBadge}>{plan.badge}</span>}
-        <h3>{plan.name}</h3>
-        <p className={s.planText}>{plan.text}</p>
-        <p className={s.planPrice}>{plan.price}<small>per month</small></p>
-        <p className={s.planAnnual}>{plan.annual}</p>
-        <Link data-cta className={s.planAction} href={plan.action.href}>
-          <Image data-cta-icon src={plan.featured ? "/assets/zeenovo-nav-arrow-outline.svg" : "/assets/zeenovo-nav-arrow-primary.svg"} alt="" aria-hidden="true" width={24} height={24} />{plan.action.label}
-        </Link>
-        <ul className={s.planList}>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-      </ScrollFade>)}</div>
-      <ScrollFade as="div" className={s.included}>
-        <Image className={s.includedWave} src="/assets/clinical/booking-wave.svg" alt="" width={684} height={246} />
-        <h3>Included with every plan</h3>
-        <p>{block.included}</p>
-        <div className={s.pills}>{block.facts.map((fact) => <span className={s.pill} key={fact}><i aria-hidden="true" />{fact}</span>)}</div>
-      </ScrollFade>
-      <div className={s.addons}>{block.addons.map((addon, index) => <ScrollFade as="article" className={`${s.addon} ${index % 2 ? s.tonePeach : s.toneLavender}`} delay={index * 60} responsiveDelay key={addon.title}>
-        <h3>{addon.title}</h3>
-        <p>{addon.text}</p>
-        <Link className={s.textLink} href={addon.action.href}><Icon size={18} />{addon.action.label}</Link>
-      </ScrollFade>)}</div>
-    </div>
-  </section>;
+  return <PricingPage block={block} visuals={{ magistral: <MagistralReleasedBatch />, portal: <PortalProfilePreview />, enterprise: <NetworkPrivacyPreview /> }} />;
 }
 
 /** The approved home results counters. */

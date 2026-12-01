@@ -60,28 +60,6 @@
 .toneAqua { background: #e4f8fa; }
 
 /* Pricing */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.plan { position: relative; display: flex; flex-direction: column; padding: 36px 32px 34px; overflow: hidden; border-radius: 28px; background: #f7f8fc; }
-.planFeatured { background: #3d2ea8; color: #fff; }
-.planFeatured::before { position: absolute; inset: 0; background-image: radial-gradient(rgb(255 255 255 / 9%) .45px, transparent .65px); background-size: 3px 3px; content: ""; pointer-events: none; }
-.planLines { position: absolute; top: -330px; right: -520px; width: 940px; height: 758px; max-width: none; pointer-events: none; }
-.planBadge { position: absolute; top: 30px; right: 28px; padding: 9px 14px; border-radius: 17px; background: #ddf5ee; color: #1c0868; font-size: 11px; font-weight: 600; line-height: 11px; }
-.plan h3 { position: relative; font-size: 24px; font-weight: 600; line-height: 30px; }
-.planText { position: relative; min-height: 42px; margin-top: 8px; color: #64748b; font-size: 14px; line-height: 21px; }
-.planPrice { position: relative; display: flex; align-items: baseline; gap: 8px; margin-top: 26px; color: #3b309d; font-size: 58px; font-weight: 500; letter-spacing: -2.5px; line-height: 1; }
-.planPrice small { color: #64748b; font-size: 15px; font-weight: 500; letter-spacing: 0; }
-.planAnnual { position: relative; margin-top: 10px; color: #64748b; font-size: 14px; line-height: 20px; }
-.planAction { position: relative; display: flex; height: 52px; align-items: center; justify-content: center; gap: 12px; margin-top: 26px; border-radius: 13px; background: #2b108e; color: #fff; font: 600 16px Arial, sans-serif; }
-.planAction img { width: 24px; height: 24px; transform: rotate(135deg); }
-.planList { position: relative; display: grid; gap: 14px; margin: 28px 0 0; padding: 26px 0 0; border-top: 1px solid #e4e6f1; list-style: none; }
-.planList li { padding-left: 30px; background: no-repeat left 1px / 20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23e8eaff'/%3E%3Cpath d='M5.8 10.3 8.8 13l5.4-6' stroke='%232b108e' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); font-size: 15px; line-height: 22px; }
-.planFeatured .planText,
-.planFeatured .planAnnual,
-.planFeatured .planPrice small { color: rgb(255 255 255 / 76%); }
-.planFeatured .planPrice { color: #fff; }
-.planFeatured .planAction { background: #fff; color: #2b108e; }
-.planFeatured .planList { border-top-color: rgb(255 255 255 / 20%); }
-.planFeatured .planList li { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23ffffff'/%3E%3Cpath d='M5.8 10.3 8.8 13l5.4-6' stroke='%232b108e' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .included { position: relative; margin-top: 24px; padding: 36px 32px; overflow: hidden; border-radius: 28px; background: #e4f8fa; }
 .includedWave { position: absolute; top: 0; right: 0; width: 684px; height: 246px; pointer-events: none; }
 .included h3 { position: relative; font-size: 28px; font-weight: 600; line-height: 34px; }
@@ -98,12 +76,6 @@
 .pill { display: inline-flex; height: 54px; align-items: center; gap: 12px; padding: 0 20px 0 9px; border-radius: 40px; background: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .pill i { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #e8eaff; }
 .pill i::before { width: 16px; height: 16px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.4 6.4 11.5 13 4.5' stroke='%232b108e' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); content: ""; }
-.addons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
-/* Three add-ons sit in one row; two keep the approved two-column layout. */
-.addons:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.addon { display: flex; flex-direction: column; align-items: flex-start; padding: 32px; border-radius: 28px; }
-.addon h3 { font-size: 22px; font-weight: 600; line-height: 28px; }
-.addon p { margin-top: 8px; color: #64748b; font-size: 15px; line-height: 23px; }
 .textLink { display: inline-flex; height: 46px; align-items: center; gap: 10px; margin-top: 22px; padding: 0 20px; border-radius: 13px; background: #fff; color: #2b108e; font-size: 14px; font-weight: 600; }
 
 /* FAQ */
@@ -188,7 +160,6 @@
   .head > p { width: 40%; }
   .headerEllipse { right: -180px; left: auto; }
   .tabPanel { grid-template-columns: 240px minmax(0, 1fr); gap: 32px; padding: 36px; }
-  .plans,
   .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faq { grid-template-columns: 300px minmax(0, 1fr); gap: 44px; }
   .legal { grid-template-columns: 220px minmax(0, 1fr); gap: 44px; }
@@ -218,19 +189,13 @@
   .panelIntro p { font-size: 14px; line-height: 22px; }
   .panelFrame { margin-top: 24px; padding: 8px; border-radius: 20px; }
   .panelCard { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 18px; border-radius: 14px; }
-  .plans,
-  .addons,
   .articles { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .addons:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr); }
-  .plan { padding: 28px 24px; border-radius: 24px; }
-  .planPrice { font-size: 50px; }
   .included { padding: 28px 22px; border-radius: 24px; }
   .included h3 { font-size: 24px; line-height: 30px; }
   .calloutSection { padding: 28px 0; }
   .callout h2 { font-size: 26px; line-height: 32px; }
   .pill { white-space: normal; height: auto; min-height: 48px; padding-block: 6px; }
   .pill { height: 48px; font-size: 13px; }
-  .addon { padding: 26px 22px; border-radius: 24px; }
   .faq { display: block; }
   .faqList { margin-top: 28px; }
   .faqQuestion button { padding: 18px; font-size: 15px; line-height: 22px; }

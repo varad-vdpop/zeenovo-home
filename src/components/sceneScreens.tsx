@@ -132,17 +132,23 @@ const portalLabels: Record<string, string> = {
 
 // Vaccinations ("Public immunization at clinic speed")
 const vaccinationScenes: Record<string, ReactNode> = {
-  quickVaccineFlow: <div className={styles.panel}>
-    <Head title="Quick Complete · Flu vaccine" note="Publicly funded" />
-    <Rows rows={[
-      { title: "Screening", detail: "No contraindications", lead: <span className={`${styles.tile} ${styles.tileOk}`}><Glyph name="check" /></span>, status: "Done", tone: "ok" },
-      { title: "Consent", detail: "Signed by the patient", lead: <span className={`${styles.tile} ${styles.tileOk}`}><Glyph name="check" /></span>, status: "Done", tone: "ok" },
-    ]} />
+  // The visit on one screen: who it is for, screening and consent done, route and site, and the button that closes it.
+  // The panel runs off the card's bottom edge, so its bottom corners are square.
+  quickVaccineFlow: <div className={`${styles.panel} ${styles.bleed}`}>
+    <span className={styles.qcPatient}>
+      <Avatar initials="PS" />
+      <span><b>Priya Shah</b><small>Flu vaccine · Today, 10:30 am</small></span>
+      <Badge tone="info">Publicly funded</Badge>
+    </span>
+    <span className={styles.qcChecks}>
+      <span><i><Glyph name="check" /></i><b>Screening</b><small>All clear</small></span>
+      <span><i><Glyph name="check" /></i><b>Consent</b><small>Signed today</small></span>
+    </span>
     <span className={styles.pair}>
       <Field label="Route"><Input muted value="Intramuscular" /></Field>
       <Field label="Site"><Select value="Left deltoid" /></Field>
     </span>
-    <Button>Complete and document</Button>
+    <Button><Glyph name="check" />Complete appointment</Button>
   </div>,
 
   vaccineAutofill: <div className={styles.panel}>
@@ -238,7 +244,6 @@ const reminderScenes: Record<string, ReactNode> = {
 
   reminderHistory: <div className={styles.panel}>
     <Head title="Reminder history · Priya Shah" note="Shingrix series" />
-    <span className={styles.stats}><Stat label="Sent" value="3" /><Stat label="Booked from email" value="1" /></span>
     <Rows rows={[
       { title: "Dose 2 due", detail: "Sent Feb 1 · opened Feb 1", lead: <span className={styles.tile}><Glyph name="mail" /></span>, status: "Booked", tone: "ok" },
       { title: "Dose 2, second notice", detail: "Not sent: dose booked", lead: <span className={styles.tile}><Glyph name="mail" /></span>, status: "Skipped", tone: "neutral" },
@@ -292,13 +297,25 @@ const testingScenes: Record<string, ReactNode> = {
   </div>,
 
   // The email the patient receives: a short note and the report attached.
-  poctPatientReport: <div className={styles.panel}>
-    <span className={styles.resultMailBody}>
-      <i className={styles.resultMailTag}>Test result</i>
-      <b>Your test result is ready</b>
-      <span>Hi Priya, Northfield Pharmacy has attached your blood glucose report.</span>
-      <span className={styles.resultMailFile}><span className={styles.pdf}>PDF</span><span><b>blood-glucose-report.pdf</b><small>84 KB</small></span></span>
+  // The email open in the patient's mail app: the toolbar, subject, sender, the short note with the report attached, and
+  // Reply and Forward under it.
+  poctPatientReport: <div className={`${styles.panel} ${styles.mailView}`}>
+    <span className={styles.mailBar}>
+      <span><Glyph name="left" /><Glyph name="archive" /><Glyph name="trash" /></span>
+      <small>3 of 128<Glyph name="left" /><Glyph name="right" /></small>
     </span>
+    <span className={styles.mailSubject}><b>Your test result is ready</b><i>Inbox</i></span>
+    <span className={styles.mailSender}>
+      <span className={styles.mailAvatar}>NP</span>
+      <span><b>Northfield Pharmacy</b><small>to me</small></span>
+      <small>Feb 10, 9:52 am</small>
+    </span>
+    <span className={styles.mailText}>
+      <span>Hi Priya,</span>
+      <span>Your blood glucose test from today’s visit is attached. Call us at (519) 555-0142 with any questions.</span>
+    </span>
+    <span className={styles.resultMailFile}><span className={styles.pdf}>PDF</span><span><b>blood-glucose-report.pdf</b><small>84 KB</small></span></span>
+    <span className={styles.mailActions}><span><Glyph name="reply" />Reply</span><span><Glyph name="forward" />Forward</span></span>
   </div>,
 };
 
@@ -596,7 +613,7 @@ const ownerScenes: Record<string, ReactNode> = {
 
 
 const moreLabels: Record<string, string> = {
-  quickVaccineFlow: "Quick Complete for a publicly funded flu vaccine: screening and consent done, route and site filled in",
+  quickVaccineFlow: "Quick Complete for a publicly funded flu vaccine: screening and consent done, route and site filled in, and the Complete appointment button",
   vaccineAutofill: "Saved vaccine preferences for the season: vaccine, lot and expiry fill in on every visit",
   vaccineEditVisit: "Changing the injection site for one visit without changing the saved preference",
   injections: "The medicine details of a Prolia injection: strength, DIN, lot, expiry date and site of administration",
@@ -610,7 +627,7 @@ const moreLabels: Record<string, string> = {
   poctDevices: "Three registered testing devices, one due for a check",
   poctWorkflows: "The diabetes-enhanced testing workflow with its extra checks",
   poctPhysicianReport: "A one-page physician report of a blood glucose test, faxed to the family physician and delivered",
-  poctPatientReport: "The email the patient receives from the pharmacy: their test result is ready, with the report attached as a PDF",
+  poctPatientReport: "The email open in the patient's mail app: Northfield Pharmacy writes that their blood glucose result is ready, with the report attached as a PDF",
   csvImport: "A CSV export of 2,418 patients uploaded successfully, with its columns matched to ZeeNovo and ready to import",
   familyDoctor: "Looking up the family physician by name: their name, registration number, city, phone and fax filled in",
   preVisitQuestionnaire: "A patient answering intake questions before the visit",

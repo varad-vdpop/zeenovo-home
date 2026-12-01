@@ -229,7 +229,6 @@
 .stat small { color: #71717a; font-size: 12px; font-weight: 500; }
 .stat b { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
 .stat .badge { justify-self: start; }
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .avatar { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 50%; background: #efedff; color: #2b1f8f; font-size: 11px; font-weight: 700; }
 .tile { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 8px; background: #efedff; color: #3b309d; }
 .tile svg { width: 16px; height: 16px; }
@@ -471,7 +470,8 @@
 @media (max-width: 760px) { .rmailStage { min-height: 420px; } }
 
 /* The patient's inbox: the dose reminder sits at the top, unread, above the patient's other mail. */
-.mbox { position: absolute; top: 0; right: 0; left: 0; display: grid; padding: 18px 18px 0; border-radius: 16px; background: #fff; color: #16133a; }
+/* It always reaches the card's bottom edge, which crops it, so only its top corners are rounded. */
+.mbox { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; align-content: start; padding: 18px 18px 0; overflow: hidden; border-radius: 16px 16px 0 0; background: #fff; color: #16133a; }
 .mboxTop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px; }
 .mboxTop b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
 .mboxTop small { color: #5a0fc8; font-size: 12.5px; font-weight: 600; }
@@ -544,12 +544,46 @@
 .faxed small { color: #71717a; font-size: 12px; }
 
 /* Patient result email: the email's content in the white panel, with the attached report */
-.resultMailBody { display: grid; justify-items: start; gap: 9px; }
-.resultMailTag { padding: 3px 10px; border-radius: 999px; background: #efedff; color: #4a0fbf; font-size: 10.5px; font-style: normal; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-.resultMailBody > b { font-size: 16px; font-weight: 700; }
-.resultMailBody > span:not(.resultMailFile) { color: #52525b; font-size: 13px; line-height: 1.5; }
-.resultMailFile { display: flex; align-items: center; gap: 10px; margin-top: 4px; padding: 8px 12px 8px 8px; border: 1px solid #e6e6ee; border-radius: 10px; }
+.resultMailFile { display: flex; justify-self: start; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border: 1px solid #e6e6ee; border-radius: 10px; }
 .resultMailFile > span:last-child { display: grid; gap: 1px; }
 .resultMailFile b { font-size: 12.5px; font-weight: 600; }
 .resultMailFile small { color: #71717a; font-size: 11.5px; }
 .pdf { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 7px; background: #fdecec; color: #c62828; font-size: 9.5px; font-weight: 800; }
+
+/* A panel that runs off the bottom of its card: square bottom corners, flush with the card's edge. */
+.scene:has(> .bleed) { justify-content: flex-end; }
+.scene > .bleed { margin-bottom: calc(var(--pad) * -1); padding-bottom: var(--pad); border-bottom: 0; border-radius: 16px 16px 0 0; }
+
+/* Quick Complete: the patient, the two checks done, route and site, and the button that completes the visit */
+.qcPatient { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #f0f0f4; }
+.qcPatient > span:nth-child(2) { display: grid; flex: 1; gap: 1px; min-width: 0; }
+.qcPatient b { font-size: 14px; font-weight: 600; }
+.qcPatient small { overflow: hidden; color: #71717a; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.qcChecks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.qcChecks > span { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 9px; padding: 10px 12px; border: 1px solid #dcefe3; border-radius: 10px; background: #f6fbf8; }
+.qcChecks i { display: grid; grid-row: 1 / 3; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: #16a34a; color: #fff; }
+.panel .qcChecks i svg { width: 13px; height: 13px; stroke-width: 3; }
+.qcChecks b { font-size: 13px; font-weight: 600; }
+.qcChecks small { overflow: hidden; color: #52525b; font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
+.bleed .button { gap: 8px; height: 42px; margin-top: 2px; }
+@media (max-width: 760px) { .qcChecks { grid-template-columns: minmax(0, 1fr); } }
+
+/* Patient report email, open in the patient's mail app: toolbar, subject, sender, note, attachment, Reply and Forward */
+.mailView { gap: 14px; padding: 0 0 18px; overflow: hidden; }
+.mailView > :not(.mailBar) { margin-inline: 20px; }
+.mailBar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #f0f0f4; background: #fafafc; color: #52525b; }
+.mailBar > span { display: flex; gap: 16px; }
+.mailBar small { display: inline-flex; align-items: center; gap: 10px; color: #71717a; font-size: 12px; }
+.panel .mailBar svg { width: 15px; height: 15px; }
+.mailSubject { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.mailSubject b { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.mailSubject i { padding: 2px 8px; border-radius: 6px; background: #f1f1f4; color: #52525b; font-size: 11px; font-style: normal; font-weight: 600; }
+.mailSender { display: flex; align-items: center; gap: 10px; }
+.mailSender > span:nth-child(2) { display: grid; flex: 1; gap: 1px; min-width: 0; }
+.mailSender b { font-size: 13.5px; font-weight: 600; }
+.mailSender small { color: #71717a; font-size: 12px; white-space: nowrap; }
+.mailAvatar { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 50%; background: #5a0fc8; color: #fff; font-size: 12px; font-weight: 700; }
+.mailText { display: grid; gap: 8px; color: #3f3f46; font-size: 13.5px; line-height: 1.55; }
+.mailActions { display: flex; gap: 10px; padding-top: 14px; border-top: 1px solid #f0f0f4; }
+.mailActions > span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1px solid #e4e4e7; border-radius: 999px; color: #27272a; font-size: 13px; font-weight: 500; }
+.panel .mailActions svg { width: 15px; height: 15px; }
