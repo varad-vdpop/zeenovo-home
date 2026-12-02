@@ -160,7 +160,9 @@
 }
 
 @media (max-width: 760px) {
-  .footer { padding-top: 115px; }
+  /* The footer is three times taller on phones, so the desktop's percentage stops would leave the logo and tagline
+     on near-white. The same colours, at fixed distances, put them on violet. */
+  .footer { padding-top: 104px; background: linear-gradient(180deg, #f9fafe 0, #d7dffe 28px, #acbcff 56px, #8b8ee6 96px, #260096 440px, #0c0030 100%); }
   .inner { width: calc(100% - 40px); }
   .top { flex-direction: column; align-items: flex-start; gap: 28px; padding-bottom: 36px; }
   .contact { align-items: flex-start; }

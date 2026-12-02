@@ -40,7 +40,7 @@ function Hero() {
       </div>
       <div className={styles.heroCopy}>
         <span className="tag hero-pill"><span aria-hidden="true">★</span>ZeeNovo Assure</span>
-        <h1 id="incident-title">Record the<br />close call.<br />Follow it through<br />to the fix.</h1>
+        <h1 id="incident-title">Record the{" "}<br />close call.{" "}<br />Follow it through{" "}<br />to the fix.</h1>
         <p className={styles.heroDescription}>Guided incident and near-miss reporting, with the learning, the corrective action and the CQI follow-up on one record.</p>
         <div className={styles.heroActions}>
           <Link data-cta className={styles.primaryButton} href="/book-a-demo"><Arrow />Book an Assure Demo</Link>
@@ -58,7 +58,7 @@ function Analytics() {
   return (
     <section className={styles.analytics} aria-labelledby="analytics-title">
       <div className={styles.splitHeading}>
-        <div><p>Analytics</p><h2 id="analytics-title">Four views your CQI<br />meeting needs.</h2></div>
+        <div><p>Analytics</p><h2 id="analytics-title">Four views your CQI{" "}<br />meeting needs.</h2></div>
         <span>Every report reaches the dashboard when it is submitted. No spreadsheet in between.</span>
       </div>
       <IncidentAnalyticsPanels />
@@ -70,7 +70,7 @@ function Compliance() {
   return (
     <section className={styles.compliance} aria-labelledby="compliance-title">
       <div className={styles.splitHeading}>
-        <div><p>What you can see</p><h2 id="compliance-title">Find where the<br />process breaks down.</h2></div>
+        <div><p>What you can see</p><h2 id="compliance-title">Find where the{" "}<br />process breaks down.</h2></div>
         <span>Filter incidents by degree of harm, contributing factor, medication, process stage and discovery.</span>
       </div>
       <div className={styles.complianceBody}>
@@ -84,7 +84,7 @@ function Compliance() {
 function AfterVisit() {
   return (
     <section className={styles.afterVisit} aria-labelledby="after-visit-title">
-      <div className={styles.sectionHeading}><p>Beyond the report</p><h2 id="after-visit-title">Evidence ready for<br />the CQI meeting.</h2></div>
+      <div className={styles.sectionHeading}><p>Beyond the report</p><h2 id="after-visit-title">Evidence ready for{" "}<br />the CQI meeting.</h2></div>
       <AfterVisitPanels />
     </section>
   );

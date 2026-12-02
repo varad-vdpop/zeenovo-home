@@ -477,3 +477,34 @@
 
 /* No light sweep over the product screen. */
 .heroDashboardShell::after { content: none; }
+
+/* Phones. The hero dashboard starts just under the buttons, keeps its desktop layout at a fixed width, and runs off
+   the hero's right and bottom edges. The cards below keep their copy at phone size and show their desktop
+   illustration under it, scaled down whole (CSS zoom) and cropped by the card's bottom edge as on desktop. */
+@media (max-width: 760px) {
+  .heroArt.heroArt { display: none; }
+  .hero.hero { padding-bottom: 0; }
+  .heroDashboardShell.heroDashboardShell { position: relative; top: auto; right: auto; bottom: auto; left: auto; height: 400px; margin: 36px 10px 12px 20px; overflow: hidden; border-radius: 0 0 20px 0; }
+  .heroDashboardShell .dashboardFrame { width: 720px; padding: 10px; border-radius: 20px 20px 0 0; }
+
+  .analyticsGrid.analyticsGrid { grid-template-rows: none; grid-auto-rows: auto; }
+  .analyticsPanel.analyticsPanel,
+  .visitUiCard.visitUiCard { display: flex; height: 360px; min-height: 0; flex-direction: column; }
+  .panelCopy.panelCopy,
+  .visitPanelCopy.visitPanelCopy { position: relative; top: auto; left: auto; padding: 24px 22px 0; }
+  .panelCopy h3, .visitPanelCopy h3 { font-size: 21px; }
+  .panelCopy p, .visitPanelCopy p { font-size: 14px; }
+  .trendChart.trendChart,
+  .discoveryShell.discoveryShell,
+  .metricShell.metricShell,
+  .reportForm.reportForm,
+  .incidentList.incidentList,
+  .exportStage.exportStage { position: relative; z-index: 2; top: auto; right: auto; bottom: auto; left: auto; flex: none; transform: none; }
+  /* Margins are in the zoomed element's own pixels: 22px on screen is 22 / zoom. */
+  .trendChart.trendChart { width: 517px; zoom: .68; margin: 32px 0 0 32px; }
+  .discoveryShell.discoveryShell { width: 653px; zoom: .54; margin: 41px 0 0 41px; }
+  .metricShell.metricShell { width: 535px; zoom: .6; margin: 37px 0 0 37px; }
+  .reportForm.reportForm { width: 534px; zoom: .6; margin: 37px 0 0 37px; }
+  .incidentList.incidentList { width: 492px; zoom: .64; margin: 34px 0 0 34px; }
+  .exportStage.exportStage { width: 594px; zoom: .56; margin: 39px 0 0 39px; }
+}

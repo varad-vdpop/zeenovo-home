@@ -87,6 +87,37 @@ export default function RoleShowcase({ groups, reverse = false, feature = false 
           </div>
         ))}
       </div>
+
+      {/* Phones: every role in turn, its icon, heading and description, then its panel under it. The tabs and the
+          shared panel above are hidden there (display: none), so each version is the only one in the page. */}
+      <ul className={styles.stack}>
+        {groups.map(group => (
+          <li key={group.title} className={styles.stackItem}>
+            <span className={styles.stackHead}>
+              <span className={styles.headingIcon}><Image src={group.items[0].src} alt="" width={20} height={20} /></span>
+              <b>{group.title}</b>
+            </span>
+            {group.text && <p className={styles.stackText}>{group.text}</p>}
+            <div className={`${styles.stage} ${styles.stackStage}`}>
+              <Image className={`${styles.lines} ${styles.linesA}`} src="/assets/clinical/workflow-lines.svg" alt="" width={940} height={758} />
+              <Image className={`${styles.lines} ${styles.linesB}`} src="/assets/clinical/workflow-lines.svg" alt="" width={940} height={758} />
+              <div className={styles.stackPanel}>
+                {group.screen && <div className={styles.screen}>{group.screen}</div>}
+                <div className={group.screen ? styles.visuallyHidden : styles.frame}>
+                  <ul className={styles.card} aria-label={`${group.title}: what ZeeNovo does`}>
+                    {group.items.map(item => (
+                      <li className={styles.item} key={item.title}>
+                        <span className={styles.itemIcon}><Image src={item.src} alt="" width={20} height={20} /></span>
+                        <div><strong>{item.title}</strong><p>{item.text}</p></div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

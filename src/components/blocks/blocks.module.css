@@ -191,6 +191,8 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
   .stepGrid.stepGrid article { height: auto; min-height: 0; }
   /* Phones show the four steps as cards; the line strip is for wider screens only. */
   .waveArt.waveArt { display: none; }
+  /* Page headers: no line art behind the copy on phones. */
+  .headerPattern.headerPattern { display: none; }
 }
 
 /* Workflow section, mirrored ("reverse"): the purple art panel fills the left half and the copy sits in the right
@@ -236,17 +238,24 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 @media (max-width: 1199px) {
   .appGlass { width: calc(100% - 48px); }
 }
-@media (max-width: 760px) {
-  .appGlass { width: 100%; padding: 8px; border-radius: 18px; }
-}
 /* A wide app screen in a follow-up section's visual: as large as fits whole inside the coloured half. */
 @media (min-width: 1200px) {
   .followupWide > .appGlass { width: calc(100% - 64px); }
 }
 @media (max-width: 760px) {
-  /* On phones the panel grows with the product screen instead of cropping it at a fixed height. */
-  .wfArt:has(.workflowUi) { height: auto; padding: 40px 0 48px; background: #3b309d; }
-  .workflowUi.workflowUi { position: relative; top: auto; left: auto; width: calc(100% - 40px); margin: 0 auto; transform: none; }
+  /* Phones: the app screen keeps its desktop layout, sidebar and top bar included. It is drawn at a fixed width, starts
+     20px in from the panel's left edge and 40px down, and runs off the panel's right and bottom edges, so it stays
+     large enough to read. The panel is as tall as the purple band behind it (450px), so the band never reaches up
+     under the copy. */
+  .wfArt:has(.workflowUi) { height: 450px; overflow: hidden; }
+  .workflowUi.workflowUi,
+  .workflowUi.workflowWide,
+  .workflowUi.workflowSitesWide { position: absolute; top: 44px; right: auto; left: 20px; width: 720px; max-width: none; margin: 0; transform: none; }
+  /* A picture in the panel (a form or a chart) is drawn as large and runs off the right edge, centred top to bottom. */
+  .wfArt .wfForm.wfForm:not(.workflowUi) { top: 0; right: auto; bottom: 0; left: 20px; width: 640px; height: fit-content; max-width: none; margin: auto 0; padding: 10px; border-radius: 20px; }
+  /* The same for an app screen in a follow-up section's visual. */
+  .appGlass,
+  .followupWide > .appGlass { width: 720px; max-width: none; padding: 10px; border-radius: 20px; }
 }
 
 /* Wave strip heading: centred, on the same type scale as every other block heading, with the line art laid out

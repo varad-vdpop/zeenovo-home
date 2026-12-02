@@ -1,5 +1,5 @@
 /* Drawn on a 640-unit grid (--u is one unit): a landscape web-app screen sized to sit whole in its half of the
-   section. Phones switch to a 380-unit grid without the sidebar. */
+   section. Phones show the same screen, drawn wide and cropped by its panel. */
 .panel { --u: calc(100cqw / 640); }
 
 .head b { display: block; font-size: calc(var(--u) * 17); font-weight: 700; letter-spacing: -0.02em; }
@@ -31,8 +31,3 @@
 .access { display: flex; flex-basis: 100%; align-items: center; gap: calc(var(--u) * 6); padding-top: calc(var(--u) * 8); border-top: 1px solid #e3e0fb; color: #52525b; font-size: calc(var(--u) * 10); }
 .access svg { color: #3b309d; }
 
-/* Phones: the page alone, larger, with the two cards stacked. */
-@container (max-width: 520px) {
-  .panel { --u: calc(100cqw / 380); --screen-height: auto; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
-}

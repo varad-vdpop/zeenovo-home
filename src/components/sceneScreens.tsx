@@ -55,7 +55,6 @@ const portalScenes: Record<string, ReactNode> = {
   // The patient's own profile in the portal: their details, and the family physician the pharmacy has on file.
   patientProfile: <div className={`${styles.panel} ${styles.profile}`}>
     <span className={styles.profileHead}>
-      <span className={styles.profileAvatar}>PS</span>
       <span className={styles.profileName}><b>Priya Shah</b><small>My profile</small></span>
       <span className={styles.profileEdit}>Edit</span>
     </span>
@@ -68,7 +67,6 @@ const portalScenes: Record<string, ReactNode> = {
     <span className={styles.doctor}>
       <span className={styles.doctorLabel}>Family physician</span>
       <span className={styles.doctorRow}>
-        <span className={styles.doctorPhoto}><Image src="/assets/independent-pharmacies-hero.png" alt="" width={1086} height={1448} sizes="120px" /></span>
         <span className={styles.doctorText}><b>Dr. Daniel Reyes</b><small>Elm Street Family Health</small></span>
       </span>
       <span className={styles.doctorContact}>

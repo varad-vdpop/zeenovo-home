@@ -262,13 +262,15 @@ export default function Navbar() {
             ) : (
               <div className={styles.mobilePage}>
                 <p className={styles.mobileEyebrow}>Explore</p>
-                <span className={styles.mobileHome}>Home</span>
-                {navigationMenus.map((menu) => menu.sections.length === 0 ? (
-                  <Link className={styles.mobileCategory} href={menu.href} key={menu.label} onClick={closeMobile}>{menu.label}<FigmaArrow direction="right" /></Link>
-                ) : (
+                {/* The logo goes home, so there is no Home row. Menus that open a page of links come first, with an
+                    arrow; plain links (Pricing) follow them, without one. */}
+                {navigationMenus.filter((menu) => menu.sections.length > 0).map((menu) => (
                   <button className={styles.mobileCategory} type="button" key={menu.label} onClick={() => setMobileMenu(menu)}>
                     {menu.label}<FigmaArrow direction="right" />
                   </button>
+                ))}
+                {navigationMenus.filter((menu) => menu.sections.length === 0).map((menu) => (
+                  <Link className={styles.mobileCategory} href={menu.href} key={menu.label} onClick={closeMobile}>{menu.label}</Link>
                 ))}
                 <span data-cta className={styles.mobileDemo}>Book a Demo<FigmaArrow primary /></span>
                 <div className={styles.mobileActions}>

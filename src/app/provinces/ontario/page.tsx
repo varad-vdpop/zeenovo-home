@@ -33,7 +33,7 @@ function Hero() {
       </div>
       <div className={styles.heroCopy} data-reveal>
         <span className="tag hero-pill"><span aria-hidden="true">★</span>Ontario · Canada</span>
-        <h1 id="provinces-title">Built in Ontario,<br />for Ontario pharmacies.</h1>
+        <h1 id="provinces-title">Built in Ontario,{" "}<br />for Ontario pharmacies.</h1>
         <p className={styles.heroDescription}>Minor ailment visits, flu and COVID-19 clinics and MedsCheck reviews, with the correct billing PIN on every visit and safety records ready for your next OCP assessment.</p>
         <div className={styles.heroActions}>
           <Link data-cta className={styles.primaryButton} href="/book-a-demo"><Arrow />Book a Demo</Link>

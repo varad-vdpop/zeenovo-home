@@ -140,6 +140,9 @@
 .feature .stage:has(.screen) { padding: 32px; }
 .visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* Phones only (see the media rule below). */
+.stack { display: none; }
+
 @media (max-width: 1100px) {
   .showcase { gap: 40px; }
   .stage { min-height: 480px; padding: 40px; }
@@ -167,6 +170,21 @@
   .item { gap: 12px; padding: 18px 0; }
   .item strong { font-size: 15px; }
   .item p { font-size: 13px; }
+
+  /* Every role stacked: icon and heading, the description, then the role's panel. */
+  .list, .showcase > .stage { display: none; }
+  .stack { display: grid; gap: 48px; margin: 0; padding: 0; list-style: none; }
+  .stackItem { display: grid; min-width: 0; }
+  .stackHead { display: flex; align-items: center; gap: 12px; color: #16133a; font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
+  .stackHead .headingIcon { background: #e8eaff; }
+  .stackHead .headingIcon img { opacity: 1; }
+  .stackText { margin: 10px 0 0; color: #5e5e68; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+  .stackStage { margin-top: 20px; }
+  .stackPanel { position: relative; min-width: 0; }
+  /* An app screen keeps its desktop layout: drawn at a fixed width from the panel's top left, it runs off the right
+     and bottom edges. */
+  .stackStage.stackStage:has(.screen) { display: block; height: 420px; padding: 36px 0 0 18px; }
+  .stackStage .screen { width: 720px; max-width: none; padding: 10px; border-radius: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -347,6 +347,6 @@ export default function ClinicalPage() {
     <ConnectedWorkflow />
     {/* The Clinical page's own sections sit on a 56px edge; align the feature sections to it. */}
     <div style={{ "--block-gutter": "56px" } as React.CSSProperties}><BlockList blocks={[allFeatures, beyondTheCounter, ...limitsAndQuestions]} /></div>
-    <div className={styles.ctaWrap}><FinalCta animated id="clinical-cta" variant="clinical" eyebrow="Built for clinical care" heading={<>Deliver more clinical services<br />without adding admin.</>} actionLabel="Book a Clinical Demo" actionHref="/book-a-demo" /></div>
+    <div className={styles.ctaWrap}><FinalCta animated id="clinical-cta" variant="clinical" eyebrow="Built for clinical care" heading={<>Deliver more clinical services{" "}<br />without adding admin.</>} actionLabel="Book a Clinical Demo" actionHref="/book-a-demo" /></div>
   </main>;
 }

@@ -146,7 +146,7 @@ function Capabilities() {
   return <section className={styles.capabilities} id="minor-capabilities" aria-labelledby="capabilities-title">
     <div className={styles.sectionInner}>
       <ScrollFade as="div" className={styles.sectionHeading}>
-        <div><p className={styles.eyebrow}>Minor Ailments</p><h2 id="capabilities-title">One guided visit.<br />Intake to follow-up.</h2></div>
+        <div><p className={styles.eyebrow}>Minor Ailments</p><h2 id="capabilities-title">One guided visit.{" "}<br />Intake to follow-up.</h2></div>
         <p>The workflow supports the pharmacist without taking the clinical decision away.</p>
       </ScrollFade>
       <div className={styles.capabilityGrid}>{capabilities.map((item, index) => <ScrollFade as="article" className={`${styles.capabilityCard} ${styles[item.tone]}`} delay={index * 60} responsiveDelay key={item.title}>
@@ -169,7 +169,7 @@ function Conditions() {
   return <section className={styles.conditions} aria-labelledby="conditions-title">
     <div className={styles.conditionsInner}>
       <ScrollFade as="div" className={styles.conditionHeading}>
-        <div><p className={styles.mutedEyebrow}>Supported Conditions</p><h2 id="conditions-title">Twenty-eight ailments,<br />one consistent way of working.</h2></div>
+        <div><p className={styles.mutedEyebrow}>Supported Conditions</p><h2 id="conditions-title">Twenty-eight ailments,{" "}<br />one consistent way of working.</h2></div>
         <p>Each province sets its own list. ZeeNovo shows only the conditions your pharmacists can assess, and you choose which ones patients can book online.</p>
       </ScrollFade>
       <div className={styles.conditionsGrid}>{conditionGroups.map((group, index) => <ConditionCard key={group.title} group={group} wide={index === 0} delay={index === 0 ? 0 : ((index - 1) % 2) * 60} />)}</div>
@@ -182,7 +182,7 @@ function GuidedAssessment() {
     <div className={styles.assessmentInner}>
       <ScrollFade as="div" className={styles.assessmentCopy}>
         <p className={styles.eyebrow}>Guided Assessment</p>
-        <h2 id="assessment-title">The right question,<br />at the right point.</h2>
+        <h2 id="assessment-title">The right question,{" "}<br />at the right point.</h2>
         <p className={styles.assessmentDescription}>Patient details, screening, safety checks and treatment stay in one clinical path.</p>
         <div className={styles.assessmentFeatures}>{assessmentFeatures.map(item => <div className={styles.assessmentFeature} key={item.title}>
           <span><Image src={asset(item.icon)} alt="" width={39} height={39} /></span>
@@ -201,7 +201,7 @@ function AfterVisit() {
   return <section className={styles.afterVisit} aria-labelledby="after-visit-title">
     <div className={styles.sectionInner}>
       <ScrollFade as="div" className={styles.sectionHeading}>
-        <div><p className={styles.eyebrow}>After the Visit</p><h2 id="after-visit-title">Follow-up without<br />another call list.</h2></div>
+        <div><p className={styles.eyebrow}>After the Visit</p><h2 id="after-visit-title">Follow-up without{" "}<br />another call list.</h2></div>
         <p>Physician communication and follow-up are prepared from the same consultation record.</p>
       </ScrollFade>
       <div className={styles.afterVisitCards}>

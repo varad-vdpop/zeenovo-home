@@ -1,9 +1,6 @@
 /* Drawn on a 700-unit grid (--u is one unit) and cropped to a landscape tab, the same frame as the dose reminders
    screen: the sidebar is wide enough for its longest item, and the steps column for "Medicine injection details". */
 .panel { --u: calc(100cqw / 700); --side: 150; --steps: 172; --screen-height: calc(var(--u) * 452); --nav-bottom: none; }
-@container (max-width: 520px) {
-  .panel { --u: calc(100cqw / 400); --screen-height: calc(var(--u) * 520); }
-}
 
 /* Each document: icon, name, and under it where it goes; its send button on the right. An open log sits under the row. */
 .doc { display: grid; grid-template-columns: calc(var(--u) * 28) minmax(0, 1fr) auto; align-items: center; gap: calc(var(--u) * 7) calc(var(--u) * 10); padding: calc(var(--u) * 10) calc(var(--u) * 12); border: 1px solid #e6e6ee; border-radius: calc(var(--u) * 10); }

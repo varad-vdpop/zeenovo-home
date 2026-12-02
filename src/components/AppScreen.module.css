@@ -20,7 +20,6 @@
 
 /* Top bar */
 .topbar { display: flex; grid-column: 1 / -1; align-items: center; gap: calc(var(--u) * 16); min-width: 0; padding: calc(var(--u) * 9) calc(var(--u) * 14); border-bottom: 1px solid #ececf1; background: #fff; }
-.menu { display: none; }
 .logo { flex: none; width: calc(var(--u) * 78); height: auto; }
 .crumbs { display: inline-flex; align-items: center; gap: calc(var(--u) * 5); min-width: 0; margin-left: calc(var(--u) * 46); overflow: hidden; color: #71717a; font-size: calc(var(--u) * 10); white-space: nowrap; }
 .crumbs > span { display: inline-flex; align-items: center; gap: calc(var(--u) * 5); }
@@ -88,11 +87,4 @@
 /* Smaller frames drop the greeting from the top bar. Phones show the same screen as desktops, scaled down. */
 @container (max-width: 700px) {
   .hello { display: none; }
-}
-/* Phones, for screens that ask for it: the page alone, larger, under a top bar with the menu button. */
-@container (max-width: 520px) {
-  .phonePage .sidebar, .phonePage .appSwitch, .phonePage .account > span, .phonePage .crumbs, .phonePage .switch { display: none; }
-  .phonePage .main { grid-column: 1 / -1; }
-  .phonePage .menu { display: grid; place-items: center; }
-  .phonePage .menu svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
 }

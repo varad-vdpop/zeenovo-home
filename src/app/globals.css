@@ -107,3 +107,9 @@ h1,h2,h3,p { margin:0; }
   .care-background { left:0; top:-30px; width:330px; height:330px; }
   .care-overlay { left:120px; top:0; width:400px; height:330px; }
 }
+
+/* Phones: headings drop the desktop line breaks and balance their lines, so no word is left alone on the last line. */
+@media (max-width: 760px) {
+  main :is(h1, h2, h3) { text-wrap: balance; }
+  main :is(h1, h2) br { display: none; }
+}

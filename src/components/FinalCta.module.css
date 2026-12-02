@@ -111,5 +111,6 @@
   .lines { bottom: 0; width: 100%; height: auto; }
   .reminders,
   .stats { display: none; }
-  .pharmacist { top: auto; bottom: 0; left: 50%; width: min(65%, 270px); transform: translateX(-50%); }
+  /* Centred with margins: the rise-in reveal sets its own transform. */
+  .pharmacist { top: auto; right: 0; bottom: 0; left: 0; width: min(65%, 270px); margin: 0 auto; }
 }

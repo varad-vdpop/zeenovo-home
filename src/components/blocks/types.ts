@@ -1,4 +1,5 @@
 import type { MagistralScreenKey } from "@/components/MagistralScreens";
+import type { EnterpriseScreenKey } from "@/components/EnterpriseScreens";
 import type { ArtKey, IconKey, PersonKey, TileIconKey } from "./media";
 
 // Page content schema. Every block renders with an approved section from the built pages.
@@ -253,7 +254,7 @@ export type FeatureIndexBlock = {
   art?: ArtKey;
   artAlt?: string;
   /** `screen`: an app screen to show in the panel in place of the feature list (the list stays for screen readers). */
-  groups: { title: string; text?: string; ids: string[]; screen?: MagistralScreenKey }[];
+  groups: { title: string; text?: string; ids: string[]; screen?: MagistralScreenKey | EnterpriseScreenKey }[];
   /** Several groups: show them as two lists of equal size, the second mirrored (panel on the left). */
   split?: boolean;
   /** With `split`: a heading of its own for the second list. */

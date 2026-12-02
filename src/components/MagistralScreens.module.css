@@ -1,12 +1,8 @@
-/* Drawn on a 660-unit grid (--u is one unit) and cropped to a fixed height, like a tab of the app. On phones the
-   sidebar goes, as in the app, and the page is drawn on a 360-unit grid so it stays readable. */
+/* Drawn on a 660-unit grid (--u is one unit) and cropped to a fixed height, like a tab of the app. Phones show the
+   same screen, sidebar and all, drawn wide and cropped by its panel. */
 .panel { --grid: 660; --u: calc(100cqw / var(--grid)); --side: 150; --screen-height: calc(var(--u) * 500); }
 /* A screen shown whole, not cropped. */
 .whole { --screen-height: auto; }
-@container (max-width: 520px) {
-  .panel { --grid: 360; --screen-height: calc(var(--u) * 600); }
-  .whole { --screen-height: auto; }
-}
 
 .panel :where(small) { color: #71717a; font-size: calc(var(--u) * 8.5); line-height: 1.35; }
 .panel :where(b) { font-weight: 600; }
@@ -187,13 +183,3 @@
 .pays small { color: #3f51d8; font-weight: 600; }
 .pays b { color: #3f51d8; font-size: calc(var(--u) * 14); font-weight: 700; }
 
-/* Phones: two-column layouts stack, and the widest tables drop a column. */
-@container (max-width: 520px) {
-  .dialog { left: 50%; }
-  .stages > span { padding-inline: calc(var(--u) * 1); }
-  .stages b { font-size: calc(var(--u) * 6); }
-  .split { grid-template-columns: minmax(0, 1fr); }
-  .log { grid-template-columns: calc(var(--u) * 38) minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 76); }
-  .log > :nth-child(3), .log > :nth-child(5), .month i { display: none; }
-  .cardHead { flex-wrap: wrap; }
-}

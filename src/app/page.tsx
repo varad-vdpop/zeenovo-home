@@ -74,7 +74,7 @@ function Hero() {
         <span>50+ Pharmacies on ZeeNovo</span>
       </div>
       <div className="hero-content">
-        <h1 className="hero-enter hero-enter-heading">Helping Pharmacies<br />Deliver Better Care,<br /><strong>Every Day.</strong></h1>
+        <h1 className="hero-enter hero-enter-heading">Helping Pharmacies{" "}<br />Deliver Better Care,{" "}<br /><strong>Every Day.</strong></h1>
         <p className="hero-enter hero-enter-description">Online booking, guided clinical visits, automated follow-up and a complete safety program for Canadian pharmacies. Unlimited users. Website included.</p>
         <Button className="hero-enter hero-enter-cta" href="https://auth.zeenovo.com/signup">Start Free Trial</Button>
       </div>
@@ -154,7 +154,7 @@ function DayWithZeenovo() {
 }
 
 function Features() {
-  return <section className="section features" id="solutions"><Tag>ZeeNovo Clinical</Tag><ScrollFade as="h2">Guided Clinical Care,<br />From Intake to Follow-up.</ScrollFade><div className="feature-grid">
+  return <section className="section features" id="solutions"><Tag>ZeeNovo Clinical</Tag><ScrollFade as="h2">Guided Clinical Care,{" "}<br />From Intake to Follow-up.</ScrollFade><div className="feature-grid">
     <ScrollFade as="article" className="feature-card feature-treatment"><Image className="feature-circle treatment-circle" src={asset.featureCircle} alt="" width={874} height={760} /><div className="feature-copy"><h3>Guided Screening</h3><p>Questions branch on every answer.<br />You confirm every treatment step.</p></div><TreatmentPreview /></ScrollFade>
     <ScrollFade as="article" className="feature-card feature-provinces"><div className="feature-copy"><h3>Province-Aware Services</h3><p>Billing PINs, conditions and forms<br />follow your province.</p></div><ul>{["Ontario","Alberta","British Columbia","Saskatchewan","Nova Scotia","New Brunswick"].map(x=><li key={x}><Arrow />{x}</li>)}</ul><Image className="canada-map" src={asset.mapIcon} alt="" width={423} height={411} /></ScrollFade>
     <ScrollFade as="article" className="feature-card feature-appointments"><div className="feature-copy"><h3>Intake Before the Visit</h3><p>Patients answer screening questions when they book.<br />Walk-ins join the same queue.</p></div><a data-cta className="small-button" href="/products/clinical/minor-ailments"><Arrow /> Explore</a><AppointmentPreview animated /></ScrollFade>
@@ -176,15 +176,15 @@ function Services() {
 }
 
 function Philosophy() {
-  return <section className="philosophy-band"><div className="philosophy"><Tag dark>Our Philosophy</Tag><RevealSequence as="h2"><span data-reveal="rise">The pharmacist decides.</span>{" "}<span data-reveal="rise" style={{ "--sequence-delay": "80ms" } as CSSProperties}>ZeeNovo guides</span>{" "}<span data-reveal="rise" style={{ "--sequence-delay": "160ms" } as CSSProperties}><strong>and records.</strong></span></RevealSequence><ScrollFade as="div" className="philosophy-bottom" distance={12} duration={450} delay={240}><p>Built by a practising Ontario pharmacist<br />and pharmacy owner. ZeeNovo never<br />makes a clinical decision.</p><Button light href="/company/about">About ZeeNovo</Button></ScrollFade><LineArt art={philosophyLines} className="philosophy-wave" /></div></section>;
+  return <section className="philosophy-band"><div className="philosophy"><Tag dark>Our Philosophy</Tag><RevealSequence as="h2"><span data-reveal="rise">The pharmacist decides.</span>{" "}<span data-reveal="rise" style={{ "--sequence-delay": "80ms" } as CSSProperties}>ZeeNovo guides</span>{" "}<span data-reveal="rise" style={{ "--sequence-delay": "160ms" } as CSSProperties}><strong>and records.</strong></span></RevealSequence><ScrollFade as="div" className="philosophy-bottom" distance={12} duration={450} delay={240}><p>Built by a practising Ontario pharmacist{" "}<br />and pharmacy owner. ZeeNovo never{" "}<br />makes a clinical decision.</p><Button light href="/company/about">About ZeeNovo</Button></ScrollFade><LineArt art={philosophyLines} className="philosophy-wave" /></div></section>;
 }
 
 function CareBanner() {
-  return <ScrollFade as="section" className="care-banner"><Image className="care-background" src={asset.carePhoto} alt="Pharmacist preparing care" width={1204} height={602} /><Image className="care-overlay" src={asset.careOverlay} alt="" width={875} height={708} /><div className="care-label eye"><span className="care-label-icon"><Image src={asset.careEyeIcon} alt="" width={27} height={20} /></span>Conjunctivitis</div><div className="care-label bee"><span className="care-label-icon"><Image src={asset.careBeeIcon} alt="" width={23} height={23} /></span>Insect Bites</div><div className="care-copy"><h2>Minor Ailment Visits,<br />Structured and<br />Fully Documented.</h2><p>Guided screening, red flags, saved directions, a generated prescription and physician fax in one visit. The pharmacist decides.</p><Button href="/products/clinical/minor-ailments">See Minor Ailments</Button></div></ScrollFade>;
+  return <ScrollFade as="section" className="care-banner"><Image className="care-background" src={asset.carePhoto} alt="Pharmacist preparing care" width={1204} height={602} /><Image className="care-overlay" src={asset.careOverlay} alt="" width={875} height={708} /><div className="care-label eye"><span className="care-label-icon"><Image src={asset.careEyeIcon} alt="" width={27} height={20} /></span>Conjunctivitis</div><div className="care-label bee"><span className="care-label-icon"><Image src={asset.careBeeIcon} alt="" width={23} height={23} /></span>Insect Bites</div><div className="care-copy"><h2>Minor Ailment Visits,{" "}<br />Structured and{" "}<br />Fully Documented.</h2><p>Guided screening, red flags, saved directions, a generated prescription and physician fax in one visit. The pharmacist decides.</p><Button href="/products/clinical/minor-ailments">See Minor Ailments</Button></div></ScrollFade>;
 }
 
 function ReportCards() {
-  return <section className="section reporting" id="reporting"><Tag>ZeeNovo Assure</Tag><ScrollFade as="h2">A Safety Program<br />Your Team Will Use.</ScrollFade><div className="report-grid">
+  return <section className="section reporting" id="reporting"><Tag>ZeeNovo Assure</Tag><ScrollFade as="h2">A Safety Program{" "}<br />Your Team Will Use.</ScrollFade><div className="report-grid">
     <ScrollFade as="article" className="report-card fast"><h3>Guided Incident<br />Reporting</h3><p>Structured fields for what happened, the process<br />stage, discovery and contributing factors.</p><ReportingTimerPreview /></ScrollFade>
     <ScrollFade as="article" className="report-card analytics"><h3>CQI With a Paper Trail</h3><p>Link incidents, record the learning and give<br />every action an owner and a due date.</p><AnalyticsPreview animated /></ScrollFade>
     <ScrollFade as="article" className="report-card team"><h3>SOPs and Staff Competency</h3><p>Assign the current SOP version, track sign-off<br />and assess staff by role.</p><Button href="/products/assure/incident-reporting">Explore</Button><Image className="team-wave" src={asset.reportingWave} alt="" width={787} height={181} /><div className="team-photo"><Cover src={asset.teamPhoto} alt="Healthcare team" /></div></ScrollFade>
@@ -205,7 +205,7 @@ const testimonials = [
 ] as const;
 
 function Testimonials() {
-  return <section className="testimonials"><div className="section"><Tag>Customers</Tag><ScrollFade as="h2">What Pharmacy Teams<br />Say About ZeeNovo</ScrollFade><div className="testimonial-grid">{[asset.testimonial1,asset.testimonial2].map((src,i)=><ScrollFade as="article" key={src} className={i===1?"testimonial purple":"testimonial"}><div><span>★★★★★</span><p>{testimonials[i].quote}</p><b>{testimonials[i].name}</b><small>{testimonials[i].role}</small></div><div className="testimonial-photo"><Cover src={src} alt={i===0?"Smiling customer":"Smiling customer wearing glasses"} /></div></ScrollFade>)}</div></div></section>;
+  return <section className="testimonials"><div className="section"><Tag>Customers</Tag><ScrollFade as="h2">What Pharmacy Teams{" "}<br />Say About ZeeNovo</ScrollFade><div className="testimonial-grid">{[asset.testimonial1,asset.testimonial2].map((src,i)=><ScrollFade as="article" key={src} className={i===1?"testimonial purple":"testimonial"}><div><span>★★★★★</span><p>{testimonials[i].quote}</p><b>{testimonials[i].name}</b><small>{testimonials[i].role}</small></div><div className="testimonial-photo"><Cover src={src} alt={i===0?"Smiling customer":"Smiling customer wearing glasses"} /></div></ScrollFade>)}</div></div></section>;
 }
 
 export default function Home() {

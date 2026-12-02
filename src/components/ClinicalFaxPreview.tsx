@@ -29,7 +29,7 @@ const documents = [
 ] as const;
 
 export default function ClinicalFaxPreview() {
-  return <AppScreen className={styles.panel} app="clinicalAdmin" phonePage active="Appointments" crumbs={["Home", "Appointments", "Sarah Johnson"]}
+  return <AppScreen className={styles.panel} app="clinicalAdmin" active="Appointments" crumbs={["Home", "Appointments", "Sarah Johnson"]}
     label="A Prolia injection appointment in ZeeNovo Clinical at its Communication step: the assessment, prescription request and vaccine administration record each ready to fax, with the assessment's fax queued, and the immunisation record ready to email to the patient">
     <AppointmentFlow
       steps={injectionSteps}

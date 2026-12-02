@@ -505,6 +505,8 @@
 .compact-sites .compact-lines { top: auto; bottom: 0; right: -120px; width: 476px; }
 .compact-enterprise { background: linear-gradient(#e8ebff, #f9f8ff); }
 .compact-enterprise .compact-lines { width: 465px; }
+/* The Enterprise dashboard is drawn wider than the card, so it stays legible and runs off the right edge. */
+.compact-enterprise .compact-art > div { right: auto; width: 820px; }
 .compact-central { background: linear-gradient(#fde8d3, #ffeedd); }
 .compact-central .compact-lines { width: 491px; }
 
@@ -530,6 +532,7 @@
   .product-row-compact { grid-template-columns: minmax(0, 1fr); gap: 15px; }
   .compact-art { flex: none; height: 240px; min-height: 0; margin: 0 0 0 21px; }
   .compact-sites .compact-art > div { width: 460px; }
+  .compact-enterprise .compact-art > div { width: 600px; }
   .product-card-compact > .compact-status { top: 22px; right: 21px; }
   .compact-enterprise h3, .compact-central h3 { padding-right: 112px; }
 }
@@ -630,3 +633,22 @@ svg.philosophy-wave { --line-base: 0.6; }
 
 /* Star pill above a page hero heading (product, solution and province heroes). */
 .tag.hero-pill { align-self: flex-start; margin-bottom: 20px; }
+
+/* Phones: "Built Around Pharmacy Practice" as a grid of tiles, icon above its label, two to a row and the fifth
+   across the full width, like the five-item wave strip on the inner pages. */
+@media (max-width: 760px) {
+  .values { height: auto; padding: 42px 20px 72px; }
+  .values h2 { margin: 14px 0 0; }
+  .values-track { position: static; top: auto; width: 100%; height: auto; margin-top: 32px; overflow: visible; transform: none; }
+  .values-track > svg { display: none; }
+  .values-list { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; height: auto; }
+  .values-list > div,
+  .values-list > div:nth-child(n) { position: static; display: grid; width: auto; height: 160px; place-content: center; justify-items: center; gap: 14px; padding: 0 12px; border-radius: 24px; background: #fff; }
+  .values-list > div:last-child { grid-column: 1 / -1; }
+  .values-list img { position: static; order: -1; width: 44px; height: 44px; transform: none; }
+  .values-list p,
+  .values-list > div:nth-child(even) p { position: static; color: #16133a; font-size: 14px; line-height: 1.4; text-align: center; text-wrap: balance; }
+  /* The Clinical card's Explore button sits under its copy, like the other cards', instead of beside the heading. */
+  .clinical .button { position: static; margin-top: 4px; }
+  .clinical .card-copy br { display: none; }
+}

@@ -35,7 +35,7 @@ import ClinicalFaxPreview from "@/components/ClinicalFaxPreview";
 import SopUpdatePreview from "@/components/SopUpdatePreview";
 import MedsCheckImportPreview from "@/components/MedsCheckImportPreview";
 import PortalProfilePreview from "@/components/PortalProfilePreview";
-import NetworkPrivacyPreview from "@/components/NetworkPrivacyPreview";
+import { EnterpriseOverview, enterpriseScreens, type EnterpriseScreenKey } from "@/components/EnterpriseScreens";
 import HeroPattern from "@/components/HeroPattern";
 import LineArt from "@/components/LineArt";
 import { changeWave } from "@/components/lineArt/changeWave";
@@ -208,7 +208,7 @@ function Features({ block }: { block: T.FeaturesBlock }) {
         {block.ui === "followup"
           ? <div className={c.followupVisual}><div className={c.followupPreview}><ClinicalFollowupPreview /></div></div>
           : block.ui === "recall" || block.ui === "patientProfile" || block.ui === "networkPrivacy" || block.ui === "injectionSeries" || block.ui === "magistralRelease"
-          ? <div className={`${c.followupVisual} ${block.ui === "recall" || block.ui === "injectionSeries" ? b.followupWide : ""}`}><div className={b.appGlass}>{block.ui === "recall" ? <MedsCheckRecallPreview /> : block.ui === "patientProfile" ? <PortalProfilePreview /> : block.ui === "injectionSeries" ? <InjectionSeriesPreview /> : block.ui === "magistralRelease" ? <MagistralReleasedBatch /> : <NetworkPrivacyPreview />}</div></div>
+          ? <div className={`${c.followupVisual} ${block.ui === "recall" || block.ui === "injectionSeries" || block.ui === "networkPrivacy" ? b.followupWide : ""}`}><div className={b.appGlass}>{block.ui === "recall" ? <MedsCheckRecallPreview /> : block.ui === "patientProfile" ? <PortalProfilePreview /> : block.ui === "injectionSeries" ? <InjectionSeriesPreview /> : block.ui === "magistralRelease" ? <MagistralReleasedBatch /> : <EnterpriseOverview />}</div></div>
           : block.art === "voicePhone"
           ? <div className={`${c.followupVisual} ${b.voiceVisual}`}><VoicePhoneArt label={block.artAlt} tone="dark" /></div>
           : <div className={c.followupVisual}><Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} /></div>}
@@ -339,8 +339,8 @@ function FeatureBento({ block, features }: { block: T.FeatureIndexBlock; feature
 
 /** Features from features.json. One group renders as a bento grid; several groups render as the auto-advancing list
     from the home page ("Built for every role"): group headings on the left, the open group's features on the right. */
-function renderScreen(key: MagistralScreenKey) {
-  const Screen = magistralScreens[key];
+function renderScreen(key: MagistralScreenKey | EnterpriseScreenKey) {
+  const Screen = key in enterpriseScreens ? enterpriseScreens[key as EnterpriseScreenKey] : magistralScreens[key as MagistralScreenKey];
   return <Screen />;
 }
 
@@ -405,7 +405,7 @@ function Faq({ block }: { block: T.FaqBlock }) {
 
 /** The pricing page (PricingPage), with the add-ons' app screens rendered here on the server. */
 function Pricing({ block }: { block: T.PricingBlock }) {
-  return <PricingPage block={block} visuals={{ magistral: <MagistralReleasedBatch />, portal: <PortalProfilePreview />, enterprise: <NetworkPrivacyPreview /> }} />;
+  return <PricingPage block={block} visuals={{ magistral: <MagistralReleasedBatch />, portal: <PortalProfilePreview />, enterprise: <EnterpriseOverview /> }} />;
 }
 
 /** The approved home results counters. */
@@ -471,7 +471,7 @@ function Table({ block }: { block: T.TableBlock }) {
       <div className={s.tableWrap}>
         <table className={s.table}>
           <thead><tr>{block.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-          <tbody>{block.rows.map((row) => <tr key={row.join("|")}>{row.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+          <tbody>{block.rows.map((row) => <tr key={row.join("|")}>{row.map((cell, index) => <td key={index} data-label={block.columns[index]}>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
       {block.note && <p className={s.tableNote}>{block.note}</p>}

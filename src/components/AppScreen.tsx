@@ -45,7 +45,6 @@ const icon = {
   right: "m9 6 6 6-6 6",
   arrow: "M5 12h14M13 6l6 6-6 6",
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0",
-  menu: "M4 6h16M4 12h16M4 18h16",
   repeat: "M20 11a8 8 0 0 0-14.7-4M4 4v4h4m-4 5a8 8 0 0 0 14.7 4M20 20v-4h-4",
   fax: "M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z",
   flask: "M9 3h6m-5 0v6l-5 9.2A1.9 1.9 0 0 0 6.7 21h10.6a1.9 1.9 0 0 0 1.7-2.8L14 9V3M7.5 15h9",
@@ -103,18 +102,15 @@ type Props = {
   crumbs?: readonly string[];
   /** Portal and Assure show the user's initials. */
   initials?: string;
-  /** On phones, show the page alone under a top bar with the menu button, without the sidebar (Magistral always does). */
-  phonePage?: boolean;
   children: ReactNode;
 };
 
-export default function AppScreen({ app, label, className, active, crumbs = [], initials = "", phonePage = false, children }: Props) {
+export default function AppScreen({ app, label, className, active, crumbs = [], initials = "", children }: Props) {
   const { nav, bottom, logo } = apps[app];
   const item = ([text, glyph]: AppNavItem) => <span key={text} className={`${styles.navItem} ${text === active ? styles.navOn : ""}`}><Glyph name={glyph} />{text}</span>;
   return <div className={styles.frame}>
-    <div className={`${styles.screen} ${styles[app]} ${phonePage || app === "magistral" ? styles.phonePage : ""} ${className}`} role="img" aria-label={label}>
+    <div className={`${styles.screen} ${styles[app]} ${className}`} role="img" aria-label={label}>
       <div className={styles.topbar}>
-        <span className={styles.menu}><Glyph name="menu" /></span>
         {app === "magistral"
           ? <span className={styles.magistralLogo}><i><Glyph name="flask" /></i><span><b>Zeenovo<sup>®</sup></b><small>Magistral</small></span></span>
           : <Image className={styles.logo} src={logo.src} alt="" width={logo.width} height={logo.height} />}

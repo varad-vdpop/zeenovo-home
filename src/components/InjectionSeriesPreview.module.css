@@ -1,9 +1,6 @@
 /* Drawn on a 700-unit grid (--u is one unit) and cropped to a landscape tab: the sidebar is wide enough for its
    longest item, and the steps column for "Medicine injection details". */
 .panel { --u: calc(100cqw / 700); --side: 150; --steps: 172; --screen-height: calc(var(--u) * 470); --nav-bottom: none; }
-@container (max-width: 520px) {
-  .panel { --u: calc(100cqw / 400); --screen-height: auto; }
-}
 
 .add { display: inline-flex; align-items: center; gap: calc(var(--u) * 4); padding: calc(var(--u) * 4) calc(var(--u) * 9); border: 1px solid #e4e4ec; border-radius: calc(var(--u) * 6); background: #fff; color: #27272a; font-size: calc(var(--u) * 9); }
 .add svg { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }

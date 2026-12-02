@@ -204,8 +204,15 @@
   .legal { display: block; }
   .toc { position: static; margin-bottom: 36px; padding: 22px; border-radius: 22px; background: #f7f8fc; }
   .intro { font-size: 17px; line-height: 28px; }
-  .table th,
-  .table td { padding: 16px 18px; white-space: nowrap; }
+  /* Phones: one card per row, each value under its column name, so no column runs off the screen. */
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr { padding: 18px 20px; border-bottom: 1px solid #e4e6f1; }
+  .table tr:last-child { border-bottom: 0; }
+  .table td { padding: 0; border: 0; font-size: 14px; line-height: 1.5; }
+  .table td + td { margin-top: 12px; }
+  .table td::before { display: block; margin-bottom: 2px; color: #2b108e; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; content: attr(data-label); }
+  .table td:first-child { color: #16133a; font-size: 15px; font-weight: 600; }
 }
 
 /* Feature tabs on narrow tablets: the intro sits above the card so the card keeps its two readable columns. */

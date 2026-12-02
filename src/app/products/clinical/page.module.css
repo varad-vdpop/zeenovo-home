@@ -327,9 +327,13 @@
 
   .followup { height: auto; margin-top: 0; background: #b0e2eb; }
   .followupInner { display: flex; flex-direction: column; }
+  /* Phones: the copy first, then its visual. An app screen keeps its desktop layout at a fixed width, starting 20px in
+     and 40px down, and runs off the visual's right and bottom edges. */
+  .followupCopy { order: -1; padding: 58px 20px 56px; background: #f1feff; }
   .followupVisual { min-height: 350px; padding: 35px 20px; }
-  .followupPreview { width: 100%; max-width: none; padding: 8px; border-radius: 18px; }
-  .followupCopy { padding: 58px 20px 65px; background: #f1feff; }
+  .followupVisual:has(> [class*="appGlass"]),
+  .followupVisual:has(> .followupPreview) { display: block; height: 450px; padding: 40px 0 0 20px; overflow: hidden; }
+  .followupPreview { width: 720px; max-width: none; padding: 10px; border-radius: 20px; }
 
   .connected { height: auto; min-height: 600px; margin-top: 64px; }
   .connectedWave { right: -280px; opacity: .7; }
@@ -360,7 +364,13 @@
   .heroVisual { right: 50%; width: 520px; transform: translateX(50%); }
 }
 @media (max-width: 760px) {
-  .hero { height: auto; padding: 116px 0 380px; }
+  /* Phones: no line art behind the copy. The portrait group keeps its desktop arrangement and sits on the bottom
+     right, drawn large enough that the flags and timer stay readable. */
+  .hero { height: auto; padding: 116px 0 calc(min(105vw, 430px) * 1.061 + 32px); }
   .heroCopy { right: auto; left: auto; padding: 0 20px; }
-  .heroVisual { right: 50%; width: min(90vw, 350px); transform: translateX(50%); }
+  .heroWave.heroWave { display: none; }
+  .heroVisual { right: auto; left: 12px; width: min(105vw, 430px); transform: none; }
+  /* With the flags card and the workflow badge on the right, the whole group fits inside the panel. */
+  .hero:has(.heroConnectedBadge) { padding-bottom: calc((100vw - 44px) * 1.061 + 32px); }
+  .heroVisual:has(.heroConnectedBadge) { width: calc(100vw - 44px); }
 }

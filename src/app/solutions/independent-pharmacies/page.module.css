@@ -272,7 +272,9 @@
 }
 
 @media (max-width: 760px) {
-  .hero { height: auto; padding: 108px 0 470px; }
+  .hero { height: auto; padding: 108px 0 560px; }
+  /* No line art behind the copy on phones. */
+  .heroArt.heroArt { display: none; }
   .heroCopy { top: auto; right: auto; left: auto; padding: 0 28px; }
   .heroBackdrop { inset: 8px 10px 12px; border-radius: 20px; }
   .eyebrow { margin-bottom: 12px; font-size: 12px; }
@@ -280,9 +282,9 @@
   .hero h1 br:nth-child(1) { display: none; }
   .heroDescription { width: min(100%, 480px); margin-top: 14px; font-size: 14px; line-height: 1.55; }
   .primaryButton { height: 46px; margin-top: 15px; font-size: 14px; }
-  .heroPharmacist { top: auto; right: -7%; bottom: 12px; width: 290px; height: 387px; }
-  .heroArt { top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
-  .liveAssessment { top: auto; right: 16px; bottom: 320px; width: 205px; height: 132px; padding: 12px; border-radius: 14px; }
+  /* The portrait stands inside the panel, and the live card sits above the head rather than over the face. */
+  .heroPharmacist { top: auto; right: 6%; bottom: 12px; width: 300px; height: 400px; }
+  .liveAssessment { top: auto; right: 22px; bottom: 404px; width: 215px; height: 136px; padding: 12px; border-radius: 14px; }
   .liveAssessment > small { top: 9px; right: 10px; padding: 7px 9px; font-size: 8px; }
   .liveAssessment > strong { margin-top: 15px; font-size: 14px; }
   .liveAssessment > div { right: 12px; bottom: 11px; left: 12px; height: 55px; padding: 10px 8px 8px 51px; }
@@ -322,7 +324,13 @@
   .weekCards article:nth-child(4) { height: 230px; margin-top: 0; }
   .weekCards article,
   .weekCards article:nth-child(n) { height: auto; min-height: 0; }
-  .weekCards article > div:last-child { padding-top: 128px; }
+  /* Phones: the icon on the left, centred on the card's height, and the number, title and description on its right. */
+  .weekCards.weekCards.weekCards article { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 18px; row-gap: 6px; padding: 20px 22px; }
+  .weekCards.weekCards.weekCards article > span { grid-column: 2; grid-row: 1; align-self: end; }
+  .weekCards.weekCards.weekCards .weekIcon { position: static; grid-column: 1; grid-row: 1 / span 2; width: 64px; height: 64px; }
+  .weekCards.weekCards.weekCards .weekIcon img { width: 32px; height: 32px; }
+  .weekCards.weekCards.weekCards article > div:last-child { position: static; grid-column: 2; grid-row: 2; align-self: start; margin: 0; padding: 0; }
+  .weekCards.weekCards.weekCards h3 { margin-bottom: 4px; font-size: 18px; line-height: 1.3; }
 
   .cta { width: calc(100% - 40px); height: auto; margin: 60px auto 50px; padding: 44px 0 380px; }
   .ctaCopy { padding: 0 24px; }
