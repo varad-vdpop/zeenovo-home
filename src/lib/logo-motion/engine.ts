@@ -281,11 +281,11 @@ export const INTRO: Record<OptionKey, Clip> = {
     const u = seg(t, 0, 2200);
     return { d: TAU * (1 - inOut(u)), th: TH0, head: P1, planet: 1, origin: 1, alpha: seg(t, 0, 420), persp: Math.sin(Math.PI * u) ** 2, word: seg(t, 1000, 2050) };
   } },
-  // C. Side view. The planet climbs and draws the line at the logo's full weight from the start; the bottom planet
-  // sits at the start of the spiral the whole time, without scaling in.
-  ascent: { dur: 2400, at(t) {
-    const u = cruise(seg(t, 200, 1950), 0.3);
-    return { d: 0, th: TH0, head: P0 + (P1 - P0) * u, planet: out3(seg(t, 0, 320)), origin: 1, fixedOrigin: true, alpha: 1, persp: Math.sin(Math.PI * u) ** 2, word: seg(t, 1350, 2300) };
+  // C. Side view. The bottom planet scales in from nothing and the climb starts while it is still growing, so a lone dot
+  // never sits waiting; the planet draws the line at the logo's full weight. The wordmark stays as it is throughout.
+  ascent: { dur: 2000, at(t) {
+    const u = cruise(seg(t, 120, 1950), 0.3), grow = out3(seg(t, 0, 320));
+    return { d: 0, th: TH0, head: P0 + (P1 - P0) * u, planet: grow, origin: grow, fixedOrigin: true, alpha: 1, persp: Math.sin(Math.PI * u) ** 2, word: 1 };
   } },
 };
 // Hover: one calm turn about the axis.

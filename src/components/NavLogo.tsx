@@ -9,7 +9,7 @@ import { HOVER, INTRO, LogoView, type Clip } from "@/lib/logo-motion/engine";
 // page (data-logo-intro="pending"; not with reduced motion). Without JavaScript, globals.css shows the logo again
 // after a few seconds. Hovering with a mouse plays the hover turn, once per hover, never over the intro.
 
-const DELAY = 150; // ms after the page is ready, so the intro isn't lost to the first paint
+const DELAY = 0; // ms after the page is ready; the intro starts from an empty mark, so it can begin at once
 
 export default function NavLogo() {
   const svg = useRef<SVGSVGElement>(null);

@@ -114,8 +114,7 @@ h1,h2,h3,p { margin:0; }
   main :is(h1, h2) br { display: none; }
 }
 
-/* Navbar logo intro (components/NavLogo): until the intro starts, hide the finished mark and wordmark, so the full logo
-   doesn't flash first. If the intro never starts (no JavaScript), show them again after 4 seconds. */
-html[data-logo-intro="pending"] .nav-logo-mark [data-part="real"],
-html[data-logo-intro="pending"] .nav-logo-mark [data-part="word"] { visibility: hidden; animation: logo-intro-fallback 0s 4s forwards; }
+/* Navbar logo intro (components/NavLogo): until the intro starts, hide the finished mark (the wordmark stays), so the
+   full mark doesn't flash first. If the intro never starts (no JavaScript), show it again after 4 seconds. */
+html[data-logo-intro="pending"] .nav-logo-mark [data-part="real"] { visibility: hidden; animation: logo-intro-fallback 0s 4s forwards; }
 @keyframes logo-intro-fallback { to { visibility: visible; } }
