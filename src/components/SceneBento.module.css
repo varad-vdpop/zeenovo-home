@@ -588,6 +588,11 @@
 /* Phones: each scene is drawn at 84% size, so it lays out at a slightly wider, desktop-like width inside the card
    instead of reflowing; chart tabs, table rows and pills keep their desktop lines. */
 @media (max-width: 760px) {
-  .scene { zoom: .84; }
+  .scene { --zoom: .84; zoom: var(--zoom); }
   .chartTop > b { white-space: nowrap; }
+  /* Lengths inside the scene are scaled by its zoom, so a panel that runs off the card's bottom edge (and the pattern
+     behind it) reaches the card padding divided by the zoom, plus 2px, so no strip of the card shows under it. */
+  .scene > .bleed { margin-bottom: calc(var(--pad) / var(--zoom) * -1 - 2px); padding-bottom: calc(var(--pad) / var(--zoom)); }
+  .scene .patternLayer { right: calc(var(--pad) / var(--zoom) * -1); bottom: calc(var(--pad) / var(--zoom) * -1 - 2px); left: calc(var(--pad) / var(--zoom) * -1); }
+  .scene .rmailStage { margin-bottom: calc(var(--pad) / var(--zoom) * -1 - 2px); }
 }

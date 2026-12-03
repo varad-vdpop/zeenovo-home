@@ -243,19 +243,16 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
   .followupWide > .appGlass { width: calc(100% - 64px); }
 }
 @media (max-width: 760px) {
-  /* Phones: the app screen keeps its desktop layout, sidebar and top bar included. It is drawn at a fixed width, starts
-     20px in from the panel's left edge and 40px down, and runs off the panel's right and bottom edges, so it stays
-     large enough to read. The panel is as tall as the purple band behind it (450px), so the band never reaches up
-     under the copy. */
-  .wfArt:has(.workflowUi) { height: 450px; overflow: hidden; }
-  .workflowUi.workflowUi,
-  .workflowUi.workflowWide,
-  .workflowUi.workflowSitesWide { position: absolute; top: 44px; right: auto; left: 20px; width: 720px; max-width: none; margin: 0; transform: none; }
-  /* A picture in the panel (a form or a chart) is drawn as large and runs off the right edge, centred top to bottom. */
-  .wfArt .wfForm.wfForm:not(.workflowUi) { top: 0; right: auto; bottom: 0; left: 20px; width: 640px; height: fit-content; max-width: none; margin: auto 0; padding: 10px; border-radius: 20px; }
+  /* Phones: the app screen keeps its desktop layout, sidebar and top bar included, and is shown whole, scaled to the
+     screen's width: 20px in from the panel's left edge, running 12px off its right edge, 40px from the top and bottom
+     (clinical page.module.css lets the coloured band follow the panel's height). A picture (a form or a chart) is
+     centred with 20px either side. */
+  .wfArt:has(.workflowUi) { height: auto; overflow: hidden; }
+  .wfArt .wfForm.workflowUi.workflowUi { position: relative; inset: auto; width: calc(100% - 8px); max-width: none; margin: 40px 0 40px 20px; transform: none; }
+  .wfArt .wfForm.wfForm:not(.workflowUi) { position: relative; inset: auto; width: calc(100% - 40px); height: auto; max-width: none; margin: 40px 20px; padding: 8px; border-radius: 18px; }
   /* The same for an app screen in a follow-up section's visual. */
   .appGlass,
-  .followupWide > .appGlass { width: 720px; max-width: none; padding: 10px; border-radius: 20px; }
+  .followupWide > .appGlass { width: calc(100% + 12px); max-width: none; padding: 8px; border-radius: 18px; }
 }
 
 /* Wave strip heading: centred, on the same type scale as every other block heading, with the line art laid out

@@ -183,8 +183,10 @@
   .stackPanel { position: relative; min-width: 0; }
   /* An app screen keeps its desktop layout: drawn at a fixed width from the panel's top left, it runs off the right
      and bottom edges. */
-  .stackStage.stackStage:has(.screen) { display: block; height: 420px; padding: 36px 0 0 18px; }
-  .stackStage .screen { width: 720px; max-width: none; padding: 10px; border-radius: 20px; }
+  /* An app screen is shown whole, scaled to the panel's width: 18px in from the left, running 14px off the right
+     edge, so its sidebar, content and any popup over it are all in view. */
+  .stackStage.stackStage:has(.screen) { display: block; height: auto; padding: 32px 0 32px 18px; overflow: hidden; }
+  .stackStage .screen { width: calc(100% + 14px); max-width: none; padding: 8px; border-radius: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

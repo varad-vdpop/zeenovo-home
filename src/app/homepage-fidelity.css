@@ -652,3 +652,51 @@ svg.philosophy-wave { --line-base: 0.6; }
   .clinical .button { position: static; margin-top: 4px; }
   .clinical .card-copy br { display: none; }
 }
+
+/* Phones, "Our Products" and "Guided Clinical Care": every card the same height. Photos and small UI sit centred at
+   the bottom; dashboards start at the copy's left edge and run about a fifth off the right edge, cut by the card's
+   bottom edge. */
+@media (max-width: 760px) {
+  .products .product-card.product-card { height: 460px; min-height: 0; padding-bottom: 0; }
+  .products .clinical-doctor.clinical-doctor { top: auto; right: 0; bottom: -1px; left: 0; width: 270px; height: auto; margin: 0 auto; aspect-ratio: 1; }
+  .products .assure-dashboard.assure-dashboard { top: 196px; right: auto; bottom: auto; left: 21px; width: calc((100% - 21px) * 1.25); height: 300px; padding: 8px 8px 0; border-radius: 20px 20px 0 0; }
+  .products .magistral .compact-actions { flex-direction: row; align-items: center; }
+  .products .magistral-doctor.magistral-doctor { top: auto; right: 0; bottom: 0; left: 0; width: 245px; height: auto; margin: 0 auto; aspect-ratio: 1200 / 1499; }
+  .products .phone.phone { top: auto; right: 0; bottom: 0; left: 0; width: 290px; height: auto; margin: 0 auto; }
+  .products .product-card-compact .compact-art { flex: 1 1 0; height: auto; min-height: 0; margin: 4px 0 0 21px; }
+  .products .compact-sites .compact-art > div,
+  .products .compact-enterprise .compact-art > div { right: auto; width: 125%; }
+  /* Central is a small search panel, so it sits centred with its frame closed on both sides. */
+  .products .compact-central .compact-art { margin-right: 21px; }
+  .products .compact-central .compact-art > div { top: auto; right: 0; bottom: -24px; width: auto; }
+  .products .compact-central .compact-art > div > div { padding: 10px 10px 0; border: 1px solid rgb(255 255 255 / 80%); border-bottom: 0; border-radius: 22px 22px 0 0; }
+
+  .features .feature-card.feature-card { display: flex; height: 460px; min-height: 0; flex-direction: column; align-items: stretch; overflow: clip; }
+  .features .feature-card > .feature-copy { flex: none; }
+  /* Small panels sit centred under the copy and stretch past the card's bottom edge however tall the copy wraps. */
+  .features .feature-treatment .treatment-ui { flex: 1 1 auto; align-self: center; min-height: 0; margin: 8px auto -28px; }
+  .features .treatment-ui > div { height: 100%; aspect-ratio: auto; }
+  .features .feature-provinces ul { margin: 8px 24px 0; }
+  .features .feature-provinces .canada-map { top: auto; right: -24px; bottom: 16px; width: 230px; height: auto; }
+  .features .feature-appointments .small-button { align-self: flex-start; }
+  /* The intake form fills the rest of the card and runs past its bottom edge, so the form reads as a screen that
+     continues below the card. */
+  .features .feature-appointments .appointment-ui { flex: 1 1 auto; align-self: flex-start; width: calc((100% - 24px) * 1.25); min-height: 0; max-width: none; margin: 24px 0 -24px 24px; }
+  .features .feature-appointments .appointment-ui > div { height: 100%; aspect-ratio: auto; }
+  /* The flags panel and the POCT and Forms panels start under the copy and stretch past the card's bottom edge. */
+  .features .flags-ui { flex: 1 1 auto; align-self: center; min-height: 0; margin: 8px 0 -28px; }
+  .features .flags-ui > div { height: 100%; aspect-ratio: auto; }
+  .features .feature-poct > :last-child,
+  .features .feature-forms > :last-child { flex: 1 1 auto; height: auto; min-height: 0; margin-top: 4px; }
+}
+
+/* "Minor Ailment Visits" photo, phones and tablets. The photo inside figma-care-background.svg fills only the left
+   84.5% of the file; the rest is transparent, which showed as a strip down the right on wider phones. The image is
+   sized so that photo part always covers the banner, and the photo's centre sits on the banner's centre. */
+@media (max-width: 960px) {
+  .care-banner > img.care-background { left: calc(50% - .4224 * max(600px, 120%)); width: max(600px, 120%); height: 300px; object-fit: cover; object-position: center; transform: none; }
+}
+
+/* Reviews: the quote, stars and name sit in the vertical middle of the card, beside the photo. */
+.testimonial > div:first-child { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.testimonial > div:first-child > * { flex: none; }

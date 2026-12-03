@@ -488,8 +488,10 @@
   .heroDashboardShell .dashboardFrame { width: 720px; padding: 10px; border-radius: 20px 20px 0 0; }
 
   .analyticsGrid.analyticsGrid { grid-template-rows: none; grid-auto-rows: auto; }
+  /* Each card is as tall as its copy and illustration. The illustration is centred, drawn whole at a fixed scale
+     (CSS zoom, --z) about 300px wide, and runs off the card's bottom edge by --crop, as the cards do on desktop. */
   .analyticsPanel.analyticsPanel,
-  .visitUiCard.visitUiCard { display: flex; height: 360px; min-height: 0; flex-direction: column; }
+  .visitUiCard.visitUiCard { display: flex; height: auto; min-height: 0; flex-direction: column; overflow: hidden; padding-bottom: 0; }
   .panelCopy.panelCopy,
   .visitPanelCopy.visitPanelCopy { position: relative; top: auto; left: auto; padding: 24px 22px 0; }
   .panelCopy h3, .visitPanelCopy h3 { font-size: 21px; }
@@ -499,12 +501,21 @@
   .metricShell.metricShell,
   .reportForm.reportForm,
   .incidentList.incidentList,
-  .exportStage.exportStage { position: relative; z-index: 2; top: auto; right: auto; bottom: auto; left: auto; flex: none; transform: none; }
-  /* Margins are in the zoomed element's own pixels: 22px on screen is 22 / zoom. */
-  .trendChart.trendChart { width: 517px; zoom: .68; margin: 32px 0 0 32px; }
-  .discoveryShell.discoveryShell { width: 653px; zoom: .54; margin: 41px 0 0 41px; }
-  .metricShell.metricShell { width: 535px; zoom: .6; margin: 37px 0 0 37px; }
-  .reportForm.reportForm { width: 534px; zoom: .6; margin: 37px 0 0 37px; }
-  .incidentList.incidentList { width: 492px; zoom: .64; margin: 34px 0 0 34px; }
-  .exportStage.exportStage { width: 594px; zoom: .56; margin: 39px 0 0 39px; }
+  .exportStage.exportStage { position: relative; z-index: 2; top: auto; right: auto; bottom: auto; left: auto; flex: none; align-self: center; max-width: none; transform: none; zoom: var(--z); margin: calc(26px / var(--z)) 0 calc(-1 * var(--crop) / var(--z)); }
+  /* Margins on a zoomed element are in its own pixels, hence the division by --z. */
+  .trendChart.trendChart { --z: .58; --crop: 5px; width: 517px; }
+  .discoveryShell.discoveryShell { --z: .46; --crop: 28px; width: 653px; }
+  .metricShell.metricShell { --z: .56; --crop: 40px; width: 535px; }
+  .reportForm.reportForm { --z: .56; --crop: 10px; width: 534px; }
+  .incidentList.incidentList { --z: .61; --crop: 40px; width: 492px; }
+  .exportStage.exportStage { --z: .505; --crop: 0px; width: 594px; }
+}
+/* Wider phones draw the illustrations a step larger. */
+@media (min-width: 400px) and (max-width: 760px) {
+  .trendChart.trendChart { --z: .65; }
+  .discoveryShell.discoveryShell { --z: .515; }
+  .metricShell.metricShell { --z: .63; }
+  .reportForm.reportForm { --z: .63; }
+  .incidentList.incidentList { --z: .68; }
+  .exportStage.exportStage { --z: .565; }
 }

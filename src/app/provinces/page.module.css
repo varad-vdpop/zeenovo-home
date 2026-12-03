@@ -576,3 +576,14 @@
   .primaryButton, .secondaryButton { height: 52px; gap: 12px; padding: 0 24px 0 20px; border-radius: 13px; font-size: 16px; font-weight: 600; }
   .primaryButton svg, .secondaryButton svg { width: 20px; height: 20px; }
 }
+
+/* Phones: the copy sits in normal flow and the map has a 400px band of its own under the buttons, centred in it. The
+   line art is turned on its side and drawn large, so its diamond is centred on the map and its far corners run off
+   the screen. The diamond's centre is 55% down the art; turned 90deg, that point lands 5% of the art's length left of
+   the element's centre, so the art is shifted right by that much (0.05 x 739px). */
+@media (max-width: 760px) {
+  .hero.hero { height: auto; padding: 112px 0 400px; }
+  .heroCopy.heroCopy { position: relative; top: auto; right: auto; left: auto; padding: 0 25px; }
+  .heroArt.heroArt { top: auto; right: auto; bottom: -168px; left: calc(50% - 223px); width: 520px; max-width: none; transform: rotate(90deg); }
+  .ontarioMapFrame.ontarioMapFrame { top: auto; right: 0; bottom: 54px; left: 0; width: 280px; margin: 0 auto; }
+}
