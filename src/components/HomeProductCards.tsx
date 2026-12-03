@@ -4,7 +4,7 @@ import ScrollFade from "@/components/ScrollFade";
 import AssureOverviewPreview from "@/components/AssureOverviewPreview";
 import Icon from "@/components/Icon";
 import SitesPreview from "@/components/SitesPreview";
-import { CentralArt } from "@/components/CompactProductArt";
+import CentralPreview from "@/components/CentralPreview";
 import { EnterpriseOverview } from "@/components/EnterpriseScreens";
 
 // "Our Products" grid from the home page, shared with /products.
@@ -71,7 +71,7 @@ export default function HomeProductCards({ title = "Our Products" }: { title?: s
                 <p>{product.text}</p>
                 <div className="compact-actions"><Button href={product.href}>Explore</Button></div>
               </div>
-              <div className="compact-art"><div>{product.key === "sites" ? <SitesPreview /> : product.key === "enterprise" ? <EnterpriseOverview /> : <CentralArt />}</div></div>
+              <div className="compact-art"><div>{product.key === "sites" ? <SitesPreview /> : product.key === "enterprise" ? <EnterpriseOverview /> : <CentralPreview />}</div></div>
             </ScrollFade>
           ))}
         </div>

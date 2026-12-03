@@ -509,6 +509,9 @@
 .compact-enterprise .compact-art > div { right: auto; width: 820px; }
 .compact-central { background: linear-gradient(#fde8d3, #ffeedd); }
 .compact-central .compact-lines { width: 491px; }
+/* Central is the full-width directory page, cropped by the card like the Enterprise dashboard: the heading and
+   search run off the right edge. --central-base sets how many design units span it (CentralPreview). */
+.compact-central .compact-art > div { --central-base: 720; right: auto; width: 820px; }
 
 /* "A Day With ZeeNovo": role tabs between Values and Clinical features */
 .day-with { padding-top: 104px; }
@@ -533,6 +536,7 @@
   .compact-art { flex: none; height: 240px; min-height: 0; margin: 0 0 0 21px; }
   .compact-sites .compact-art > div { width: 460px; }
   .compact-enterprise .compact-art > div { width: 600px; }
+  .compact-central .compact-art > div { --central-base: 600; width: 640px; }
   .product-card-compact > .compact-status { top: 22px; right: 21px; }
   .compact-enterprise h3, .compact-central h3 { padding-right: 112px; }
 }
@@ -666,10 +670,7 @@ svg.philosophy-wave { --line-base: 0.6; }
   .products .product-card-compact .compact-art { flex: 1 1 0; height: auto; min-height: 0; margin: 4px 0 0 21px; }
   .products .compact-sites .compact-art > div,
   .products .compact-enterprise .compact-art > div { right: auto; width: 125%; }
-  /* Central is a small search panel, so it sits centred with its frame closed on both sides. */
-  .products .compact-central .compact-art { margin-right: 21px; }
-  .products .compact-central .compact-art > div { top: auto; right: 0; bottom: -24px; width: auto; }
-  .products .compact-central .compact-art > div > div { padding: 10px 10px 0; border: 1px solid rgb(255 255 255 / 80%); border-bottom: 0; border-radius: 22px 22px 0 0; }
+  .products .compact-central .compact-art > div { right: auto; width: 640px; }
 
   .features .feature-card.feature-card { display: flex; height: 460px; min-height: 0; flex-direction: column; align-items: stretch; overflow: clip; }
   .features .feature-card > .feature-copy { flex: none; }

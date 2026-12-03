@@ -75,7 +75,7 @@ export type FeaturesBlock = {
   /** Live product UI in the art panel instead of `art`. "sites" = the pharmacy website from the home Sites card.
       "followup" = the follow-ups screen from the Clinical page (ClinicalFollowupPreview).
       "appointments" = the Patient Portal appointments screen (AppointmentsPreview). */
-  ui?: "sites" | "followup" | "appointments" | "physician" | "recall" | "assureFilters" | "staffCompetency" | "clinicalFax" | "sopUpdate" | "medsImport" | "patientProfile" | "networkPrivacy" | "rxQueue" | "injectionSeries" | "serviceDetail" | "magistralRelease";
+  ui?: "sites" | "followup" | "appointments" | "physician" | "recall" | "assureFilters" | "staffCompetency" | "clinicalFax" | "sopUpdate" | "medsImport" | "patientProfile" | "networkPrivacy" | "rxQueue" | "injectionSeries" | "serviceDetail" | "magistralRelease" | "central";
   /** "workflow" only: the purple art panel on the left and the copy on the right. */
   reverse?: boolean;
 };

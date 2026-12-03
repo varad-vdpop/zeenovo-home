@@ -19,6 +19,7 @@ import DocumentView from "@/components/article/DocumentView";
 import docStyles from "@/components/article/article.module.css";
 import RoleShowcase from "@/components/RoleShowcase";
 import SitesPreview from "@/components/SitesPreview";
+import CentralPreview from "@/components/CentralPreview";
 import AppointmentsPreview from "@/components/AppointmentsPreview";
 import SceneBento from "@/components/SceneBento";
 import VoicePhoneArt from "@/components/VoicePhoneArt";
@@ -237,7 +238,7 @@ function Features({ block }: { block: T.FeaturesBlock }) {
       </ScrollFade>
       <div className={`${c.workflowArt} ${b.wfArt}`}>
         <div className={`${c.workflowForm} ${b.wfForm} ${block.ui ? b.workflowUi : ""} ${block.ui === "sites" ? b.workflowSitesWide : ""} ${block.ui === "appointments" || block.ui === "physician" || block.ui === "assureFilters" || block.ui === "staffCompetency" || block.ui === "sopUpdate" || block.ui === "medsImport" || block.ui === "rxQueue" || block.ui === "serviceDetail" ? b.workflowWide : ""}`}>
-          {block.ui === "sites" ? <SitesPreview plain /> : block.ui === "appointments" ? <AppointmentsPreview /> : block.ui === "physician" ? <MedsCheckProviderPreview /> : block.ui === "assureFilters" ? <AssureAnalyticsPreview /> : block.ui === "staffCompetency" ? <StaffCompetencyPreview /> : block.ui === "clinicalFax" ? <ClinicalFaxPreview /> : block.ui === "sopUpdate" ? <SopUpdatePreview /> : block.ui === "medsImport" ? <MedsCheckImportPreview /> : block.ui === "rxQueue" ? <RxQueuePreview /> : block.ui === "serviceDetail" ? <ServiceDetailPreview /> : <Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} style={{ width: "100%", height: "auto" }} />}
+          {block.ui === "sites" ? <SitesPreview plain /> : block.ui === "appointments" ? <AppointmentsPreview /> : block.ui === "physician" ? <MedsCheckProviderPreview /> : block.ui === "assureFilters" ? <AssureAnalyticsPreview /> : block.ui === "staffCompetency" ? <StaffCompetencyPreview /> : block.ui === "clinicalFax" ? <ClinicalFaxPreview /> : block.ui === "sopUpdate" ? <SopUpdatePreview /> : block.ui === "medsImport" ? <MedsCheckImportPreview /> : block.ui === "rxQueue" ? <RxQueuePreview /> : block.ui === "serviceDetail" ? <ServiceDetailPreview /> : block.ui === "central" ? <CentralPreview plain units={600} /> : <Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} style={{ width: "100%", height: "auto" }} />}
         </div>
       </div>
     </div>

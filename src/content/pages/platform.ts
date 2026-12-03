@@ -124,7 +124,7 @@ export const platformPages: Record<string, PageContent> = {
         { title: "Listed automatically, kept current", text: "Every ZeeNovo pharmacy can appear, by location and service. Turn a service on or off in ZeeNovo and the listing updates.", icon: "steps" },
         { title: "Bookings in your calendar", text: "Central appointments land in your existing calendar.", icon: "plan" },
         { title: "Booking source tracked", text: "Each appointment shows whether it came from Central, your website, a walk-in, staff entry, a referral or a campaign link.", icon: "outcomes" },
-      ], art: "appointmentProfile", artAlt: "Appointment in the pharmacy calendar" },
+      ], art: "appointmentProfile", artAlt: "Appointment in the pharmacy calendar", ui: "central" },
       { type: "faq", eyebrow: "Questions", title: "Common questions.", items: [
         { q: "Does it cost patients anything?", a: "No. Some pharmacy services carry fees, as they do in person." },
         { q: "How does my pharmacy get listed?", a: "Every ZeeNovo pharmacy can be listed. Ask us to switch yours on." },
