@@ -407,14 +407,14 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
   .evidenceCard p { font-size: 14px; }
 }
 
-/* The storefront (Sites) screen in the left-hand panel: a desktop site, centred and whole inside the purple half,
-   tall enough to show the hero and the service cards under it. */
-@media (min-width: 1200px) {
-  .workflowUi.workflowSitesWide { --sites-units: 760; width: calc(100% - 96px); }
-}
-@media (min-width: 761px) and (max-width: 1199px) {
-  .workflowUi.workflowSitesWide { width: calc(100% - 56px); }
-}
+/* The storefront (Sites) and the Central directory are web pages, placed like every other app screen (workflowWide):
+   a wide, landscape desktop page that starts at the panel's left edge and runs off the right, never a squarish box.
+   More design units draw the same page wider and smaller. */
+.workflowSites { --sites-units: 980; }
+.workflowCentral { --central-base: 900; }
+/* A wide screen in a left-hand panel runs off the panel's right edge instead of the page's, so it never covers the
+   copy beside it. */
+.workflowReverse .wfArt:has(.workflowWide) { overflow: hidden; }
 
 
 /* The second half of a split feature list opens with its own heading, set apart from the first half. */

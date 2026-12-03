@@ -84,7 +84,7 @@ const submissions = [
   { id: "ZA-INC / 1 / 26 / 0009", type: "Incorrect Prescriber", date: "Nov 6, 2026", sent: true },
   { id: "ZA-INC / 1 / 26 / 0008", type: "Incorrect Quantity", date: "Nov 6, 2026", sent: true },
 ];
-const submitTabs = [["Needs review", 1], ["Sent", 2], ["Problems", 0], ["All", 3]] as const;
+const submitTabs = [["All", 3], ["Needs review", 1], ["Sent", 2], ["Problems", 0]] as const;
 
 export function NationalReportingPreview() {
   return <div className={styles.submitPanel} role="img" aria-label="ISMP Canada reporting in ZeeNovo Assure: one incident needs review, two have been sent to ISMP Canada"><div className={styles.submitCard}>

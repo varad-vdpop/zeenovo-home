@@ -43,6 +43,8 @@ const cruise = (t: number, r = 0.3) => { const v = 1 / (1 - r); return t < r ? v
 export type Pose = {
   d: number; th: number; head: number; planet: number; origin: number; alpha: number; persp: number; word: number;
   rho?: number; rise?: number; from?: number; glide?: number; tail?: number; weight?: number;
+  // Option C only: the bottom planet holds its resting size, without the depth swell.
+  fixedOrigin?: boolean;
   // Option I only: tilt of the whole drawing (radians), dashes on the line (0 solid, 1 fully dashed), and the sun with
   // its straight path (0 hidden, 1 shown).
   tilt?: number; dash?: number; sun?: number;
@@ -72,7 +74,7 @@ function traceD(f0: number, f1: number, cam: Pose) {
 }
 
 const REST: Pose = { d: 0, th: TH0, head: P1, planet: 1, origin: 1, alpha: 1, persp: 0, word: 1 };
-const WEIGHT = 1.985, FINE = 0.8; // the logo's line weight, and the fine line option C starts with
+const WEIGHT = 1.985; // the logo's line weight
 const DEPTH = 0.09; // how much a planet grows when it is nearest the viewer
 
 export type Clip = { dur: number; at: (t: number) => Pose };
@@ -279,11 +281,11 @@ export const INTRO: Record<OptionKey, Clip> = {
     const u = seg(t, 0, 2200);
     return { d: TAU * (1 - inOut(u)), th: TH0, head: P1, planet: 1, origin: 1, alpha: seg(t, 0, 420), persp: Math.sin(Math.PI * u) ** 2, word: seg(t, 1000, 2050) };
   } },
-  // C. Side view. The planet climbs and draws a fine line, which takes on its full weight as it arrives.
+  // C. Side view. The planet climbs and draws the line at the logo's full weight from the start; the bottom planet
+  // sits at the start of the spiral the whole time, without scaling in.
   ascent: { dur: 2400, at(t) {
     const u = cruise(seg(t, 200, 1950), 0.3);
-    return { d: 0, th: TH0, head: P0 + (P1 - P0) * u, planet: out3(seg(t, 0, 320)), origin: out4(seg(t, 1600, 2200)), alpha: 1, persp: Math.sin(Math.PI * u) ** 2, word: seg(t, 1350, 2300),
-      weight: FINE + (WEIGHT - FINE) * inOut(seg(t, 1450, 2200)) };
+    return { d: 0, th: TH0, head: P0 + (P1 - P0) * u, planet: out3(seg(t, 0, 320)), origin: 1, fixedOrigin: true, alpha: 1, persp: Math.sin(Math.PI * u) ** 2, word: seg(t, 1350, 2300) };
   } },
 };
 // Hover: one calm turn about the axis.
@@ -325,12 +327,12 @@ export class LogoView {
       this.axis.setAttribute("opacity", sun.toFixed(3)); this.sun.setAttribute("opacity", sun.toFixed(3));
       this.sun.setAttribute("cx", b[0].toFixed(3)); this.sun.setAttribute("cy", b[1].toFixed(3)); this.sun.setAttribute("r", (R0 * 0.62 * (0.6 + 0.4 * sun)).toFixed(3));
     } else { this.axis.setAttribute("opacity", "0"); this.sun.setAttribute("opacity", "0"); }
-    const dot = (el: SVGCircleElement, f: number, scale: number) => {
+    const dot = (el: SVGCircleElement, f: number, scale: number, depth = DEPTH) => {
       const p = point(f, s);
       el.setAttribute("cx", p[0].toFixed(3)); el.setAttribute("cy", p[1].toFixed(3));
-      el.setAttribute("r", Math.max(0, R0 * scale * (1 + DEPTH * s.persp * Math.cos(windAngle(f, s) + s.d))).toFixed(3));
+      el.setAttribute("r", Math.max(0, R0 * scale * (1 + depth * s.persp * Math.cos(windAngle(f, s) + s.d))).toFixed(3));
     };
-    dot(this.planet, s.head, s.planet); dot(this.origin, s.tail ?? P0, s.origin);
+    dot(this.planet, s.head, s.planet); dot(this.origin, s.tail ?? P0, s.origin, s.fixedOrigin ? 0 : DEPTH);
     // Wordmark: a soft-edged wipe from the mark outward, with a 2-unit settle.
     if (s.word >= 1) { this.word.removeAttribute("mask"); this.word.removeAttribute("transform"); this.word.removeAttribute("opacity"); }
     else {

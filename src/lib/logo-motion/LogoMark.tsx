@@ -1,12 +1,12 @@
-import { memo, useId, type Ref } from "react";
+import { memo, useId, type PointerEventHandler, type Ref } from "react";
 import { MARK_PATH, WORD_PATH } from "./engine";
 
 // The ZeeNovo logo with the extra parts the motion engine draws into: the live line, its two planets, the sun with its
 // straight path (Option I), and the soft wipe that reveals the wordmark. At rest only the real mark and wordmark show.
-function LogoMark({ svgRef, className }: { svgRef: Ref<SVGSVGElement>; className?: string }) {
+function LogoMark({ svgRef, className, onPointerEnter }: { svgRef: Ref<SVGSVGElement>; className?: string; onPointerEnter?: PointerEventHandler<SVGSVGElement> }) {
   const uid = "zn" + useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
-    <svg ref={svgRef} className={className} data-uid={uid} viewBox="0 0 143 45" fill="none" role="img" aria-label="ZeeNovo">
+    <svg ref={svgRef} className={className} onPointerEnter={onPointerEnter} data-uid={uid} viewBox="0 0 143 45" fill="none" role="img" aria-label="ZeeNovo">
       <defs>
         <linearGradient id={`${uid}m`} x1="14.6066" y1="2.23006" x2="27.1325" y2="44.8493" gradientUnits="userSpaceOnUse"><stop stopColor="#440CBD" /><stop offset="1" stopColor="#27B3FF" /></linearGradient>
         <linearGradient id={`${uid}w`} x1="40.7178" y1="22.4443" x2="142.718" y2="22.4443" gradientUnits="userSpaceOnUse"><stop stopColor="#4B00B5" /><stop offset="1" stopColor="#006EFF" /></linearGradient>

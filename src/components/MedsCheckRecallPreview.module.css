@@ -10,7 +10,9 @@
 .field small { font-size: calc(var(--u) * 10); font-weight: 500; }
 .input { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 10); padding: calc(var(--u) * 7) calc(var(--u) * 9); border: 1px solid #e4e4e7; border-radius: calc(var(--u) * 7); background: #fff; color: #3f3f46; font-size: calc(var(--u) * 10); white-space: nowrap; }
 .input svg { width: calc(var(--u) * 11); height: calc(var(--u) * 11); color: #71717a; }
-.search { justify-content: flex-start; gap: calc(var(--u) * 6); width: calc(var(--u) * 128); color: #a1a1aa; }
+.search { justify-content: flex-start; gap: calc(var(--u) * 6); width: calc(var(--u) * 128); overflow: hidden; color: #a1a1aa; }
+/* Like a real input, a placeholder longer than the box is clipped inside it. */
+.search > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .buttons { display: flex; align-items: center; gap: calc(var(--u) * 6); margin-left: auto; }
 .buttons > span { display: inline-flex; align-items: center; gap: calc(var(--u) * 5); padding: calc(var(--u) * 7) calc(var(--u) * 10); border-radius: calc(var(--u) * 7); font-size: calc(var(--u) * 10); font-weight: 600; white-space: nowrap; }
 .buttons svg { width: calc(var(--u) * 11); height: calc(var(--u) * 11); }

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { asset } from "@/lib/assets";
 import { navigationMenus, type NavigationMenu } from "@/lib/navigation";
+import NavLogo from "./NavLogo";
 import styles from "./Navbar.module.css";
 
 function FigmaArrow({ primary = false, direction = "up" }: { primary?: boolean; direction?: "up" | "right" | "left" }) {
@@ -121,7 +122,7 @@ export default function Navbar() {
     >
       <div className={styles.leftGroup}>
         <Link className={styles.logo} href="/" aria-label="ZeeNovo home">
-          <Image src={asset.navbarLogo} alt="ZeeNovo" width={143} height={45} priority />
+          <NavLogo />
         </Link>
         <LayoutGroup id="zeenovo-desktop-navigation">
           <nav className={styles.links} aria-label="Main navigation">

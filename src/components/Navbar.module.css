@@ -35,6 +35,7 @@
 .leftGroup { gap: 27px; }
 .logo { display: block; flex: none; width: 143px; height: 45px; }
 .logo img { display: block; }
+.logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .links { gap: 4px; }
 .links button,
 .links a,
@@ -292,7 +293,7 @@
 
 @media (max-width: 760px) {
   .navbar { top: 20px; width: calc(100% - 36px); height: 65px; padding: 10px 16px; border-radius: 16px; }
-  .logo,
+  .logo { width: 117px; height: 37px; }
   .logo img { width: 117px; height: auto; }
   .mobileHeader { height: 66px; padding-inline: 18px; }
   .mobileHeader img { width: 117px; height: auto; }

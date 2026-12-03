@@ -89,7 +89,7 @@
 /* The chart keeps a fixed height and sits on the cell's foot; a taller cell only adds space above it. */
 .spark { display: block; width: 100%; height: calc(var(--u) * 44); align-self: end; margin-top: calc(var(--u) * 4); overflow: visible; }
 .sparkLine { fill: none !important; stroke: #4a12c4; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
-.sparkArea { fill: url(#entSparkFade) !important; stroke: none !important; }
+.sparkArea { stroke: none !important; }
 .sparkRing { fill: none !important; stroke: #fff !important; stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .sparkDot { fill: none !important; stroke: #4a12c4 !important; stroke-width: 4.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .kpiFoot { overflow: hidden; color: #71707f; font-size: calc(var(--u) * 6.5); text-overflow: ellipsis; white-space: nowrap; }

@@ -341,7 +341,10 @@
 }
 .timer { top: 226px; left: 121px; width: 212px; }
 .bars { top: 155px; bottom: auto; left: 72px; right: auto; width: 643px; }
-.team-photo { top: 98px; right: 23px; bottom: auto; width: 380px; height: 402px; }
+/* The team photo is drawn large and cut by the card's bottom edge just above the waist: the box shows the top 62% of
+   the 675 x 1000 photo (heads to just above the stomach). */
+.team-photo { top: 90px; right: 23px; bottom: 0; width: 446px; height: auto; }
+.team-photo.team-photo img { object-fit: cover; object-position: top; }
 .team-wave { top: 245px; bottom: auto; left: 0; width: 787px; height: 181px; max-width: none; opacity: 1; }
 
 @media (min-width: 961px) {
@@ -475,8 +478,10 @@
   .bars { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: 100%; height: auto; margin: 30px 0 0; }
   .team { display: flex; flex-direction: column; align-items: flex-start; }
   .team .button { position: relative; z-index: 2; }
-  .team-photo { position: relative; top: auto; right: auto; bottom: auto; align-self: flex-end; width: min(52%, 200px); height: auto; aspect-ratio: 675 / 1000; margin: 16px 0 -24px; }
-  .team-wave { top: auto; bottom: 0; left: 0; width: 100%; height: auto; }
+  /* Same crop as desktop (heads to just above the stomach), and the lines run behind the people at the same height
+     as on desktop: across the lower half of the photo, starting at the card's left edge. */
+  .team-photo { position: relative; top: auto; right: auto; bottom: auto; align-self: flex-end; width: min(68%, 280px); height: auto; aspect-ratio: 675 / 620; margin: 12px 0 -24px; }
+  .team-wave { top: auto; bottom: 9%; left: 0; width: calc(100% + 120px); height: auto; }
 }
 
 /* "Our Products": third row of compact cards (no photos) */
@@ -510,8 +515,9 @@
 .compact-central { background: linear-gradient(#fde8d3, #ffeedd); }
 .compact-central .compact-lines { width: 491px; }
 /* Central is the full-width directory page, cropped by the card like the Enterprise dashboard: the heading and
-   search run off the right edge. --central-base sets how many design units span it (CentralPreview). */
-.compact-central .compact-art > div { --central-base: 720; right: auto; width: 820px; }
+   search run off the right edge, and the pharmacy cards show below. --central-base sets how many design units span it
+   (CentralPreview); more units draw it smaller. */
+.compact-central .compact-art > div { --central-base: 780; right: auto; width: 700px; }
 
 /* "A Day With ZeeNovo": role tabs between Values and Clinical features */
 .day-with { padding-top: 104px; }
@@ -536,7 +542,8 @@
   .compact-art { flex: none; height: 240px; min-height: 0; margin: 0 0 0 21px; }
   .compact-sites .compact-art > div { width: 460px; }
   .compact-enterprise .compact-art > div { width: 600px; }
-  .compact-central .compact-art > div { --central-base: 600; width: 640px; }
+  .compact-central .compact-art { height: 360px; }
+  .compact-central .compact-art > div { --central-base: 911; width: 820px; }
   .product-card-compact > .compact-status { top: 22px; right: 21px; }
   .compact-enterprise h3, .compact-central h3 { padding-right: 112px; }
 }
@@ -670,7 +677,8 @@ svg.philosophy-wave { --line-base: 0.6; }
   .products .product-card-compact .compact-art { flex: 1 1 0; height: auto; min-height: 0; margin: 4px 0 0 21px; }
   .products .compact-sites .compact-art > div,
   .products .compact-enterprise .compact-art > div { right: auto; width: 125%; }
-  .products .compact-central .compact-art > div { right: auto; width: 640px; }
+  .products .compact-central .compact-art { height: auto; }
+  .products .compact-central .compact-art > div { --central-base: 840; right: auto; width: 640px; }
 
   .features .feature-card.feature-card { display: flex; height: 460px; min-height: 0; flex-direction: column; align-items: stretch; overflow: clip; }
   .features .feature-card > .feature-copy { flex: none; }

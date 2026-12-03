@@ -59,22 +59,13 @@
 .cards small { overflow: hidden; color: var(--muted); font-size: calc(var(--u) * 10.5); text-overflow: ellipsis; white-space: nowrap; }
 .cards .contact { color: #8a8a99; }
 
-/* Narrow (a small card, or a phone): the live site at about 380px wide, tightened so the first pharmacy row shows
-   in a short card; the cards run off the right edge. */
-@container (max-width: 460px) {
-  .window { --central-units: 380; }
-  .nav { padding: calc(var(--u) * 11) calc(var(--u) * 20); }
-  .logo { width: calc(var(--u) * 80); }
-  .row { padding: calc(var(--u) * 16) calc(var(--u) * 20) calc(var(--u) * 20); }
-  .rowHead { margin-bottom: calc(var(--u) * 10); }
-  .hero { gap: calc(var(--u) * 6); padding: calc(var(--u) * 20) calc(var(--u) * 20) calc(var(--u) * 18); }
-  .title { font-size: calc(var(--u) * 27); }
-  .lede { max-width: calc(var(--u) * 290); white-space: normal; text-wrap: balance; }
-  .search { width: 100%; margin-top: calc(var(--u) * 6); padding: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 18); }
-  .searchButton { width: calc(var(--u) * 32); height: calc(var(--u) * 32); }
-  .cards { grid-template-columns: repeat(4, calc(var(--u) * 150)); }
-}
-/* Narrowest (a phone card): the same layout drawn a little larger, so its smallest text stays legible. */
-@container (max-width: 360px) {
-  .window { --central-units: 330; }
-}
+/* Tight (the home product card): less air around the nav and the search, so the pharmacy cards come into view in a
+   short card, and the smallest text a touch larger because the card draws the page smaller. */
+.tight .nav { padding: calc(var(--u) * 10) calc(var(--u) * 22); }
+.tight .hero { gap: calc(var(--u) * 5); padding: calc(var(--u) * 18) calc(var(--u) * 22); }
+.tight .search { margin-top: calc(var(--u) * 4); }
+.tight .row { padding: calc(var(--u) * 18) calc(var(--u) * 22) calc(var(--u) * 20); }
+.tight .rowHead { margin-bottom: calc(var(--u) * 12); }
+.tight .photo { aspect-ratio: 16 / 10; }
+.tight .count, .tight .cards small, .tight .search small { font-size: calc(var(--u) * 12); }
+.tight .search > span:first-child, .tight .name { font-size: calc(var(--u) * 12.5); }

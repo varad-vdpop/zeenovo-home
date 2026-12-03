@@ -200,9 +200,11 @@
   .assessmentFeature h3 { font-size: 13px; }
   .assessmentFeature p { font-size: 11px; line-height: 16px; }
   /* The frame grows with the screening preview instead of holding a fixed height. */
-  .assessmentArt { position: relative; inset: auto; height: auto; padding: 45px 5% 50px; background: #3b309d; }
+  /* Phones: placed like every other app screen, 20px in from the left and running 12px off the right edge, with 40px
+     of band above and below. */
+  .assessmentArt { position: relative; inset: auto; height: auto; padding: 40px 0 40px 20px; overflow: hidden; background: #3b309d; }
   .assessmentPattern { top: -110px; left: -220px; }
-  .assessmentPanel { position: relative; top: auto; left: auto; width: 100%; padding: 8px; border-radius: 18px; transform: none; }
+  .assessmentPanel { position: relative; top: auto; left: auto; width: calc(100% + 12px); padding: 8px; border-radius: 18px; transform: none; }
 
   .connectedCare { min-height: 0; padding: 65px 0 80px; }
   .connectedHeading { padding: 0 20px; }

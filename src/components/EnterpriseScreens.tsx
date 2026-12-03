@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import styles from "./EnterpriseScreens.module.css";
 
 // Screens from the ZeeNovo Enterprise dashboard, drawn the way the app draws them: the sidebar with the ZeeNovo logo
@@ -75,7 +75,7 @@ function EnterpriseScreen({ active, label, className = "", children }: { active:
   </div>;
 }
 
-/* Sparklines: a smooth line through the month's values, the latest stretch shaded, and a dot on the last value. */
+/* Sparklines: a smooth line through the month's values, the whole area under it shaded, and a dot on the last value. */
 function curve(points: [number, number][]) {
   const f = (n: number) => Math.round(n * 10) / 10;
   let d = `M${f(points[0][0])} ${f(points[0][1])}`;
@@ -88,11 +88,12 @@ function curve(points: [number, number][]) {
 
 function Spark({ values }: { values: number[] }) {
   const points = values.map((value, index): [number, number] => [2 + (index / (values.length - 1)) * 96, 26 - value * 20]);
-  const tail = points.slice(-3);
   const last = points[points.length - 1];
+  // Each chart has its own gradient id: a shared id breaks every chart's fill when the first one sits in a hidden screen.
+  const fade = "entSparkFade" + useId().replace(/[^a-zA-Z0-9]/g, "");
   return <svg className={styles.spark} viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="entSparkFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#c9b8f5" stopOpacity=".55" /><stop offset="1" stopColor="#c9b8f5" stopOpacity="0" /></linearGradient></defs>
-    <path className={styles.sparkArea} d={`${curve(tail)} L${last[0]} 30 L${tail[0][0]} 30 Z`} />
+    <defs><linearGradient id={fade} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#c9b8f5" stopOpacity=".5" /><stop offset="1" stopColor="#c9b8f5" stopOpacity="0" /></linearGradient></defs>
+    <path className={styles.sparkArea} style={{ fill: `url(#${fade})` }} d={`${curve(points)} L${last[0]} 30 L${points[0][0]} 30 Z`} />
     <path className={styles.sparkLine} d={curve(points)} />
     {/* Zero-length round-capped strokes that do not scale, so the dot stays round however tall the chart is drawn. */}
     <path className={styles.sparkRing} d={`M${last[0]} ${last[1]}h0`} />

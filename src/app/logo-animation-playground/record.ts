@@ -1,5 +1,5 @@
 // Records one animation to a GIF: a copy of the stage logo is posed frame by frame, drawn to a canvas, and encoded.
-import { LogoView, type Clip } from "./engine";
+import { LogoView, type Clip } from "@/lib/logo-motion/engine";
 import { encodeGif, type GifFrame } from "./gif";
 
 const WIDTH = 800, HEIGHT = 300, LOGO_WIDTH = 600; // the logo's 143 x 45 box, scaled and centred with room around it

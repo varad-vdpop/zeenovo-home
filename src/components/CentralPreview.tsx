@@ -81,13 +81,14 @@ function Row({ city, count, items, offset = 0 }: { city: string; count: string; 
 }
 
 /** `plain` drops the cropped glass frame, for a parent that draws its own frame; `rows` adds a second city;
- *  `units` is how many design units span the drawing when it is wide (fewer draws everything larger). Below 460px
- *  wide it switches to the site's narrow layout on its own. */
-export default function CentralPreview({ plain = false, rows = 1, units }: { plain?: boolean; rows?: 1 | 2; units?: number }) {
+ *  `tight` trims the air around the nav and search so the cards show in a short card; `units` is how many design
+ *  units span the drawing (fewer draws everything larger; a parent can set --central-base instead). It always keeps the
+ *  desktop layout, scaled to its width, like every other app screen on the site. */
+export default function CentralPreview({ plain = false, tight = false, rows = 1, units }: { plain?: boolean; tight?: boolean; rows?: 1 | 2; units?: number }) {
   return (
     <div className={`${styles.frame} ${plain ? styles.plain : ""}`} role="img"
       aria-label="ZeeNovo Central, the public pharmacy directory: a search for a service, city, pharmacy or address, and a row of nearby pharmacies with their addresses">
-      <div className={styles.window} style={units ? ({ "--central-base": units } as React.CSSProperties) : undefined}>
+      <div className={`${styles.window} ${tight ? styles.tight : ""}`} style={units ? ({ "--central-base": units } as React.CSSProperties) : undefined}>
         <div className={styles.nav}>
           {/* eslint-disable-next-line @next/next/no-img-element -- scaled with the drawing, in container units */}
           <img className={styles.logo} src="/assets/zeenovo-navbar-logo.svg" alt="" width={143} height={45} />

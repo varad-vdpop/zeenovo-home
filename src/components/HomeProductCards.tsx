@@ -71,7 +71,7 @@ export default function HomeProductCards({ title = "Our Products" }: { title?: s
                 <p>{product.text}</p>
                 <div className="compact-actions"><Button href={product.href}>Explore</Button></div>
               </div>
-              <div className="compact-art"><div>{product.key === "sites" ? <SitesPreview /> : product.key === "enterprise" ? <EnterpriseOverview /> : <CentralPreview />}</div></div>
+              <div className="compact-art"><div>{product.key === "sites" ? <SitesPreview /> : product.key === "enterprise" ? <EnterpriseOverview /> : <CentralPreview tight />}</div></div>
             </ScrollFade>
           ))}
         </div>

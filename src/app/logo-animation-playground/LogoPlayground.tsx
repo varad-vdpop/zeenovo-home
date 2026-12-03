@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import LogoMark from "./LogoMark";
-import { ADJUSTABLE, EASINGS, HOVER, INTRO, LogoView, OPTIONS, SPINS, START_POINTS, aimPose, type Clip, type ClipSettings, type EasingKey, type OptionKey, type Spin, type StartPoint } from "./engine";
+import LogoMark from "@/lib/logo-motion/LogoMark";
+import { ADJUSTABLE, EASINGS, HOVER, INTRO, LogoView, OPTIONS, SPINS, START_POINTS, aimPose, type Clip, type ClipSettings, type EasingKey, type OptionKey, type Spin, type StartPoint } from "@/lib/logo-motion/engine";
 import { recordGif } from "./record";
 import styles from "./playground.module.css";
 

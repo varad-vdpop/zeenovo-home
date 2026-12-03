@@ -33,7 +33,7 @@ export default function MedsCheckRecallPreview() {
     <p className={styles.notice}><Glyph name="info" />Patients in the due-date queue are emailed automatically on their review due date. Booked appointments also appear here.</p>
 
     <div className={styles.toolbar}>
-      <span className={styles.field}><small>Search</small><span className={`${styles.input} ${styles.search}`}><Glyph name="search" />Search patient or service…</span></span>
+      <span className={styles.field}><small>Search</small><span className={`${styles.input} ${styles.search}`}><Glyph name="search" /><span>Search patient or service…</span></span></span>
       <span className={styles.field}><small>Status</small><span className={styles.input}>All statuses<Glyph name="chevron" /></span></span>
       <span className={styles.field}><small>Sort by</small><span className={styles.input}>Date: earliest first<Glyph name="chevron" /></span></span>
       <span className={styles.buttons}>

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { LOGO_INTRO_SCRIPT } from "@/lib/logo-motion/intro";
 import "./globals.css";
 import "./homepage-fidelity.css";
 import "./cta-interactions.css";
@@ -54,7 +55,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the <head> script may add data-logo-intro to <html> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LOGO_INTRO_SCRIPT }} />
+      </head>
       <body className={`${jakarta.variable} ${manrope.variable} ${geistFooter.variable}`}>
         <div className="site-shell">
           <Navbar />
