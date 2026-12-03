@@ -6,7 +6,7 @@ import { ADJUSTABLE, EASINGS, HOVER, INTRO, LogoView, OPTIONS, SPINS, START_POIN
 import { recordGif } from "./record";
 import styles from "./playground.module.css";
 
-const SPEEDS = [0.25, 0.5, 1] as const;
+const SPEEDS = [0.25, 0.5, 1, 1.25, 1.5, 2] as const;
 const BACKGROUNDS = [["white", "White"], ["soft", "Soft"], ["grid", "Grid"]] as const;
 type Background = (typeof BACKGROUNDS)[number][0];
 const LOOP_HOLD = 900; // ms the finished logo holds before a looping intro starts again
@@ -162,7 +162,7 @@ export default function LogoPlayground() {
       <header className={styles.intro}>
         <span className={styles.kicker}>Internal</span>
         <h1>Logo animation playground</h1>
-        <p>Pick an animation from the list to play it in the preview. Scrub through it, slow it down, loop it or hover the logo for its hover turn.</p>
+        <p>Pick an animation from the list to play it in the preview. Scrub through it, slow it down or speed it up, loop it or hover the logo for its hover turn.</p>
       </header>
 
       <div className={styles.layout}>
