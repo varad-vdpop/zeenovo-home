@@ -108,6 +108,9 @@ h1,h2,h3,p { margin:0; }
   .care-overlay { left:120px; top:0; width:400px; height:330px; }
 }
 
+/* No single word left alone on the last line of a paragraph, at any width. */
+main p { text-wrap: pretty; }
+
 /* Phones: headings drop the desktop line breaks and balance their lines, so no word is left alone on the last line. */
 @media (max-width: 760px) {
   main :is(h1, h2, h3) { text-wrap: balance; }

@@ -52,6 +52,7 @@ export const icons = {
   progress: "/assets/clinical/followup-progress.svg",
   outcomes: "/assets/clinical/followup-outcomes.svg",
   plan: "/assets/clinical/followup-plan.svg",
+  portal: "/assets/row-icon-portal.svg",
   // Wave and step icons (50px)
   automation: "/assets/independent-pharmacies-automation.svg",
   storefront: "/assets/independent-pharmacies-storefront.svg",
@@ -72,6 +73,14 @@ export const icons = {
   compare: "/assets/incident-reporting-process-compare.svg",
   report: "/assets/incident-reporting-process-report.svg",
   act: "/assets/incident-reporting-process-act.svg",
+  fax: "/assets/step-icon-fax.svg",
+  email: "/assets/step-icon-email.svg",
+  sms: "/assets/step-icon-sms.svg",
+  document: "/assets/step-icon-document.svg",
+  newspaper: "/assets/step-icon-newspaper.svg",
+  book: "/assets/step-icon-book.svg",
+  history: "/assets/step-icon-history.svg",
+  roadmap: "/assets/step-icon-roadmap.svg",
   // Chip icons (17px)
   chipRelationship: "/assets/clinical/patient-relationship.svg",
   chipFollowup: "/assets/clinical/patient-followup.svg",
@@ -112,5 +121,9 @@ export const tileIcons = {
   docEfax: "/assets/clinical/document-efax.svg",
   docStorage: "/assets/clinical/document-storage.svg",
   docAudit: "/assets/clinical/document-audit.svg",
+  mic: "/assets/ui-icon-mic.svg",
+  sync: "/assets/ui-icon-sync.svg",
+  email: "/assets/ui-icon-email.svg",
+  pin: "/assets/ui-icon-pin.svg",
 } as const;
 export type TileIconKey = keyof typeof tileIcons;

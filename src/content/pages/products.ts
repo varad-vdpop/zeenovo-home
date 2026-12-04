@@ -343,7 +343,7 @@ export const productPages: Record<string, PageContent> = {
       {"type": "featureIndex", "eyebrow": "All features", "title": "Built to fill your / clinical calendar.", "side": "The site runs on your ZeeNovo services and calendar, so it is never out of date.", "groups": [{"title": "Your website", "ids": ["siteDesign", "categoryPages", "conditionPages", "seo", "aboutDraft", "siteIncluded"], "text": "Branded, and found in local search."}, {"title": "Booking", "ids": ["liveBooking", "groupBooking", "waitlist", "rxRequests", "serviceLinks"], "text": "Patients book what you offer, when you offer it."}, {"title": "Stay current", "ids": ["liveSync", "siteServiceControl", "confirmations", "voiceBooking", "centralListing"], "text": "Always in step with your pharmacy."}], "wording": {"voiceBooking": "Patients book by speaking, into the same calendar."}},
       { type: "features", variant: "workflow", eyebrow: "Website and portal", title: "Your storefront, / separate from the portal.", description: "The website brings in new patients. The Patient Portal is where existing patients sign in. Use either or both.", art: "appointmentProfile", artAlt: "A pharmacy website built on ZeeNovo Sites, with online booking", ui: "sites", reverse: true, rows: [
         { title: "Public website", text: "Anyone can find your pharmacy and book.", icon: "assessment" },
-        { title: "Patient Portal", text: "Signed-in patients manage their own visits.", icon: "steps" },
+        { title: "Patient Portal", text: "Signed-in patients manage their own visits.", icon: "portal" },
         { title: "Same calendar", text: "Both book into one schedule.", icon: "plan" },
       ] },
       { type: "faq", eyebrow: "Questions", title: "Common questions.", items: [

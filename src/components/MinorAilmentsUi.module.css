@@ -58,7 +58,7 @@
 
 .followupPanel { position: relative; aspect-ratio: 577.01/384.326; overflow: hidden; border-radius: 3.61cqw; background: #fff; }
 .timeline { position: relative; z-index: 2; padding: 4.333cqw 3.97cqw; }
-.timelineRow { position: relative; display: grid; grid-template-columns: 5.416cqw 15.6cqw minmax(0,1fr); gap: 3.25cqw; min-height: 18.41cqw; }
+.timelineRow { position: relative; display: grid; grid-template-columns: 5.416cqw 12.4cqw minmax(0,1fr); gap: 3.25cqw; min-height: 18.41cqw; }
 .timelineMarker { position: relative; z-index: 1; display: grid; width: 5.416cqw; height: 5.416cqw; place-items: center; border-radius: 50%; background: #e8ebff; }
 .statusIcon { width: 4.16cqw; height: 4.16cqw; }
 .timelineConnector { position: absolute; left: 2.527cqw; top: 5.4cqw; width: .361cqw; height: 13.01cqw; background: #d8d8e5; overflow: hidden; }
@@ -67,7 +67,7 @@
 .timelineCopy { width: 31cqw; padding-top: .05cqw; }
 .timelineTitle { font-size: 2.604cqw; font-weight: 600; line-height: 3.82cqw; }
 .timelineCopy p { max-width: 28cqw; margin-top: 1.39cqw; color: #666474; font-size: 2.083cqw; line-height: 3.125cqw; }
-.followupPharmacist { position: absolute; z-index: 3; left: 55.142cqw; bottom: 0; width: 47.313cqw; height: 59.445cqw; object-fit: contain; pointer-events: none; }
+.followupPharmacist { position: absolute; z-index: 3; left: 58.5cqw; bottom: 0; width: 47.313cqw; height: 59.445cqw; object-fit: contain; pointer-events: none; }
 
 /* Only the after-visit previews demonstrate internal state changes. */
 .preview[data-play="false"] :is(.fieldText,.matched,.faxReady) { opacity: 0; }

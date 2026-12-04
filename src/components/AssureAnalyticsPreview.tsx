@@ -10,7 +10,7 @@ const stats = [
   ["This Month", "0"],
   ["Avg Resolution", "0 days"],
   ["Open Incidents", "1"],
-  ["Date Range", "Last 6 month"],
+  ["Date Range", "6 months"],
 ] as const;
 
 export default function AssureAnalyticsPreview() {

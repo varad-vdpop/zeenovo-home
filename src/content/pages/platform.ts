@@ -76,10 +76,10 @@ export const platformPages: Record<string, PageContent> = {
         { title: "Health Canada Drug Product Database", text: "About 58,000 products, synced daily.", icon: "outcomes" },
       ], art: "appointmentProfile", artAlt: "Patient profile in ZeeNovo", ui: "medsImport" },
       { type: "steps", eyebrow: "Outbound", title: "Data out.", side: "What physicians and patients need, sent from the visit.", items: [
-        { title: "Built-in fax", text: "Fax physicians from the visit, with each fax's status logged.", icon: "dayRevenue" },
-        { title: "Email", text: "Booking confirmations, follow-up questions, dose reminders and MedsCheck invitations.", icon: "dayFollowups" },
-        { title: "SMS", text: "Sign-in codes, booking confirmations and appointment status texts.", icon: "dayBookings" },
-        { title: "PDF documents", text: "Download any generated document.", icon: "dayVisits" },
+        { title: "Built-in fax", text: "Fax physicians from the visit, with each fax's status logged.", icon: "fax" },
+        { title: "Email", text: "Booking confirmations, follow-up questions, dose reminders and MedsCheck invitations.", icon: "email" },
+        { title: "SMS", text: "Sign-in codes, booking confirmations and appointment status texts.", icon: "sms" },
+        { title: "PDF documents", text: "Download any generated document.", icon: "document" },
       ] },
       { type: "cards", eyebrow: "Inside ZeeNovo", title: "One login. / One calendar.", items: [
         { title: "One login", text: "Across Clinical, Assure and Magistral.", icon: "pharmacist" },

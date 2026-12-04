@@ -46,4 +46,9 @@
 
 @container (max-width: 600px) {
   .panel { --u: calc(100cqw / 640); }
+  /* Too narrow for the title and its badge on one line: the badge drops under the title, so the title stays readable. */
+  .item { grid-template-columns: calc(var(--u) * 30) minmax(0, 1fr) calc(var(--u) * 12); row-gap: calc(var(--u) * 5); }
+  .item > .itemIcon { grid-row: 1 / span 2; }
+  .item > .overdue, .item > .neutral { grid-column: 2; grid-row: 2; justify-self: start; }
+  .item > svg:last-child { grid-column: 3; grid-row: 1 / span 2; }
 }

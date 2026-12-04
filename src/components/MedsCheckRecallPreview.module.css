@@ -10,7 +10,7 @@
 .field small { font-size: calc(var(--u) * 10); font-weight: 500; }
 .input { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 10); padding: calc(var(--u) * 7) calc(var(--u) * 9); border: 1px solid #e4e4e7; border-radius: calc(var(--u) * 7); background: #fff; color: #3f3f46; font-size: calc(var(--u) * 10); white-space: nowrap; }
 .input svg { width: calc(var(--u) * 11); height: calc(var(--u) * 11); color: #71717a; }
-.search { justify-content: flex-start; gap: calc(var(--u) * 6); width: calc(var(--u) * 128); overflow: hidden; color: #a1a1aa; }
+.search { justify-content: flex-start; gap: calc(var(--u) * 6); width: calc(var(--u) * 152); overflow: hidden; color: #a1a1aa; }
 /* Like a real input, a placeholder longer than the box is clipped inside it. */
 .search > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .buttons { display: flex; align-items: center; gap: calc(var(--u) * 6); margin-left: auto; }
@@ -21,7 +21,7 @@
 .primary { background: #2b1f8f; color: #fff; }
 
 .table { overflow: hidden; border: 1px solid #e6e6ee; border-radius: calc(var(--u) * 12); background: #fff; }
-.tableHead, .row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, .75fr) minmax(0, 2.05fr); align-items: center; gap: calc(var(--u) * 10); padding: calc(var(--u) * 8) calc(var(--u) * 14); }
+.tableHead, .row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, .75fr) minmax(0, 1.95fr); align-items: center; gap: calc(var(--u) * 10); padding: calc(var(--u) * 8) calc(var(--u) * 14); }
 .tableHead { color: #52525b; font-size: calc(var(--u) * 9.5); font-weight: 500; }
 .row { border-top: 1px solid #f0f0f4; }
 .patient { display: flex; align-items: center; gap: calc(var(--u) * 8); min-width: 0; }

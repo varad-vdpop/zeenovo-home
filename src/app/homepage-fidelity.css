@@ -1,6 +1,8 @@
 /* The illustrations below are complete Figma exports. Keep their aspect ratios intact. */
 .button .arrow,
 .small-button .arrow { display: inline-flex; align-items: center; line-height: 1; }
+.small-button { transition: background-color 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .small-button:hover { background: #3a1fb0; } }
 
 .trusted { width: 100%; overflow: hidden; }
 .logo-strip {
@@ -411,7 +413,7 @@
   .assure .card-copy { padding: 21px; }
   .assure-dashboard-frame { top: auto; bottom: 0; left: 24%; width: 76%; }
   /* Phones: the top of the dashboard shows in the space reserved under the copy, running off the right edge. */
-  .assure-dashboard { top: auto; bottom: 0; left: 21px; width: 700px; height: clamp(128px, 35vw, 185px); overflow: hidden; transform: none; }
+  .assure-dashboard { top: auto; bottom: 0; left: 21px; width: 700px; height: clamp(128px, 35vw, 185px); overflow: clip; transform: none; }
   .magistral { padding-bottom: clamp(205px, 57vw, 260px); }
   .magistral-lines-a { width: 100%; }
   .magistral-lines-b { width: 77%; }

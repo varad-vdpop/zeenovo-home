@@ -94,7 +94,7 @@ function Hero({ block }: { block: T.HeroBlock }) {
       </div>
     </div>
     <div className={c.heroVisual}>
-      {extras.includes("flags") && <ClinicalHeroFlags />}
+      {extras.includes("flags") && <ClinicalHeroFlags front />}
       <Image className={c.heroPharmacist} src={person.src} alt="Pharmacist" width={person.width} height={person.height} sizes="(max-width: 760px) 245px, 424px" priority />
       {extras.includes("timer") && <ClinicalHeroTimer />}
       {extras.includes("badge") && <Image className={c.heroConnectedBadge} src="/assets/clinical/hero-connected-badge.svg" alt="One connected clinical workflow" width={240} height={36} priority />}
@@ -237,8 +237,8 @@ function Features({ block }: { block: T.FeaturesBlock }) {
         {block.link && <Link className={`${s.textLink} ${b.featureLink}`} href={block.link.href}><Icon size={18} />{block.link.label}</Link>}
       </ScrollFade>
       <div className={`${c.workflowArt} ${b.wfArt}`}>
-        <div className={`${c.workflowForm} ${b.wfForm} ${block.ui ? b.workflowUi : ""} ${block.ui === "sites" ? b.workflowSites : ""} ${block.ui === "central" ? b.workflowCentral : ""} ${block.ui === "sites" || block.ui === "central" || block.ui === "appointments" || block.ui === "physician" || block.ui === "assureFilters" || block.ui === "staffCompetency" || block.ui === "sopUpdate" || block.ui === "medsImport" || block.ui === "rxQueue" || block.ui === "serviceDetail" ? b.workflowWide : ""}`}>
-          {block.ui === "sites" ? <SitesPreview plain /> : block.ui === "appointments" ? <AppointmentsPreview /> : block.ui === "physician" ? <MedsCheckProviderPreview /> : block.ui === "assureFilters" ? <AssureAnalyticsPreview /> : block.ui === "staffCompetency" ? <StaffCompetencyPreview /> : block.ui === "clinicalFax" ? <ClinicalFaxPreview /> : block.ui === "sopUpdate" ? <SopUpdatePreview /> : block.ui === "medsImport" ? <MedsCheckImportPreview /> : block.ui === "rxQueue" ? <RxQueuePreview /> : block.ui === "serviceDetail" ? <ServiceDetailPreview /> : block.ui === "central" ? <CentralPreview plain /> : <Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} style={{ width: "100%", height: "auto" }} />}
+        <div className={`${c.workflowForm} ${b.wfForm} ${block.ui ? b.workflowUi : ""} ${block.ui === "sites" ? b.workflowSites : ""} ${block.ui === "central" ? b.workflowCentral : ""} ${block.ui === "sites" || block.ui === "central" || block.ui === "appointments" || block.ui === "physician" || block.ui === "assureFilters" || block.ui === "staffCompetency" || block.ui === "sopUpdate" || block.ui === "medsImport" || block.ui === "rxQueue" || block.ui === "serviceDetail" || block.ui === "enterpriseOverview" ? b.workflowWide : ""}`}>
+          {block.ui === "sites" ? <SitesPreview plain /> : block.ui === "appointments" ? <AppointmentsPreview /> : block.ui === "physician" ? <MedsCheckProviderPreview /> : block.ui === "assureFilters" ? <AssureAnalyticsPreview /> : block.ui === "staffCompetency" ? <StaffCompetencyPreview /> : block.ui === "clinicalFax" ? <ClinicalFaxPreview /> : block.ui === "sopUpdate" ? <SopUpdatePreview /> : block.ui === "medsImport" ? <MedsCheckImportPreview /> : block.ui === "rxQueue" ? <RxQueuePreview /> : block.ui === "serviceDetail" ? <ServiceDetailPreview /> : block.ui === "central" ? <CentralPreview plain /> : block.ui === "enterpriseOverview" ? <div className={`${b.appGlass} ${b.glassFill}`}><EnterpriseOverview /></div> : <Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} style={{ width: "100%", height: "auto" }} />}
         </div>
       </div>
     </div>

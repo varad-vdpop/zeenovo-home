@@ -37,7 +37,7 @@ export default function HomeProductCards({ title = "Our Products" }: { title?: s
         <div className="product-row product-row-top">
           <ScrollFade as="article" className="product-card clinical">
             <Image className="clinical-lines" src={asset.clinicalCardLines} alt="" width={476} height={307} />
-            <div className="card-copy"><h3>ZeeNovo <b>Clinical</b></h3><p>Minor ailments, vaccines and injections,<br />documented and billed on one record.</p><Button href="/products/clinical">Explore</Button></div>
+            <div className="card-copy"><h3>ZeeNovo <b>Clinical</b></h3><p>Minor ailments, vaccines and injections,<br /> documented and billed on one record.</p><Button href="/products/clinical">Explore</Button></div>
             <div className="clinical-doctor"><Cover src={asset.clinicalDoctor} alt="Smiling pharmacist" /></div>
           </ScrollFade>
           <ScrollFade as="article" className="product-card assure" delay={60} responsiveDelay>

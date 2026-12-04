@@ -15,7 +15,8 @@ const flags = [
   ["Allergic to medicine", "allergic"],
 ] as const;
 
-export function ClinicalHeroFlags() {
+/** `front` lays the card over the portrait, for portraits whose hair would otherwise cover its lower rows. */
+export function ClinicalHeroFlags({ front = false }: { front?: boolean } = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const cursor = useRef(0);
   const direction = useRef(1);
@@ -35,7 +36,7 @@ export function ClinicalHeroFlags() {
     return () => window.clearInterval(interval);
   }, [inView, reduceMotion]);
 
-  return <div ref={ref} className={styles.flagsPanel} role="img" aria-label="Patient flags: differential diagnosis, breastfeeding, red flag, pregnant, immunocompromised, allergic to medicine">
+  return <div ref={ref} className={front ? `${styles.flagsPanel} ${styles.flagsFront}` : styles.flagsPanel} role="img" aria-label="Patient flags: differential diagnosis, breastfeeding, red flag, pregnant, immunocompromised, allergic to medicine">
     <div className={styles.flagsHeading}>Patient Flags</div>
     <div className={styles.flagList} aria-hidden="true">
       <motion.div className={styles.highlight} initial={false}

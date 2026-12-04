@@ -4,7 +4,7 @@
 .heroBackdrop { position: absolute; top: 14px; right: 17px; bottom: 23px; left: 17px; overflow: hidden; border-radius: 26px; background: #f5f0fb; }
 .heroBackdrop::after { position: absolute; inset: 0; z-index: 1; background-image: radial-gradient(rgb(82 58 165 / 14%) 0.55px, transparent 0.7px); background-size: 3px 3px; content: ""; opacity: .5; pointer-events: none; }
 .heroArt { object-fit: cover; pointer-events: none; }
-.heroCopy { position: absolute; z-index: 4; top: 188px; left: max(47px, calc((100vw - 1440px) / 2 + 47px)); width: 518px; }
+.heroCopy { position: absolute; z-index: 4; top: 188px; left: max(60px, calc((100% - 1320px) / 2)); width: 518px; } /* lines up with the sections below */
 .eyebrow { margin-bottom: 18px; color: #2b108e; font-size: 12px; font-weight: 600; }
 .hero h1 { font-size: 65px; font-weight: 400; letter-spacing: -2px; line-height: 1.17; }
 .heroDescription { margin-top: 18px; color: rgb(22 19 58 / 74%); font: 400 18px/1.35 var(--font-manrope), Arial, sans-serif; }

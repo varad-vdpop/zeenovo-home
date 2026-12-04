@@ -30,9 +30,9 @@
 .lead .scene { position: relative; }
 
 /* The portal screen each card describes */
-/* The panel is as tall as its content and sits in the middle of the space under the copy, so short panels don't
-   leave an empty band at the bottom and panels in a row line up on their centres. */
-.scene { display: flex; flex: 1; flex-direction: column; justify-content: center; padding-top: 28px; color: #09090b; font-family: inherit; }
+/* The panel is as tall as its content and sits at the bottom of the card, so panels in a row share one bottom line
+   however long the copy above them. */
+.scene { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; padding-top: 28px; color: #09090b; font-family: inherit; }
 .scene > .panel { flex: none; align-content: start; }
 .panel { display: grid; gap: 12px; padding: 18px 20px; border: 1px solid rgb(9 9 11 / 6%); border-radius: 16px; background: #fff; }
 .panel p { margin: 0; }

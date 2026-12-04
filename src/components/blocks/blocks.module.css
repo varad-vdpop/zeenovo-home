@@ -56,7 +56,7 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 .panelSpaced { margin-top: 30px; }
 .panelHeading { padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; font-size: 17px; font-weight: 700; line-height: 26px; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
-.fields label { display: grid; gap: 8px; min-width: 0; }
+.fields label { display: grid; grid-template-rows: 1fr auto; align-items: end; gap: 8px; min-width: 0; } /* a two-line label never pushes its input below its neighbour */
 .fields fieldset { margin: 0; padding: 0; border: 0; }
 .full { grid-column: 1 / -1; }
 .label { color: #94a3b8; font-size: 11px; font-weight: 600; letter-spacing: .8px; line-height: 15px; text-transform: uppercase; }
@@ -395,6 +395,12 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 .evidenceAssure { background: #efedff; color: #2b1f8f; }
 .evidenceClinical { background: #e3f6ea; color: #12814a; }
 .evidenceMagistral { background: #fdebd7; color: #9a4a06; }
+/* Side by side, the cards in a row share their rows, so every "Where it lives" box starts on the same line however
+   long the question above it. */
+@media (min-width: 861px) {
+  .evidenceCard { grid-row: span 3; grid-template-rows: subgrid; row-gap: 12px; }
+  .evidenceCard p { align-self: start; }
+}
 @media (max-width: 1199px) {
   .evidenceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -420,3 +426,6 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 /* The second half of a split feature list opens with its own heading, set apart from the first half. */
 .secondHead { margin-top: 112px; }
 @media (max-width: 760px) { .secondHead { margin-top: 72px; } }
+
+/* A glass-framed screen that fills its workflow column (the wide layout decides its size and placement). */
+.appGlass.glassFill { width: 100%; }

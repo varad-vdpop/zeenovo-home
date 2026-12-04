@@ -349,7 +349,8 @@
    and the bottom of the hero (bottom inset larger than zero lifts it slightly, so it reads as centred), and the home
    hero's heading and description type (globals.css .hero h1, .hero-content > p). */
 @media (min-width: 1200px) {
-  .heroCopy { top: 109px; bottom: 40px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  /* Lined up with the content of the sections below (64px in, or a 1296px column centred). */
+  .heroCopy { top: 109px; bottom: 40px; left: max(64px, calc((100% - 1296px) / 2)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
   .hero h1 { font-size: clamp(46px, calc(7.5vw - 43px), 65px); font-weight: 400; letter-spacing: -2px; line-height: 1.245; }
   .heroDescription { max-width: 543px; margin-top: 18px; color: #414349; font-family: var(--font-manrope), Arial, sans-serif; font-size: 18px; line-height: 1.62; }
 }

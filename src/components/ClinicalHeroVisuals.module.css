@@ -14,6 +14,7 @@
   font-family: Arial, sans-serif;
   container-type: inline-size;
 }
+.flagsFront { z-index: 2; }
 .flagsHeading { position: absolute; top: 6.455cqw; left: 6.455cqw; color: #94a3b8; font-size: 4.303cqw; line-height: 1.4; font-weight: 600; text-transform: uppercase; }
 .flagList { position: absolute; top: 17.521cqw; left: 6.455cqw; right: 6.455cqw; }
 .flagRows { position: relative; margin: 0; padding: 0; list-style: none; }

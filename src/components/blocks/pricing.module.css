@@ -60,6 +60,9 @@
    drawn wider than the card so it stays legible and runs off the card's right and bottom edges. */
 .addons.addons { gap: 24px; margin-top: 64px; }
 .addon h3 { padding-right: 116px; }
+/* The product name on its own line in every card, so a long name (Patient Portal) never wraps one title alone and the
+   descriptions start on the same line. */
+.addon h3 b { display: block; }
 /* Desktop: the cards share two rows, so the buttons and the screens start on the same line in all three. */
 @media (min-width: 961px) {
   .addons.addons { grid-template-rows: auto 380px; }

@@ -78,6 +78,8 @@
   font-weight: 600;
 }
 
+/* A little more room between the heading and its button than between the other lines. */
+.heading .action { margin-top: 10px; }
 .actionArrow { display: block; width: 24px; height: 24px; flex: none; transform: rotate(135deg); }
 
 .reminders,
@@ -101,7 +103,7 @@
 }
 
 @media (max-width: 760px) {
-  .cta { width: calc(100% - 34px); height: 540px; margin-bottom: 40px; border-radius: 25px; }
+  .cta { width: calc(100% - 40px); height: 540px; margin-bottom: 40px; border-radius: 25px; }
   .heading { gap: 15px; padding: 28px 14px 0; }
   .heading h2 { max-width: 360px; font-size: clamp(27px, 7.4vw, 35px); line-height: 1.2; }
   .desktopBreak { display: none; }
