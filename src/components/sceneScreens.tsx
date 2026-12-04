@@ -80,7 +80,7 @@ const portalScenes: Record<string, ReactNode> = {
 const minorScenes: Record<string, ReactNode> = {
   medicineSig: <div className={styles.panel}>
     <p className={styles.panelHead}>Allergic rhinitis<small>Your saved directions</small></p>
-    <Field label="Medicine and directions"><Select open value="Cetirizine 10 mg · 1 tablet once daily" options={["Cetirizine 10 mg · 1 tablet once daily", "Loratadine 10 mg · 1 tablet once daily", "Fluticasone nasal spray · 2 sprays each nostril daily"]} /></Field>
+    <Field label="Medicine and directions"><Select open value="Cetirizine 10 mg · 1 tablet once daily" options={["Cetirizine 10 mg · 1 tablet once daily", "Loratadine 10 mg · 1 tablet once daily", "Fluticasone spray · 2 sprays per nostril daily"]} /></Field>
     <span className={styles.buttonRow}><Button outline>Change</Button><Button>Confirm directions</Button></span>
   </div>,
 
@@ -285,7 +285,7 @@ const testingScenes: Record<string, ReactNode> = {
       <b className={styles.paperTitle}>Physician report</b>
       <span className={styles.paperRows}>
         <span><small>Patient</small>Priya Shah</span>
-        <span><small>Test</small>Blood glucose, fasting</span>
+        <span><small>Test</small>Fasting glucose</span>
         <span><small>Result</small><b>6.8 mmol/L</b></span>
         <span><small>Tested</small>Feb 10, 9:40 am</span>
       </span>
@@ -509,7 +509,7 @@ const privacyScenes: Record<string, ReactNode> = {
     <span className={styles.entHead}><b>Member pharmacies <small>18</small></b><small>Some figures are hidden so they can&apos;t be worked out from the network totals.</small></span>
     <span className={styles.entTable}>
       <span className={styles.entThead}><span>Pharmacy</span><span>Services completed</span><span>Unique patients</span></span>
-      {([["Hamilton Mountain Drugs", "23", "18"], ["Prairie Care", "0", "0"], ["Dartmouth Crossing Pharmacy", null, null], ["Riverside Drugs", null, null]] as const).map(([name, services, patients]) => <span key={name} className={styles.entTrow}>
+      {([["Hamilton Mountain Drugs", "23", "18"], ["Prairie Care", "0", "0"], ["Dartmouth Pharmacy", null, null], ["Riverside Drugs", null, null]] as const).map(([name, services, patients]) => <span key={name} className={styles.entTrow}>
         <b>{name}</b>
         <span>{services ?? <Hidden />}</span>
         <span>{patients ?? <Hidden />}</span>

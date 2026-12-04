@@ -584,6 +584,8 @@
 @media (max-width: 760px) {
   .hero.hero { height: auto; padding: 112px 0 400px; }
   .heroCopy.heroCopy { position: relative; top: auto; right: auto; left: auto; padding: 0 25px; }
-  .heroArt.heroArt { top: auto; right: auto; bottom: -168px; left: calc(50% - 223px); width: 520px; max-width: none; transform: rotate(90deg); }
+  /* 340px wide (483px long), centred on the map (187px above the hero's bottom): the art stays inside the 400px map
+     band, clear of the description and the buttons. */
+  .heroArt.heroArt { top: auto; right: auto; bottom: -55px; left: calc(50% - 146px); width: 340px; max-width: none; transform: rotate(90deg); }
   .ontarioMapFrame.ontarioMapFrame { top: auto; right: 0; bottom: 54px; left: 0; width: 280px; margin: 0 auto; }
 }

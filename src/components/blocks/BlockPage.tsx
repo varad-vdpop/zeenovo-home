@@ -43,7 +43,7 @@ import { changeWave } from "@/components/lineArt/changeWave";
 import { valuesWave } from "@/components/lineArt/valuesWave";
 import FaqList from "./FaqList";
 import FormView from "./FormView";
-import { lines } from "./lines";
+import { lines, linkEmails } from "./lines";
 import RoiCalculator from "./RoiCalculator";
 import PricingPage from "./PricingPage";
 import type * as T from "./types";
@@ -68,7 +68,7 @@ function PageHeader({ block }: { block: T.HeroBlock }) {
     <div className={s.headerCopy}>
       {block.eyebrow && <span className={`tag ${b.sectionTag} ${b.heroEyebrow} ${c.heroEnter}`}><span aria-hidden="true">★</span>{block.eyebrow}</span>}
       <h1 className={c.heroEnter}>{lines(block.title)}</h1>
-      <p className={`${c.heroEnter} ${c.heroDescription}`}>{block.description}</p>
+      <p className={`${c.heroEnter} ${c.heroDescription}`}>{linkEmails(block.description)}</p>
       {block.primary && <div className={`${c.heroActions} ${c.heroEnter}`}>
         <Link data-cta className={c.primaryButton} href={block.primary.href}><Arrow tone="white" />{block.primary.label}</Link>
         {block.secondary && <Link data-cta className={c.outlineButton} href={block.secondary.href}><Arrow />{block.secondary.label}</Link>}
@@ -87,7 +87,7 @@ function Hero({ block }: { block: T.HeroBlock }) {
     <div className={c.heroCopy}>
       {block.eyebrow && <span className={`tag ${b.sectionTag} ${b.heroEyebrow} ${c.heroEnter}`}><span aria-hidden="true">★</span>{block.eyebrow}</span>}
       <h1 className={c.heroEnter}>{lines(block.title)}</h1>
-      <p className={`${c.heroEnter} ${c.heroDescription}`}>{block.description}</p>
+      <p className={`${c.heroEnter} ${c.heroDescription}`}>{linkEmails(block.description)}</p>
       <div className={`${c.heroActions} ${c.heroEnter}`}>
         {block.primary && <Link data-cta className={c.primaryButton} href={block.primary.href}><Arrow tone="white" />{block.primary.label}</Link>}
         {block.secondary && <Link data-cta className={c.outlineButton} href={block.secondary.href}><Arrow />{block.secondary.label}</Link>}
@@ -109,7 +109,7 @@ function SolutionHero({ block }: { block: T.SolutionHeroBlock }) {
     <div className={i.heroCopy}>
       <span className="tag hero-pill"><span aria-hidden="true">★</span>{block.eyebrow}</span>
       <h1>{lines(block.title)}</h1>
-      <p className={i.heroDescription}>{block.description}</p>
+      <p className={i.heroDescription}>{linkEmails(block.description)}</p>
       <div className={b.solutionActions}>
         <Link data-cta className={i.primaryButton} href={block.primary.href}><span data-cta-icon aria-hidden="true"><Icon /></span>{block.primary.label}</Link>
         {block.secondary && <Link data-cta className={`${i.primaryButton} ${b.solutionSecondary}`} href={block.secondary.href}><span data-cta-icon aria-hidden="true"><Icon /></span>{block.secondary.label}</Link>}
@@ -152,14 +152,14 @@ function CardsView({ eyebrow, title, side, items, action }: { eyebrow: string; t
     <div className={`${m.sectionInner} ${b.rail}`}>
       <ScrollFade as="div" className={`${m.sectionHeading} ${b.blockHead}`}>
         <div><Tag>{eyebrow}</Tag><h2>{lines(title)}</h2></div>
-        {side && <p>{side}</p>}
+        {side && <p>{linkEmails(side)}</p>}
       </ScrollFade>
       <div className={`${m.capabilityGrid} ${b.cardGrid}`} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
         {items.map((item, index) => {
           const content = <>
             <span className={m.capabilityNumber}>{String(index + 1).padStart(2, "0")}</span>
             <span className={b.cardIcon}><Image src={item.src} alt="" width={40} height={40} /></span>
-            <div><h3>{item.title}</h3><p>{item.text}</p></div>
+            <div><h3>{item.title}</h3><p>{linkEmails(item.text)}</p></div>
           </>;
           const className = `${m.capabilityCard} ${tones[index % tones.length]} ${b.cardAuto} ${five ? (index < 3 ? b.span2 : b.span3) : ""}`;
           return item.href
@@ -181,13 +181,13 @@ function Reality({ block }: { block: T.RealityBlock }) {
     <div className={`${i.sectionRail} ${b.rail}`}>
       <div className={i.realityHeading}>
         <div><p>{block.eyebrow}</p><h2>{lines(block.title)}</h2></div>
-        <p>{block.side}</p>
+        <p>{linkEmails(block.side)}</p>
       </div>
       <div className={i.realityCards}>
         {block.items.map((item, index) => <article key={item.title}>
           <span>{String(index + 1).padStart(2, "0")}</span>
           <Image src="/assets/independent-pharmacies-quote.svg" alt="" width={79} height={64} />
-          <div><h3>{item.title}</h3><p>{item.text}</p></div>
+          <div><h3>{item.title}</h3><p>{linkEmails(item.text)}</p></div>
         </article>)}
       </div>
     </div>
@@ -197,7 +197,7 @@ function Reality({ block }: { block: T.RealityBlock }) {
 function FeatureRows({ rows, purple = false }: { rows: T.FeaturesBlock["rows"]; purple?: boolean }) {
   return <>{rows.map((row) => <div className={c.featureRow} key={row.title}>
     <span className={`${c.featureIcon} ${purple ? b.featureIconPurple : ""}`}><Image src={icons[row.icon]} alt="" width={39} height={39} /></span>
-    <span><strong>{row.title}</strong><small>{row.text}</small></span>
+    <span><strong>{row.title}</strong><small>{linkEmails(row.text)}</small></span>
   </div>)}</>;
 }
 
@@ -216,7 +216,7 @@ function Features({ block }: { block: T.FeaturesBlock }) {
         <ScrollFade as="div" className={c.followupCopy} delay={60} responsiveDelay>
           <p className={c.eyebrow}>{block.eyebrow}</p>
           <h2>{lines(block.title)}</h2>
-          <p className={c.followupDescription}>{block.description}</p>
+          <p className={c.followupDescription}>{linkEmails(block.description)}</p>
           <div className={c.followupFeatures}><FeatureRows rows={block.rows} purple={block.art === "voicePhone"} /></div>
           {block.link && <Link className={`${s.textLink} ${b.featureLink}`} href={block.link.href}><Icon size={18} />{block.link.label}</Link>}
         </ScrollFade>
@@ -232,13 +232,13 @@ function Features({ block }: { block: T.FeaturesBlock }) {
       <ScrollFade as="div" className={`${c.workflowCopy} ${b.alignCopy} ${b.wfCopy}`}>
         <p className={c.eyebrow}>{block.eyebrow}</p>
         <h2>{lines(block.title)}</h2>
-        <p className={c.workflowDescription}>{block.description}</p>
+        <p className={c.workflowDescription}>{linkEmails(block.description)}</p>
         <div className={c.workflowFeatures}><FeatureRows rows={block.rows} /></div>
         {block.link && <Link className={`${s.textLink} ${b.featureLink}`} href={block.link.href}><Icon size={18} />{block.link.label}</Link>}
       </ScrollFade>
       <div className={`${c.workflowArt} ${b.wfArt}`}>
         <div className={`${c.workflowForm} ${b.wfForm} ${block.ui ? b.workflowUi : ""} ${block.ui === "sites" ? b.workflowSites : ""} ${block.ui === "central" ? b.workflowCentral : ""} ${block.ui === "sites" || block.ui === "central" || block.ui === "appointments" || block.ui === "physician" || block.ui === "assureFilters" || block.ui === "staffCompetency" || block.ui === "sopUpdate" || block.ui === "medsImport" || block.ui === "rxQueue" || block.ui === "serviceDetail" || block.ui === "enterpriseOverview" ? b.workflowWide : ""}`}>
-          {block.ui === "sites" ? <SitesPreview plain /> : block.ui === "appointments" ? <AppointmentsPreview /> : block.ui === "physician" ? <MedsCheckProviderPreview /> : block.ui === "assureFilters" ? <AssureAnalyticsPreview /> : block.ui === "staffCompetency" ? <StaffCompetencyPreview /> : block.ui === "clinicalFax" ? <ClinicalFaxPreview /> : block.ui === "sopUpdate" ? <SopUpdatePreview /> : block.ui === "medsImport" ? <MedsCheckImportPreview /> : block.ui === "rxQueue" ? <RxQueuePreview /> : block.ui === "serviceDetail" ? <ServiceDetailPreview /> : block.ui === "central" ? <CentralPreview plain /> : block.ui === "enterpriseOverview" ? <div className={`${b.appGlass} ${b.glassFill}`}><EnterpriseOverview /></div> : <Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} style={{ width: "100%", height: "auto" }} />}
+          {block.ui === "sites" ? <SitesPreview plain /> : block.ui === "appointments" ? <AppointmentsPreview /> : block.ui === "physician" ? <MedsCheckProviderPreview /> : block.ui === "assureFilters" ? <AssureAnalyticsPreview /> : block.ui === "staffCompetency" ? <StaffCompetencyPreview /> : block.ui === "clinicalFax" ? <ClinicalFaxPreview /> : block.ui === "sopUpdate" ? <SopUpdatePreview /> : block.ui === "medsImport" ? <MedsCheckImportPreview /> : block.ui === "rxQueue" ? <RxQueuePreview /> : block.ui === "serviceDetail" ? <ServiceDetailPreview /> : block.ui === "central" ? <CentralPreview plain /> : block.ui === "enterpriseOverview" ? <EnterpriseOverview /> : <Image src={visual.src} alt={block.artAlt} width={visual.width} height={visual.height} style={{ width: "100%", height: "auto" }} />}
         </div>
       </div>
     </div>
@@ -271,7 +271,7 @@ function Wave({ block }: { block: T.WaveBlock }) {
     <div className={`${i.changesHeading} ${b.waveHead}`}>
       <Tag>{block.tag}</Tag>
       <h2>{lines(block.title)}</h2>
-      {block.description && <p>{block.description}</p>}
+      {block.description && <p>{linkEmails(block.description)}</p>}
     </div>
     {block.items.length === 5
       // Five items use the home "Built Around Pharmacy Practice" strip: one icon in each of its five loops, labels
@@ -299,13 +299,13 @@ function StepsView({ eyebrow, title, side, items, action }: { eyebrow: string; t
     <div className={`${i.sectionRail} ${b.rail}`}>
       <div className={`${i.weekHeading} ${b.blockHead}`}>
         <div><Tag>{eyebrow}</Tag><h2>{lines(title)}</h2></div>
-        {side && <p>{side}</p>}
+        {side && <p>{linkEmails(side)}</p>}
       </div>
       <div className={`${i.weekCards} ${b.stepGrid}`} style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
         {items.map((item, index) => <article key={item.title}>
           <span>{String(index + 1).padStart(2, "0")}</span>
           <div className={i.weekIcon}><Image src={item.src} alt="" width={50} height={50} /></div>
-          <div><h3>{item.title}</h3><p>{item.text}</p></div>
+          <div><h3>{item.title}</h3><p>{linkEmails(item.text)}</p></div>
         </article>)}
       </div>
       <BlockAction action={action} />
@@ -323,7 +323,7 @@ const featureCatalogue = featureData.features as Record<string, Feature>;
 function SectionHead({ eyebrow, title, side }: { eyebrow: string; title: string; side?: string }) {
   return <ScrollFade as="div" className={`${s.head} ${b.blockHead}`}>
     <div><Tag>{eyebrow}</Tag><h2>{lines(title)}</h2></div>
-    {side && <p>{side}</p>}
+    {side && <p>{linkEmails(side)}</p>}
   </ScrollFade>;
 }
 
@@ -381,7 +381,7 @@ function Callout({ block }: { block: T.CalloutBlock }) {
         <Image className={s.includedWave} src="/assets/clinical/booking-wave.svg" alt="" width={684} height={246} />
         <p className={s.eyebrow}>{block.eyebrow}</p>
         <h2>{lines(block.title)}</h2>
-        <p>{block.text}</p>
+        <p>{linkEmails(block.text)}</p>
         {block.chips && <div className={s.pills}>{block.chips.map((chip) => <span className={s.pill} key={chip}><i aria-hidden="true" />{chip}</span>)}</div>}
         {block.action && <Link className={s.textLink} href={block.action.href}><Icon size={18} />{block.action.label}</Link>}
       </ScrollFade>
@@ -434,11 +434,11 @@ function Legal({ block }: { block: T.LegalBlock }) {
       </nav>
       <div className={s.prose}>
         {block.updated && <p className={s.updated}>Last updated: {block.updated}</p>}
-        <p className={s.intro}>{block.intro}</p>
+        <p className={s.intro}>{linkEmails(block.intro)}</p>
         {block.summary && <div className={s.summary}><strong>In plain language</strong><ul>{block.summary.map((line) => <li key={line}>{line}</li>)}</ul></div>}
         {block.sections.map((section, index) => <section id={`section-${index + 1}`} key={section.title}>
           <h2>{index + 1}. {section.title}</h2>
-          <p className={section.body ? undefined : s.pending}>{section.body ?? "This section will be supplied by ZeeNovo\u2019s legal counsel."}</p>
+          <p className={section.body ? undefined : s.pending}>{section.body ? linkEmails(section.body) : "This section will be supplied by ZeeNovo\u2019s legal counsel."}</p>
         </section>)}
         {block.note && <p className={s.note}>{block.note}</p>}
       </div>
@@ -453,12 +453,12 @@ function Compare({ block }: { block: T.CompareBlock }) {
       <ScrollFade as="div" className={b.compareIntro}>
         <Tag>{block.eyebrow}</Tag>
         <h2>{lines(block.title)}</h2>
-        {block.description && <p>{block.description}</p>}
+        {block.description && <p>{linkEmails(block.description)}</p>}
       </ScrollFade>
       <ScrollFade as="div" className={b.comparePanel}>
         {block.items.map((item) => <article className={b.compareItem} key={item.title}>
           <span className={b.compareIcon}><Image src={tileIcons[item.icon]} alt="" width={22} height={22} /></span>
-          <div><h3>{item.title}</h3><p>{item.text}</p></div>
+          <div><h3>{item.title}</h3><p>{linkEmails(item.text)}</p></div>
         </article>)}
       </ScrollFade>
     </div>
@@ -506,7 +506,7 @@ function Versus({ block }: { block: T.VersusBlock }) {
       <div className={b.versusGrid}>
         {block.items.map((item) => <article key={item.title} className={b.versusCard}>
           <h3>{item.title}</h3>
-          <p>{item.text}</p>
+          <p>{linkEmails(item.text)}</p>
           <div className={b.versusRows}>
             <div className={b.versusBefore}>
               <span className={b.versusMark} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></svg></span>
@@ -534,7 +534,7 @@ function FormSection({ block }: { block: T.FormBlock }) {
       <ScrollFade as="div" className={`${c.workflowCopy} ${b.panelCopy}`}>
         <p className={c.eyebrow}>{block.eyebrow}</p>
         <h2>{lines(block.title)}</h2>
-        <p className={c.workflowDescription}>{block.description}</p>
+        <p className={c.workflowDescription}>{linkEmails(block.description)}</p>
         {block.contacts && <Contacts items={block.contacts} />}
       </ScrollFade>
       <div className={`${c.workflowArt} ${b.panelArt}`}>
@@ -553,7 +553,7 @@ const contactIcons = {
 function Contacts({ items }: { items: NonNullable<T.FormBlock["contacts"]> }) {
   return <ul className={fh.contacts}>{items.map((item) => <li key={item.title}>
     <span className={fh.contactIcon}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={contactIcons[item.icon]} /></svg></span>
-    <span><strong>{item.title}</strong><small>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</small></span>
+    <span><strong>{item.title}</strong><small>{item.href ? <a href={item.href}>{item.text}</a> : linkEmails(item.text)}</small></span>
   </li>)}</ul>;
 }
 
@@ -565,7 +565,7 @@ function FormHero({ block }: { block: T.FormBlock }) {
     <div className={fh.inner}>
       <div className={`${fh.copy} ${c.heroEnter}`}>
         <h1>{lines(block.title)}</h1>
-        <p className={fh.description}>{block.description}</p>
+        <p className={fh.description}>{linkEmails(block.description)}</p>
         {block.contacts && <Contacts items={block.contacts} />}
       </div>
       <div className={`${fh.formWrap} ${c.heroEnter}`}><FormView block={block} /></div>

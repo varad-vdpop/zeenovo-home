@@ -244,15 +244,16 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 }
 @media (max-width: 760px) {
   /* Phones: the app screen keeps its desktop layout, sidebar and top bar included, and is shown whole, scaled to the
-     screen's width: 20px in from the panel's left edge, running 12px off its right edge, 40px from the top and bottom
+     screen's width: 20px in from the panel's left edge, running 24px off its right edge (past the inner screen's
+     rounded corners, even on large phones), 40px from the top and bottom
      (clinical page.module.css lets the coloured band follow the panel's height). A picture (a form or a chart) is
      centred with 20px either side. */
   .wfArt:has(.workflowUi) { height: auto; overflow: hidden; }
-  .wfArt .wfForm.workflowUi.workflowUi { position: relative; inset: auto; width: calc(100% - 8px); max-width: none; margin: 40px 0 40px 20px; transform: none; }
+  .wfArt .wfForm.workflowUi.workflowUi { position: relative; inset: auto; width: calc(100% + 4px); max-width: none; margin: 40px 0 40px 20px; transform: none; }
   .wfArt .wfForm.wfForm:not(.workflowUi) { position: relative; inset: auto; width: calc(100% - 40px); height: auto; max-width: none; margin: 40px 20px; padding: 8px; border-radius: 18px; }
   /* The same for an app screen in a follow-up section's visual. */
   .appGlass,
-  .followupWide > .appGlass { width: calc(100% + 12px); max-width: none; padding: 8px; border-radius: 18px; }
+  .followupWide > .appGlass { width: calc(100% + 24px); max-width: none; padding: 8px; border-radius: 18px; }
 }
 
 /* Wave strip heading: centred, on the same type scale as every other block heading, with the line art laid out
@@ -427,5 +428,3 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 .secondHead { margin-top: 112px; }
 @media (max-width: 760px) { .secondHead { margin-top: 72px; } }
 
-/* A glass-framed screen that fills its workflow column (the wide layout decides its size and placement). */
-.appGlass.glassFill { width: 100%; }

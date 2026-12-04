@@ -142,7 +142,7 @@
 .exportDefault, .exportDone { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 4px; }
 .exportDefault { animation: exportDefaultState 9s ease-in-out infinite; }
 .exportDone { opacity: 0; animation: exportSuccessState 9s ease-in-out infinite; }
-.exportReport button:hover { box-shadow: 0 8px 22px rgb(59 48 157 / 24%); }
+.exportReport button:hover { background: #2f2584; }
 .exportReport button.manualSuccess { background: #238454; animation: none; }
 .manualSuccess .exportDefault { opacity: 0; animation: none; }
 .manualSuccess .exportDone { opacity: 1; animation: none; }

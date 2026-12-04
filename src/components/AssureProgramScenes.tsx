@@ -50,7 +50,7 @@ export function TeamAssessmentScene() {
     <div className={styles.scene} role="img" aria-label="Team practice assessments: progress and status for each team member by role">
       <div className={styles.panel}>
         <div className={styles.headRow}>
-          <b className={styles.title}>Team practice assessments</b>
+          <b className={styles.title}>Practice assessments</b>
           <span className={styles.cycle}>2026 cycle</span>
         </div>
         <ul className={styles.people}>

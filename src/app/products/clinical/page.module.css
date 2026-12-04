@@ -377,7 +377,7 @@
 
 /* Phones, every copy-then-visual section (this page and the shared blocks that reuse these styles). The coloured band
    and its line art fill the visual's own grid cell, so the band is exactly as tall as what it holds. An app screen
-   is shown whole, scaled to the screen's width like a product shot: 20px in from the left, running 12px off the
+   is shown whole, scaled to the screen's width like a product shot: 20px in from the left, running 24px off the
    right edge, with 40px of band above and below. A popup over the screen is then in view with it. */
 @media (max-width: 760px) {
   .workflow.workflow:has(.workflowArt) { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -393,5 +393,5 @@
 
   .followupVisual.followupVisual:has(> [class*="appGlass"]),
   .followupVisual.followupVisual:has(> .followupPreview) { height: auto; padding: 40px 0 40px 20px; }
-  .followupPreview.followupPreview { width: calc(100% + 12px); }
+  .followupPreview.followupPreview { width: calc(100% + 24px); }
 }

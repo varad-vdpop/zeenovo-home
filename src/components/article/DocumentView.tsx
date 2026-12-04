@@ -1,5 +1,6 @@
 import type { DocumentBlock } from "@/components/blocks/types";
 import ArticleToc from "./ArticleToc";
+import { linkEmails } from "@/components/blocks/lines";
 import styles from "./article.module.css";
 
 // Privacy, terms, accessibility, the data processing agreement and sub-processors, laid out like a blog post: a left-aligned
@@ -20,14 +21,14 @@ export default function DocumentView({ block }: { block: DocumentBlock }) {
     <div className={styles.layout}>
       <ArticleToc sections={sections.map(({ id, title }) => ({ id, title }))} />
       <article className={styles.body}>
-        {block.intro && <p className={styles.lead}>{block.intro}</p>}
+        {block.intro && <p className={styles.lead}>{linkEmails(block.intro)}</p>}
         {block.summary && <div className={styles.summary}>
           <strong>In plain language</strong>
           <ul>{block.summary.map((line) => <li key={line}>{line}</li>)}</ul>
         </div>}
         {sections.map((section) => <section key={section.id} id={section.id}>
           <h2>{section.title}</h2>
-          {section.body && <p>{section.body}</p>}
+          {section.body && <p>{linkEmails(section.body)}</p>}
           {section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
           {section.table && <div className={styles.tableWrap}>
             <table className={styles.table}>

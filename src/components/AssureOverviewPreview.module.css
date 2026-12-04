@@ -2,8 +2,11 @@
    Paragraph styles are scoped to .panel so they win over the home card's `.product-card p` rule. */
 .panel { --u: calc(100cqw / 880); --side: 178; }
 
-/* Welcome header: the greeting on the left, the two actions on the right. */
-.header { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(var(--u) * 16); }
+/* Welcome header: the greeting on the left, the two actions on the right. The greeting keeps its lines whole; when
+   the frame is too narrow for both, the actions wrap under it instead of squeezing it. */
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: calc(var(--u) * 12) calc(var(--u) * 16); }
+.header > div:first-child { flex: 1 1 auto; min-width: 0; }
+.panel .eyebrow, .panel .welcome { white-space: nowrap; }
 .panel .eyebrow { display: flex; align-items: center; gap: calc(var(--u) * 6); color: #3f51d8; font-size: calc(var(--u) * 10); font-weight: 500; }
 .eyebrow i { width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: 50%; background: #3f51d8; }
 .panel .welcome { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 21); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }

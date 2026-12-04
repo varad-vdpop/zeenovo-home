@@ -13,3 +13,11 @@ function keepHyphens(text: string): ReactNode {
   if (pieces.length === 1) return text;
   return pieces.map((piece, index) => index % 2 ? <span key={index} style={{ whiteSpace: "nowrap" }}>{piece}</span> : piece);
 }
+
+/** Turns any email address in a line of copy into a mailto link, so "Email contact@zeenovo.com" can be clicked. */
+export function linkEmails(text: string | undefined): ReactNode {
+  if (!text) return text;
+  const pieces = text.split(/([\w.+-]+@[\w-]+\.[\w.-]*\w)/);
+  if (pieces.length === 1) return text;
+  return pieces.map((piece, index) => index % 2 ? <a key={index} className="inline-link" href={`mailto:${piece}`}>{piece}</a> : piece);
+}

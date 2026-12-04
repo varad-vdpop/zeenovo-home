@@ -8,6 +8,13 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/r
 import { asset } from "@/lib/assets";
 import { navigationMenus, type NavigationMenu } from "@/lib/navigation";
 import NavLogo from "./NavLogo";
+
+// The same sign-in and sign-up addresses as the footer's Logins column.
+const LOGIN = {
+  patient: "https://patient.zeenovo.com/login",
+  pharmacy: "https://pharmacy.zeenovo.com/login",
+  signup: "https://auth.zeenovo.com/signup",
+};
 import styles from "./Navbar.module.css";
 
 function FigmaArrow({ primary = false, direction = "up" }: { primary?: boolean; direction?: "up" | "right" | "left" }) {
@@ -176,16 +183,16 @@ export default function Navbar() {
       </div>
 
       <div className={styles.actions} onMouseEnter={() => setActiveMenu(null)}>
-        <span className={styles.patientLogin}>Patient Login</span>
-        <span data-cta className={styles.pharmacyLogin}>
+        <a className={styles.patientLogin} href={LOGIN.patient}>Patient Login</a>
+        <a data-cta className={styles.pharmacyLogin} href={LOGIN.pharmacy}>
           <FigmaArrow />
           <span>Pharmacy Login</span>
           <Image className={styles.loginStroke} src={asset.navbarLoginStroke} alt="" width={169} height={49} />
-        </span>
-        <span data-cta className={styles.register}>
+        </a>
+        <a data-cta className={styles.register} href={LOGIN.signup}>
           <FigmaArrow primary />
           <span>Start Free Trial</span>
-        </span>
+        </a>
       </div>
 
       <button
@@ -273,11 +280,11 @@ export default function Navbar() {
                 {navigationMenus.filter((menu) => menu.sections.length === 0).map((menu) => (
                   <Link className={styles.mobileCategory} href={menu.href} key={menu.label} onClick={closeMobile}>{menu.label}</Link>
                 ))}
-                <span data-cta className={styles.mobileDemo}>Book a Demo<FigmaArrow primary /></span>
+                <Link data-cta className={styles.mobileDemo} href="/book-a-demo" onClick={closeMobile}>Book a Demo<FigmaArrow primary /></Link>
                 <div className={styles.mobileActions}>
-                  <span>Patient Login</span>
-                  <span>Pharmacy Login</span>
-                  <span>Start Free Trial</span>
+                  <a href={LOGIN.patient}>Patient Login</a>
+                  <a href={LOGIN.pharmacy}>Pharmacy Login</a>
+                  <a href={LOGIN.signup}>Start Free Trial</a>
                 </div>
               </div>
             )}

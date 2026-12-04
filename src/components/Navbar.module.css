@@ -71,7 +71,8 @@
 }
 
 .actions { gap: 12px; }
-.patientLogin { padding: 8px 12px; }
+.patientLogin { padding: 8px 12px; border-radius: 8px; transition: color 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .patientLogin:hover { color: #2b108e; } }
 .pharmacyLogin,
 .register {
   position: relative;
@@ -281,6 +282,7 @@
     font-weight: 600;
   }
   .mobileActions { display: flex; flex-wrap: wrap; gap: 15px; padding-top: 28px; color: #625b6d; font-size: 13px; }
+  .mobileActions a { padding: 6px 0; }
   .backButton { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: none; color: #2b108e; font: 600 14px var(--font-manrope), Arial, sans-serif; cursor: pointer; }
   .backButton .arrowFrame { width: 22px; height: 22px; }
   .backButton img { width: 17px; height: 17px; }
