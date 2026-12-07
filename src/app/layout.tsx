@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FeedbackWidget from "@/components/FeedbackWidget";
 import { LOGO_INTRO_SCRIPT } from "@/lib/logo-motion/intro";
 import "./globals.css";
 import "./homepage-fidelity.css";
@@ -37,8 +37,6 @@ const geistFooter = localFont({
   display: "swap",
 });
 
-const feedbackProject = process.env.NEXT_PUBLIC_FEEDBACK_PROJECT;
-
 // Absolute base for share-image and canonical URLs. Set NEXT_PUBLIC_SITE_URL on review hosts.
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://zeenovo.com";
 
@@ -66,9 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
           <Footer />
         </div>
-        {/* YBM feedback widget for review comments. It loads only where NEXT_PUBLIC_FEEDBACK_PROJECT is set
-            (the review site), never on the production site. next.config.ts allows its origin on the same condition. */}
-        {feedbackProject && <Script src="https://feedback.ybmos.app/widget.js" data-project={feedbackProject} />}
+        <FeedbackWidget />
       </body>
     </html>
   );

@@ -18,4 +18,4 @@ All design imagery and vector assets used by the page are stored in `public/asse
 - `npm run dev` serves on this machine only. Use `npm run dev:lan` when you need to open the site from a phone on the same network.
 - Security headers (content security policy, clickjacking and content-type protection, referrer and permissions policy) are set in `next.config.ts`.
 - Review hosts (`*.vercel.app`, `*.amplifyapp.com`) send `X-Robots-Tag: noindex, nofollow`, so search engines skip them. The production domain is not affected.
-- The YBM feedback widget loads only when the environment variable `NEXT_PUBLIC_FEEDBACK_PROJECT` is set (for example `zeenovo-v2`). Set it on the review site and for local review; leave it unset on the production site.
+- The YBM feedback widget (project `zeenovo-v2`) loads on review hosts only: every branch's `*.vercel.app` link and `*.amplifyapp.com` builds. It never loads on the production domain. To use it elsewhere, for example for local review, set `NEXT_PUBLIC_FEEDBACK_PROJECT` (its value is the project name); leave that unset on the production site.

@@ -2,19 +2,20 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// The YBM feedback widget loads only where NEXT_PUBLIC_FEEDBACK_PROJECT is set (the review site).
-// Leave the variable unset on the production site: the widget and its allowance below both disappear.
-const feedbackOrigin = process.env.NEXT_PUBLIC_FEEDBACK_PROJECT ? " https://feedback.ybmos.app" : "";
+// The YBM feedback widget (review comments) runs on review hosts only: every branch's Vercel link and Amplify builds,
+// never the production domain. NEXT_PUBLIC_FEEDBACK_PROJECT also turns it on anywhere, e.g. for local review.
+const feedbackOrigin = " https://feedback.ybmos.app";
+const feedbackEverywhere = Boolean(process.env.NEXT_PUBLIC_FEEDBACK_PROJECT);
 
 // The site is statically generated, so scripts cannot carry a per-request nonce and Next.js needs
 // 'unsafe-inline' for its own inline bootstrap. Everything else is locked to this origin.
-const contentSecurityPolicy = [
+const contentSecurityPolicy = (allowFeedback: boolean) => [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${feedbackOrigin}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${allowFeedback ? feedbackOrigin : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self'${feedbackOrigin}`,
+  `connect-src 'self'${allowFeedback ? feedbackOrigin : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -23,7 +24,7 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy(feedbackEverywhere) },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -31,7 +32,8 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
-// Hosts that only ever serve review builds. Search engines are told not to index them.
+// Hosts that only ever serve review builds (keep in step with FeedbackWidget.tsx). Search engines are told not to
+// index them, and their policy allows the feedback widget. A later header with the same key replaces the earlier one.
 const stagingHosts = [".*\\.vercel\\.app", ".*\\.amplifyapp\\.com"];
 
 const nextConfig: NextConfig = {
@@ -42,7 +44,10 @@ const nextConfig: NextConfig = {
       ...stagingHosts.map((host) => ({
         source: "/:path*",
         has: [{ type: "host" as const, value: host }],
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Content-Security-Policy", value: contentSecurityPolicy(true) },
+        ],
       })),
     ];
   },
