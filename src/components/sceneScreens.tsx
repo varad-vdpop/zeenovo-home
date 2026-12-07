@@ -105,12 +105,11 @@ const minorScenes: Record<string, ReactNode> = {
     <Flag flag="immunocompromised" label="Immunocompromised" />
   </div>,
 
-  autoFollowup: <div className={styles.panel}>
+  autoFollowup: <div className={`${styles.panel} ${styles.panelCentered}`}>
     <Field label="First follow-up"><Select value="3 days after the visit" /></Field>
     <Field label="Attempts if the patient doesn't answer">
       <span className={styles.segment}><i>1</i><i>2</i><i className={styles.segmentOn}>3</i></span>
     </Field>
-    <Switch on label="Flag answers that need a pharmacist" />
   </div>,
 };
 
