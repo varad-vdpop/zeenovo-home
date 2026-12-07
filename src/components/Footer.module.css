@@ -3,11 +3,27 @@
   width: 100%;
   overflow: hidden;
   /* From the page's own white into deep violet, so the footer grows out of the page above it with no visible top edge.
-     The stops are fixed distances, so the logo and tagline always start on violet dark enough for white text. */
+     One smooth curve with no corners (a sudden change of pace reads as a line): it stays light for the first fifth, then
+     deepens steadily. Stops are sampled from an OKLab curve. The logo sits on #847be4 or darker (over 3:1, a large mark);
+     the tagline and links on #6453d6 or darker (over 5:1). */
   padding-top: 184px;
   color: #fff;
-  background: linear-gradient(180deg, #fff 0, #eef0ff 28px, #c6cdff 64px, #9da2f1 104px, #6b5bd9 148px, #4a2fc0 196px, #260096 520px, #0c0030 100%);
+  background: linear-gradient(180deg, #ffffff 0, #fafaff 1.5%, #eff1ff 3.0%, #dfe3ff 4.5%, #cbd2ff 6.0%, #b8c0fc 7.5%, #a6acf5 9.0%, #9699ee 10.5%, #8b86e8 12.0%, #8075e3 13.5%, #7667de 15.0%, #6c5cd9 16.5%, #6453d6 18.0%, #5f4bd2 19.5%, #5842cd 22.0%, #5138c7 26.0%, #4b31c2 30.0%, #462bbc 34.0%, #4125b7 38.0%, #3e22b4 40.0%, #3012a7 50.0%, #260095 60.0%, #1f007d 70.0%, #190063 80.0%, #120048 90.0%, #0c0030 100.0%);
   font-family: var(--font-manrope), Arial, sans-serif;
+}
+/* A faint grain over the violet breaks up the colour steps (banding) a long dark gradient shows on 8-bit screens. It
+   starts where the violet does, so the white top edge stays clean, and sits under the content. */
+.footer::before {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  content: "";
+  mix-blend-mode: overlay;
+  opacity: 0.14;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 30%);
 }
 
 .inner {
@@ -161,7 +177,7 @@
 
 @media (max-width: 760px) {
   /* The same fade, shorter, for phones. */
-  .footer { padding-top: 132px; background: linear-gradient(180deg, #fff 0, #eef0ff 20px, #c6cdff 46px, #9da2f1 74px, #6b5bd9 104px, #4a2fc0 136px, #260096 440px, #0c0030 100%); }
+  .footer { padding-top: 132px; background: linear-gradient(180deg, #ffffff 0px, #f7f8ff 20px, #e3e7ff 40px, #c8cfff 60px, #adb4f7 80px, #9699ee 100px, #867fe6 120px, #796bdf 140px, #6c5dda 160px, #6453d6 180px, #5f4cd2 200px, #5c47d0 220px, #5944ce 240px, #553ecb 300px, #5239c8 360px, #4e34c4 420px, #3b20b2 calc(480px + (100% - 480px) * 0.143), #29059d calc(480px + (100% - 480px) * 0.341), #1f007c calc(480px + (100% - 480px) * 0.539), #160058 calc(480px + (100% - 480px) * 0.736), #0c0030 100%); }
   .inner { width: calc(100% - 40px); }
   .top { flex-direction: column; align-items: flex-start; gap: 28px; padding-bottom: 36px; }
   .contact { align-items: flex-start; }
