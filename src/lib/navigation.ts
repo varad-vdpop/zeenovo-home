@@ -107,11 +107,6 @@ export const navigationMenus: readonly NavigationMenu[] = [
     ],
   },
   {
-    label: "Pricing",
-    href: "/pricing",
-    sections: [],
-  },
-  {
     label: "Resources",
     href: "/resources",
     sections: [
@@ -151,5 +146,10 @@ export const navigationMenus: readonly NavigationMenu[] = [
         ],
       },
     ],
+  },
+  {
+    label: "Pricing",
+    href: "/pricing",
+    sections: [],
   },
 ];

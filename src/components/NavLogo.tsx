@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import LogoMark from "@/lib/logo-motion/LogoMark";
-import { HOVER, INTRO, LogoView, type Clip } from "@/lib/logo-motion/engine";
+import { INTRO, LogoView, type Clip } from "@/lib/logo-motion/engine";
 
 // The navbar logo, drawn live so it can play the Ascent intro (Option C in /logo-animation-playground) and the hover
 // turn. The intro plays on every page load, only when the <head> script in lib/logo-motion/intro.ts has marked the
 // page (data-logo-intro="pending"; not with reduced motion). Without JavaScript, globals.css shows the logo again
-// after a few seconds. Hovering with a mouse plays the hover turn, once per hover, never over the intro.
+// after a few seconds. Hovering with a mouse plays the whole intro again, once per hover, never over a run in progress.
 
 const DELAY = 0; // ms after the page is ready; the intro starts from an empty mark, so it can begin at once
 
@@ -46,7 +46,7 @@ export default function NavLogo() {
   // Stable, so the memoised LogoMark never re-renders over the engine's drawing.
   const hover = useCallback((event: React.PointerEvent) => {
     if (event.pointerType !== "mouse" || busy.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    play.current?.(HOVER);
+    play.current?.(INTRO.ascent);
   }, []);
 
   return <LogoMark svgRef={svg} className="nav-logo-mark" onPointerEnter={hover} />;

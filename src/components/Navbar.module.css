@@ -119,36 +119,43 @@
 .mobileToggle,
 .mobileOverlay { display: none; }
 
+/* The open menu: a large index like a publication's masthead. The first section is set as big links under a small
+   label; the other sections sit beside it as smaller columns. The panel eases to each menu's height. */
 .megaPanel {
+  --menu-ease: cubic-bezier(0.23, 1, 0.32, 1);
   position: absolute;
   top: calc(100% - 1px);
   right: -1px;
   left: -1px;
   display: block;
   max-height: min(650px, calc(100dvh - 130px));
-  padding: 34px 28px 36px;
+  padding: 30px 28px 34px;
   overflow: hidden;
   border: 1px solid #ececec;
   border-top: 0;
   border-radius: 0 0 20px 20px;
   background: #fff;
-  box-shadow: 0 25px 60px #24165c21;
 }
-.menuContent { flex: 1; min-width: 0; }
-.menuColumns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
-.menuColumns.singleSection { grid-template-columns: minmax(0, 1fr); }
-.menuColumns.productColumns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Clips vertically while the height eases; content sliding sideways may still use the panel's padding. */
+.panelSizer { position: relative; overflow-x: visible; overflow-y: clip; transition: height 280ms var(--menu-ease); }
+.menuContent { min-width: 0; }
+.menuColumns { display: grid; grid-template-columns: minmax(260px, 400px) repeat(3, minmax(0, 230px)); column-gap: 56px; align-items: start; }
+
+/* Columns arrive one after another when the content changes. */
+.megaAnimated .menuSection { animation: menuColumnIn 420ms var(--menu-ease) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes menuColumnIn {
+  from { opacity: 0; transform: translateX(calc(var(--dir, 0) * 14px)) translateY(calc((1 - var(--dir, 0) * var(--dir, 0)) * 6px)); }
+}
+
 .menuSection h2 {
-  margin: 0 0 15px;
+  margin: 0 0 14px;
   color: #8b8592;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
 }
-.sectionLinks { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
-.singleSection .sectionLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 34px; }
+.sectionLinks { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+/* Menu links rest at full strength and turn the brand purple, at 60%, under the pointer. */
 .sectionLinks a {
   display: inline-flex;
   align-items: center;
@@ -157,6 +164,33 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
+  transition: color 200ms ease, opacity 200ms ease;
+}
+.primarySection h2 { margin-bottom: 12px; }
+.primaryLinks { gap: 6px; }
+.primaryLinks a {
+  gap: 10px;
+  color: #16133a;
+  font-family: var(--font-jakarta), Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+.primaryLinks .badge { margin-top: 3px; }
+/* A menu with one list: its big links in two columns across the panel. */
+.primaryGrid { grid-column: 1 / -1; }
+.primaryGrid .primaryLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 400px)); column-gap: 56px; justify-items: start; }
+
+/* Hover: the link under the pointer turns the brand purple. */
+@media (hover: hover) and (pointer: fine) {
+  .sectionLinks a:hover { color: #2b108e; opacity: 0.6; }
+}
+.sectionLinks a:focus-visible { color: #2b108e; outline: 2px solid #2b108e; outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panelSizer { transition: none; }
+  .megaAnimated .menuSection { animation: none; }
 }
 @media (max-height: 520px) {
   .megaPanel { overflow-y: auto; }
@@ -246,7 +280,16 @@
     font: 600 13px var(--font-manrope), Arial, sans-serif;
     cursor: pointer;
   }
-  .mobileContent { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .mobileContent { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  /* Rows of a phone menu page settle in one after another: sideways when switching pages, upward on first open. */
+  .mobileAnimated .mobilePage > * { animation: mobileRowIn 380ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .mobileAnimated .mobilePage > :nth-child(2) { animation-delay: 30ms; }
+  .mobileAnimated .mobilePage > :nth-child(3) { animation-delay: 60ms; }
+  .mobileAnimated .mobilePage > :nth-child(4) { animation-delay: 90ms; }
+  .mobileAnimated .mobilePage > :nth-child(5) { animation-delay: 120ms; }
+  .mobileAnimated .mobilePage > :nth-child(6) { animation-delay: 150ms; }
+  .mobileAnimated .mobilePage > :nth-child(7) { animation-delay: 180ms; }
+  .mobileAnimated .mobilePage > :nth-child(n + 8) { animation-delay: 210ms; }
   .mobilePage { width: min(100%, 620px); margin: 0 auto; padding: 26px 24px 50px; }
   .mobileEyebrow,
   .mobileSection h3 { color: #8b8592; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -300,6 +343,10 @@
   .mobileHeader { height: 66px; padding-inline: 18px; }
   .mobileHeader img { width: 117px; height: auto; }
   .mobilePage { padding: 22px 20px 40px; }
+}
+
+@keyframes mobileRowIn {
+  from { opacity: 0; transform: translateX(calc(var(--dir, 0) * 12px)) translateY(calc((1 - var(--dir, 0) * var(--dir, 0)) * 8px)); }
 }
 
 /* Availability pill after a menu link: Early access, Launching soon, Coming soon. */
