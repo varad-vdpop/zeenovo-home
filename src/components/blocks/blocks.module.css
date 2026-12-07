@@ -428,3 +428,11 @@ a.cardAuto.cardAuto { transition: box-shadow .2s ease; }
 .secondHead { margin-top: 112px; }
 @media (max-width: 760px) { .secondHead { margin-top: 72px; } }
 
+
+/* Provinces group colour for the overview header: the light sky blue the province heroes use (provinces/page.module.css). */
+.tintSky.tintSky { background: linear-gradient(112deg, #f7faff 0%, #edf3ff 52%, #f5f8ff 100%); }
+/* About: the home page line art behind the portrait, faded out across the copy so no line runs under the text. */
+.heroLinesRight { -webkit-mask-image: linear-gradient(to right, transparent 38%, #000 62%); mask-image: linear-gradient(to right, transparent 38%, #000 62%); }
+@media (max-width: 760px) {
+  .heroLinesRight { -webkit-mask-image: linear-gradient(to bottom, transparent 52%, #000 72%); mask-image: linear-gradient(to bottom, transparent 52%, #000 72%); }
+}

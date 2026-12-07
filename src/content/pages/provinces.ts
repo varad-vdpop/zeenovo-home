@@ -75,7 +75,7 @@ export const ontario: { meta: PageContent["meta"]; blocks: Block[] } = {
 export const provincesOverview: PageContent = {
   meta: { title: "ZeeNovo by province | Canadian pharmacy software", description: "Services, billing PINs and forms set up for the province you practise in. Ontario, Alberta, BC, Saskatchewan, Nova Scotia, New Brunswick, Manitoba." },
   blocks: [
-    { type: "hero", eyebrow: "Canada", title: "Set up for your / province's programs.", description: "Pharmacist scope differs by province. ZeeNovo's services, billing PINs and forms follow the province you practise in.", primary: { label: "Book a Demo", href: "/book-a-demo" }, secondary: { label: "Start Free Trial", href: "https://auth.zeenovo.com/signup" } },
+    { type: "hero", tint: "sky", eyebrow: "Canada", title: "Set up for your / province's programs.", description: "Pharmacist scope differs by province. ZeeNovo's services, billing PINs and forms follow the province you practise in.", primary: { label: "Book a Demo", href: "/book-a-demo" }, secondary: { label: "Start Free Trial", href: "https://auth.zeenovo.com/signup" } },
     { type: "cards", eyebrow: "Explore by province", title: "Choose your province.", side: "Each page lists what ZeeNovo supports there today.", items: [
       { title: "Ontario", text: "Minor ailments, MedsCheck, flu and COVID-19 clinics, and billing PINs.", icon: "province", href: "/provinces/ontario" },
       ...Object.entries(provincePages).map(([slug, page]) => ({

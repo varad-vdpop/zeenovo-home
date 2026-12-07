@@ -21,6 +21,10 @@ export type HeroBlock = {
   person?: PersonKey;
   /** Approved floating UI from the Clinical hero: patient flags, reporting timer, connected-workflow badge. */
   extras?: ("flags" | "timer" | "badge")[];
+  /** "lines" swaps the portrait hero's wave and circle for the home page line art, kept to the right (About). */
+  backdrop?: "lines";
+  /** Panel colour for a page header, so a group's overview matches its pages: sky (Provinces). */
+  tint?: "sky";
 };
 
 export type SolutionHeroBlock = {

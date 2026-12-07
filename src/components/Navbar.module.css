@@ -164,7 +164,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
-  transition: color 200ms ease, opacity 200ms ease;
+  transition: opacity 200ms ease;
 }
 .primarySection h2 { margin-bottom: 12px; }
 .primaryLinks { gap: 6px; }
@@ -182,9 +182,9 @@
 .primaryGrid { grid-column: 1 / -1; }
 .primaryGrid .primaryLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 400px)); column-gap: 56px; justify-items: start; }
 
-/* Hover: the link under the pointer turns the brand purple. */
+/* Hover: the link under the pointer fades to 60%, keeping its colour. */
 @media (hover: hover) and (pointer: fine) {
-  .sectionLinks a:hover { color: #2b108e; opacity: 0.6; }
+  .sectionLinks a:hover { opacity: 0.6; }
 }
 .sectionLinks a:focus-visible { color: #2b108e; outline: 2px solid #2b108e; outline-offset: 3px; border-radius: 4px; }
 

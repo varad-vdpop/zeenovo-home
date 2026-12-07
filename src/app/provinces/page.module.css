@@ -44,7 +44,8 @@
   overflow: hidden;
   border: 1px solid #cfdaff;
   border-radius: 28px;
-  background: linear-gradient(112deg, #fbfbff 0%, #f6f5ff 52%, #fafaff 100%);
+  /* Provinces group colour: a light sky blue (the overview header uses the same, blocks.module.css .tintSky). */
+  background: linear-gradient(112deg, #f7faff 0%, #edf3ff 52%, #f5f8ff 100%);
 }
 
 .heroBackdrop::after {

@@ -63,7 +63,8 @@ function Arrow({ tone = "purple" }: { tone?: "purple" | "white" }) {
 
 /** Page header for utility pages: the hero panel and its texture, without the portrait. */
 function PageHeader({ block }: { block: T.HeroBlock }) {
-  return <section className={`${s.header} ${b.headerCentered}`}>
+  const tint = block.tint === "sky" ? b.tintSky : "";
+  return <section className={`${s.header} ${b.headerCentered} ${tint}`}>
     <HeroPattern anchor="bottom" className={b.headerPattern} />
     <div className={s.headerCopy}>
       {block.eyebrow && <span className={`tag ${b.sectionTag} ${b.heroEyebrow} ${c.heroEnter}`}><span aria-hidden="true">★</span>{block.eyebrow}</span>}
@@ -82,8 +83,12 @@ function Hero({ block }: { block: T.HeroBlock }) {
   const person = people[block.person];
   const extras = block.extras ?? [];
   return <section className={c.hero}>
-    <Image className={c.heroWave} src="/assets/clinical/hero-wave.svg" alt="" width={480} height={819} priority />
-    <Image className={c.heroEllipse} src="/assets/clinical/hero-ellipse.svg" alt="" width={619} height={619} priority />
+    {block.backdrop === "lines"
+      ? <HeroPattern anchor="bottom" className={b.heroLinesRight} />
+      : <>
+        <Image className={c.heroWave} src="/assets/clinical/hero-wave.svg" alt="" width={480} height={819} priority />
+        <Image className={c.heroEllipse} src="/assets/clinical/hero-ellipse.svg" alt="" width={619} height={619} priority />
+      </>}
     <div className={c.heroCopy}>
       {block.eyebrow && <span className={`tag ${b.sectionTag} ${b.heroEyebrow} ${c.heroEnter}`}><span aria-hidden="true">★</span>{block.eyebrow}</span>}
       <h1 className={c.heroEnter}>{lines(block.title)}</h1>

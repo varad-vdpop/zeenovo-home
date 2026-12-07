@@ -1,0 +1,73 @@
+/* The playground around the heroes: notes on the current design, an overview of all eight, and the switcher bar. */
+.page { padding-bottom: 160px; }
+
+.notes { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; width: min(calc(100% - 34px), 1406px); margin: 56px auto 0; padding: 0 64px; }
+.notesTag { color: #8b8592; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.notesHead h2 { margin: 12px 0 0; font-family: var(--font-jakarta), Arial, sans-serif; font-size: 36px; font-weight: 500; letter-spacing: -0.02em; }
+.notesHead p { max-width: 620px; margin: 12px 0 0; color: #55505f; font-size: 17px; line-height: 1.6; }
+.notesList small { color: #8b8592; font-size: 13px; font-weight: 600; }
+.notesList ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.notesList li { padding: 7px 12px; border: 1px solid #e3e1ee; border-radius: 999px; color: #3c3846; font-size: 14px; font-weight: 600; }
+
+.overview { width: min(calc(100% - 34px), 1406px); margin: 72px auto 0; padding: 0 64px; }
+.overview h2 { margin: 0; font-family: var(--font-jakarta), Arial, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.01em; }
+.overviewGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.overviewCard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; border: 1px solid #e3e1ee; border-radius: 18px; background: #fff; color: #16133a; font: inherit; text-align: left; transition: border-color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .overviewCard:hover { border-color: #2b108e; } }
+.overviewCard small { color: #8b8592; font-size: 12px; font-weight: 700; }
+.overviewCard b { font-size: 17px; font-weight: 700; }
+.overviewCard span { color: #55505f; font-size: 13.5px; line-height: 1.5; }
+.overviewOn { border-color: #2b108e; background: #f7f6ff; }
+
+/* The switcher: a solid bar fixed to the bottom of the window. Groups on top, the group's pages below. */
+.dock {
+  position: fixed;
+  z-index: 90;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px;
+  border: 1px solid #dcd9ec;
+  border-radius: 20px;
+  background: #fff;
+  transform: translateX(-50%);
+}
+.dockRow { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.dockRow::-webkit-scrollbar { display: none; }
+.chip, .pageChip { flex: none; height: 34px; padding: 0 13px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: #55505f; font: inherit; font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .chip:hover, .pageChip:hover { background: #f3f1fb; color: #16133a; } }
+.chipOn, .chipOn:hover { background: #2b108e !important; color: #fff !important; }
+.pages { display: flex; flex: 1; justify-content: center; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.pageChip { border-color: #e3e1ee; }
+.pageOn, .pageOn:hover { border-color: #2b108e; background: #efeafd !important; color: #2b108e !important; }
+.stepButton { display: grid; flex: none; width: 34px; height: 34px; place-items: center; border: 1px solid #e3e1ee; border-radius: 11px; background: #fff; color: #2b108e; }
+.stepButton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chip:focus-visible, .pageChip:focus-visible, .stepButton:focus-visible, .overviewCard:focus-visible { outline: 2px solid #2b108e; outline-offset: 2px; }
+
+@media (max-width: 980px) {
+  .notes { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 0 36px; }
+  .overview { padding: 0 36px; }
+  .overviewGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .page { padding-bottom: 150px; }
+  .notes, .overview { width: calc(100% - 20px); margin-top: 40px; padding: 0 10px; }
+  .notesHead h2 { font-size: 28px; }
+  .overviewGrid { grid-template-columns: minmax(0, 1fr); }
+  .dock { bottom: 10px; width: calc(100% - 20px); padding: 8px; border-radius: 16px; }
+  .pages { justify-content: flex-start; }
+}
+
+/* Background row: the group's suggested scene carries a small purple dot. */
+.bgNote { color: #3c3846 !important; }
+.bgNote b { color: #16133a; }
+.dockLabel { flex: none; padding: 0 6px 0 4px; color: #8b8592; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.bgChip { display: inline-flex; flex: none; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 1px solid #e3e1ee; border-radius: 10px; background: #fff; color: #55505f; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .bgChip:hover { border-color: #2b108e; color: #16133a; } }
+.bgOn, .bgOn:hover { border-color: #2b108e; background: #efeafd; color: #2b108e; }
+.suggested { width: 6px; height: 6px; border-radius: 50%; background: #2b108e; }
+.bgChip:focus-visible { outline: 2px solid #2b108e; outline-offset: 2px; }
