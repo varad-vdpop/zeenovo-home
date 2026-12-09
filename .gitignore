@@ -5,3 +5,7 @@ out
 dev.*.log
 .vercel
 .env*
+.neon
+/media
+!.env.example
+.sst

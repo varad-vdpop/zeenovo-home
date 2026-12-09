@@ -1,32 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { asset } from "@/lib/assets";
-import { navigationMenus, type NavigationLink } from "@/lib/navigation";
+import type { AccountLinks, NavigationLink, NavigationMenu } from "@/lib/navigation";
+import type { Footer as FooterContent } from "@/payload-types";
 import styles from "./Footer.module.css";
 import Icon from "@/components/Icon";
 
 type Group = { heading: string; links: readonly NavigationLink[] };
 
-// Every link in the main navigation, grouped the same way. A menu with one section takes the menu's name
-// ("Solutions", not "Solutions for"); menus without a dropdown (Pricing) join the Company group.
-const topLevelLinks = navigationMenus.filter(menu => menu.sections.length === 0).map(menu => ({ label: menu.label, href: menu.href }));
-const navGroups: Group[] = navigationMenus.flatMap(menu => menu.sections.map(section => {
-  const heading = menu.sections.length === 1 ? menu.label : section.label;
-  return { heading, links: heading === "Company" ? [...section.links, ...topLevelLinks] : section.links };
-}));
-
-const logins: Group = {
-  heading: "Logins",
-  links: [
-    { label: "Start Free Trial", href: "https://auth.zeenovo.com/signup" },
-    { label: "Patient Login", href: "https://patient.zeenovo.com/login" },
-    { label: "Pharmacy Login", href: "https://pharmacy.zeenovo.com/login" },
-    { label: "Assure Login", href: "https://assure.zeenovo.com/login" },
-  ],
-};
-
-// One grid cell per group, in navigation order: each row of headings lines up across the footer.
-const groups: Group[] = [...navGroups, logins];
+function footerGroups(navigationMenus: NavigationMenu[], { accounts }: AccountLinks, loginsHeading: string): Group[] {
+  const topLevelLinks = navigationMenus.filter(menu => menu.sections.length === 0).map(menu => ({ label: menu.label, href: menu.href }));
+  const navGroups: Group[] = navigationMenus.flatMap(menu => menu.sections.map(section => {
+    const heading = menu.sections.length === 1 ? menu.label : section.label;
+    return { heading, links: heading === "Company" ? [...section.links, ...topLevelLinks] : section.links };
+  }));
+  return [...navGroups, { heading: loginsHeading, links: [accounts.signup, accounts.patient, accounts.pharmacy, accounts.assure] }];
+}
 
 function FooterLink({ link }: { link: NavigationLink }) {
   return link.href.startsWith("http")
@@ -34,7 +23,8 @@ function FooterLink({ link }: { link: NavigationLink }) {
     : <Link href={link.href}>{link.label}</Link>;
 }
 
-export default function Footer() {
+export default function Footer({ menus, links, content }: { menus: NavigationMenu[]; links: AccountLinks; content: FooterContent }) {
+  const groups = footerGroups(menus, links, content.loginsHeading);
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -46,13 +36,13 @@ export default function Footer() {
               </span>
               <span aria-hidden="true">ZeeNovo</span>
             </Link>
-            <p className={styles.tagline}>Clinical services, safety and booking software for Canadian pharmacies.</p>
+            <p className={styles.tagline}>{content.tagline}</p>
           </div>
           <div className={styles.contact}>
-            <a data-cta className={styles.demo} href="/book-a-demo">
-              Book a Demo<Icon name="arrowRight" size={18} />
+            <a data-cta className={styles.demo} href={links.demo.href}>
+              {links.demo.label}<Icon name="arrowRight" size={18} />
             </a>
-            <a className={styles.email} href="mailto:contact@zeenovo.com">contact@zeenovo.com</a>
+            <a className={styles.email} href={`mailto:${content.email}`}>{content.email}</a>
           </div>
         </div>
 
@@ -68,7 +58,7 @@ export default function Footer() {
         </nav>
 
         <div className={styles.bar}>
-          <p>© 2026 ZeeNovo Health Inc. All rights reserved.</p>
+          <p>{content.copyright}</p>
         </div>
       </div>
 

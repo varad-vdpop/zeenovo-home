@@ -7,7 +7,7 @@ import { animate, LayoutGroup, motion, useMotionValue, useReducedMotion, useTran
 import ScrollFade from "@/components/ScrollFade";
 import Icon from "@/components/Icon";
 import { asset } from "@/lib/assets";
-import c from "@/app/products/clinical/page.module.css";
+import c from "@/components/blocks/styles/clinical.module.css";
 import b from "./blocks.module.css";
 import j from "./journal.module.css";
 import p from "./pricing.module.css";
@@ -15,6 +15,8 @@ import { lines } from "./lines";
 import type * as T from "./types";
 
 type Billing = "monthly" | "yearly";
+type Plan = T.PricingBlock["plans"][number];
+type Addon = T.PricingBlock["addons"][number];
 
 /** Background and line art for each add-on card, borrowed from the home page's compact cards. */
 const addonTones = {
@@ -27,7 +29,7 @@ const money = (value: number) => `C$${value.toFixed(2)}`;
 /** A year's price without trailing zeros: C$199, C$449.99. */
 const yearMoney = (value: number) => `C$${Number.isInteger(value) ? value : value.toFixed(2)}`;
 /** The yearly saving against twelve monthly payments, rounded to a whole percent. */
-const saving = (plans: T.PricingPlan[]) => Math.round(Math.min(...plans.map((plan) => 100 * (1 - plan.yearly / (plan.monthly * 12)))));
+const saving = (plans: Plan[]) => Math.round(Math.min(...plans.map((plan) => 100 * (1 - plan.yearly / (plan.monthly * 12)))));
 
 function Arrow({ tone }: { tone: "purple" | "white" }) {
   return <Image data-cta-icon className={c.arrow} src={tone === "white" ? "/assets/zeenovo-nav-arrow-primary.svg" : "/assets/zeenovo-nav-arrow-outline.svg"} alt="" aria-hidden="true" width={24} height={24} />;
@@ -54,7 +56,7 @@ function CountingMoney({ value }: { value: number }) {
   return <motion.b>{text}</motion.b>;
 }
 
-function Price({ plan, billing }: { plan: T.PricingPlan; billing: Billing }) {
+function Price({ plan, billing }: { plan: Plan; billing: Billing }) {
   const perMonth = billing === "monthly" ? plan.monthly : plan.yearly / 12;
   return <div className={p.price}>
     <p className={p.amount}><CountingMoney value={perMonth} /><small>/ month</small></p>
@@ -77,7 +79,7 @@ function BillingSwitch({ billing, onChange, save }: { billing: Billing; onChange
   </LayoutGroup>;
 }
 
-export default function PricingPage({ block, visuals }: { block: T.PricingBlock; visuals: Record<T.PricingAddon["visual"], ReactNode> }) {
+export default function PricingPage({ block, visuals }: { block: T.PricingBlock; visuals: Record<Addon["visual"], ReactNode> }) {
   const [billing, setBilling] = useState<Billing>("monthly");
 
   return <section className={p.page}>
@@ -100,7 +102,7 @@ export default function PricingPage({ block, visuals }: { block: T.PricingBlock;
           <Arrow tone={plan.featured ? "white" : "purple"} />{plan.action.label}
         </Link>
         <ul className={p.features}>{plan.features.map((feature) => <li key={feature.title} className={feature.plus ? p.plusItem : ""}>
-          <Check plus={feature.plus} />
+          <Check plus={feature.plus ?? false} />
           <span><b>{feature.title}</b>{feature.text && <small>{feature.text}</small>}</span>
         </li>)}</ul>
       </ScrollFade>)}
@@ -108,13 +110,13 @@ export default function PricingPage({ block, visuals }: { block: T.PricingBlock;
 
     <div className={p.after}>
       <ul className={p.facts}>{block.facts.map((fact) => <li key={fact}><Check />{fact}</li>)}</ul>
-      <a className={p.compareLink} href="#compare">Compare all features
+      <a className={p.compareLink} href="#compare">{block.compareLink}
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
       </a>
     </div>
 
     <div className={p.addonsHead}>
-      <span className={`tag ${b.sectionTag}`}><span aria-hidden="true">★</span>Add-ons</span>
+      <span className={`tag ${b.sectionTag}`}><span aria-hidden="true">★</span>{block.addonsTag}</span>
       <h2>{lines(block.addonsTitle)}</h2>
       <p>{block.addonsText}</p>
     </div>
@@ -141,7 +143,7 @@ export default function PricingPage({ block, visuals }: { block: T.PricingBlock;
     </div>
 
     <div className={p.compare} id="compare">
-      <h2>Compare plans</h2>
+      <h2>{block.compareTitle}</h2>
       <div className={p.table} role="table" aria-label="Features in each plan">
         <div className={`${p.row} ${p.tableHead}`} role="row">
           <span role="columnheader"><span className={p.visuallyHidden}>Feature</span></span>
@@ -155,10 +157,10 @@ export default function PricingPage({ block, visuals }: { block: T.PricingBlock;
           <div className={`${p.row} ${p.groupRow}`} role="row"><span role="rowheader">{group.title}</span>{block.plans.map((plan) => <span key={plan.name} className={plan.featured ? p.colFeatured : ""} aria-hidden="true" />)}</div>
           {group.rows.map((row) => <div className={p.row} role="row" key={row.label}>
             <span role="rowheader">{row.label}</span>
-            {row.values.map((value, index) => <span role="cell" key={block.plans[index].name} className={block.plans[index].featured ? p.colFeatured : ""}>
-              {value === true ? <><Check /><span className={p.visuallyHidden}>Included</span></>
-                : value === false ? <><i className={p.dash} aria-hidden="true" /><span className={p.visuallyHidden}>Not included</span></>
-                : value}
+            {block.plans.map((plan, index) => <span role="cell" key={plan.name} className={plan.featured ? p.colFeatured : ""}>
+              {row.values[index] === "yes" ? <><Check /><span className={p.visuallyHidden}>Included</span></>
+                : row.values[index] === "no" ? <><i className={p.dash} aria-hidden="true" /><span className={p.visuallyHidden}>Not included</span></>
+                : row.values[index]}
             </span>)}
           </div>)}
         </div>)}

@@ -4,12 +4,13 @@ import { assurePattern, clinicalPattern, intelligencePattern, magistralBPattern,
 import { inter, styles } from "./SceneUi";
 import { sceneLabels, scenes } from "./sceneScreens";
 import type { CSSProperties } from "react";
+import type { SceneKey } from "./sceneKeys";
 
 // Feature grids where every card shows the screen it describes (sceneScreens.tsx), on a six-column grid: four cards
 // as 2 + 2, five as 2 + 3, six as 3 + 3, seven as 2 + 3 + 2. Every illustration runs the full width of its card and
 // the panels in a row share one height. A voice booking lead card shows the booking screen on a phone instead.
 
-export type SceneFeature = { id: string; title: string; text: string };
+export type SceneFeature = { id: string; screen?: SceneKey | null; title: string; text: string };
 
 const layouts: Record<number, number[]> = {
   4: [3, 3, 3, 3],
@@ -46,7 +47,7 @@ export default function SceneBento({ label, features }: { label: string; feature
   return <PlayScope className={styles.grid}>
     {features.map((feature, index) => {
       const lead = index === 0;
-      const voice = feature.id === "voiceBooking";
+      const voice = feature.screen === "voiceBooking";
       const style = { "--span": spans[index], "--span-md": spanMd(index) } as CSSProperties;
       const className = [styles.card, lead ? styles.lead : tones[(index - 1) % tones.length], voice ? (lead ? styles.leadVoice : styles.voiceCard) : "", voice && lead && spans[0] === 2 ? styles.leadVoiceNarrow : ""].join(" ");
       const placed = voice ? undefined : lead ? leadPattern : cardPatterns[(index - 1) % cardPatterns.length];
@@ -57,10 +58,10 @@ export default function SceneBento({ label, features }: { label: string; feature
           <p>{feature.text}</p>
         </div>
         {voice
-          ? <div className={styles.phone}><VoicePhoneArt label={sceneLabels[feature.id] ?? feature.title} tone={lead ? "light" : "dark"} /></div>
-          : <div className={`${styles.scene} ${inter.className}`} role="img" aria-label={sceneLabels[feature.id] ?? feature.title} data-scene={feature.id}>
+          ? <div className={styles.phone}><VoicePhoneArt label={feature.screen ? sceneLabels[feature.screen] : feature.title} tone={lead ? "light" : "dark"} /></div>
+          : <div className={`${styles.scene} ${inter.className}`} role="img" aria-label={feature.screen ? sceneLabels[feature.screen] : feature.title} data-scene={feature.screen ?? undefined}>
             {placed && <span className={styles.patternLayer}><PatternLines {...placed} /></span>}
-            {scenes[feature.id]}
+            {feature.screen && scenes[feature.screen]}
           </div>}
       </article>;
     })}

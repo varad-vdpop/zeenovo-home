@@ -1,0 +1,12 @@
+.exit {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #21058f;
+  color: #fff;
+  font: 600 14px var(--font-jakarta), Arial, sans-serif;
+  box-shadow: 0 8px 24px rgb(33 5 143 / 0.25);
+}

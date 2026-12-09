@@ -8,10 +8,10 @@ import type { CSSProperties } from "react";
 
 type FinalCtaProps = {
   id?: string;
-  actionHref?: string;
-  eyebrow?: string;
-  heading?: React.ReactNode;
-  actionLabel?: string;
+  actionHref: string;
+  eyebrow: string;
+  heading: React.ReactNode;
+  actionLabel: string;
   /** One line under the heading. The visuals move down to make room. */
   text?: string;
   variant?: "default" | "clinical";
@@ -20,10 +20,10 @@ type FinalCtaProps = {
 
 export default function FinalCta({
   id = "contact",
-  actionHref = "/book-a-demo",
-  eyebrow = "Get started",
-  heading = <>See ZeeNovo with<br className={styles.desktopBreak} /> your own services.</>,
-  actionLabel = "Book a Demo",
+  actionHref,
+  eyebrow,
+  heading,
+  actionLabel,
   text,
   variant = "default",
   animated = false,

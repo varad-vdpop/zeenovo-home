@@ -1,0 +1,232 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Deploy role for the ZeeNovo website (SST + Payload CMS). Used by GitHub Actions and by the YBM developer.
+
+Parameters:
+  DeveloperAccountId:
+    Type: String
+    AllowedPattern: "^[0-9]{12}$"
+    Description: AWS account ID of the YBM developer allowed to assume this role
+  GitHubRepository:
+    Type: String
+    AllowedPattern: "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    Description: GitHub repository (owner/name) allowed to deploy, e.g. ybm-labs/zeenovo-home
+  CreateGitHubOidcProvider:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+    Description: Set to false if token.actions.githubusercontent.com already exists in IAM > Identity providers
+
+Conditions:
+  ShouldCreateOidcProvider: !Equals [!Ref CreateGitHubOidcProvider, "true"]
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: ShouldCreateOidcProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+        - 1c58a3a8518e8759bf075b76b750d4f2df264fcd
+
+  AppBoundary:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: zeenovo-home-boundary
+      Description: The most any role created by the website deploy can ever do.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AppData
+            Effect: Allow
+            Action: [s3:*, sqs:*, dynamodb:*, lambda:InvokeFunction]
+            Resource:
+              - arn:aws:s3:::zeenovo-home-*
+              - arn:aws:s3:::zeenovo-home-*/*
+              - !Sub arn:aws:sqs:*:${AWS::AccountId}:zeenovo-home-*
+              - !Sub arn:aws:dynamodb:*:${AWS::AccountId}:table/zeenovo-home-*
+              - !Sub arn:aws:lambda:*:${AWS::AccountId}:function:zeenovo-home-*
+          - Sid: AppRuntime
+            Effect: Allow
+            Action:
+              - logs:CreateLogGroup
+              - logs:CreateLogStream
+              - logs:PutLogEvents
+              - ses:SendEmail
+              - ses:SendRawEmail
+              - ec2:CreateNetworkInterface
+              - ec2:DeleteNetworkInterface
+              - ec2:AttachNetworkInterface
+              - ec2:ModifyNetworkInterfaceAttribute
+              - ec2:AssignPrivateIpAddresses
+              - ec2:UnassignPrivateIpAddresses
+              - ec2:Describe*
+              - ssm:UpdateInstanceInformation
+              - ssm:ListAssociations
+              - ssm:ListInstanceAssociations
+              - ssm:GetDocument
+              - ssm:DescribeDocument
+              - ssmmessages:*
+              - ec2messages:*
+              - xray:PutTraceSegments
+              - xray:PutTelemetryRecords
+            Resource: "*"
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: zeenovo-deploy
+      MaxSessionDuration: 7200
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: GitHubActions
+            Effect: Allow
+            Principal:
+              Federated: !Sub arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+              StringLike:
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepository}:*
+          - Sid: Developer
+            Effect: Allow
+            Principal:
+              AWS: !Sub arn:aws:iam::${DeveloperAccountId}:root
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: zeenovo-deploy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Identity
+                Effect: Allow
+                Action: sts:GetCallerIdentity
+                Resource: "*"
+              - Sid: SstBootstrap
+                Effect: Allow
+                Action: [s3:*, ssm:GetParameter, ssm:PutParameter, ssm:DeleteParameter, ecr:*]
+                Resource:
+                  - arn:aws:s3:::sst-state-*
+                  - arn:aws:s3:::sst-state-*/*
+                  - arn:aws:s3:::sst-asset-*
+                  - arn:aws:s3:::sst-asset-*/*
+                  - arn:aws:ssm:*:*:parameter/sst/*
+                  - arn:aws:ecr:*:*:repository/sst-asset*
+              - Sid: EcrLogin
+                Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: "*"
+              - Sid: AppResources
+                Effect: Allow
+                Action: [s3:*, lambda:*, sqs:*, dynamodb:*, logs:*, secretsmanager:*]
+                Resource:
+                  - arn:aws:s3:::zeenovo-home-*
+                  - arn:aws:s3:::zeenovo-home-*/*
+                  - arn:aws:lambda:*:*:function:zeenovo-home-*
+                  - arn:aws:sqs:*:*:zeenovo-home-*
+                  - arn:aws:dynamodb:*:*:table/zeenovo-home-*
+                  - arn:aws:logs:*:*:log-group:/aws/lambda/zeenovo-home-*
+                  - arn:aws:secretsmanager:*:*:secret:zeenovo-home-*
+              - Sid: LambdaQueueTriggers
+                Effect: Allow
+                Action:
+                  - lambda:CreateEventSourceMapping
+                  - lambda:GetEventSourceMapping
+                  - lambda:UpdateEventSourceMapping
+                  - lambda:DeleteEventSourceMapping
+                  - lambda:ListEventSourceMappings
+                  - logs:DescribeLogGroups
+                Resource: "*"
+              - Sid: AppRolesReadAndPass
+                Effect: Allow
+                Action:
+                  - iam:GetRole
+                  - iam:UpdateRole
+                  - iam:TagRole
+                  - iam:UntagRole
+                  - iam:DeleteRole
+                  - iam:UpdateAssumeRolePolicy
+                  - iam:GetRolePolicy
+                  - iam:ListRolePolicies
+                  - iam:ListAttachedRolePolicies
+                  - iam:ListInstanceProfilesForRole
+                  - iam:PassRole
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/zeenovo-home-*
+              - Sid: AppRolesOnlyWithBoundary
+                Effect: Allow
+                Action: [iam:CreateRole, iam:PutRolePolicy, iam:DeleteRolePolicy]
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/zeenovo-home-*
+                Condition:
+                  StringEquals:
+                    iam:PermissionsBoundary: !Ref AppBoundary
+              - Sid: AppRoleManagedPolicies
+                Effect: Allow
+                Action: [iam:AttachRolePolicy, iam:DetachRolePolicy]
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/zeenovo-home-*
+                Condition:
+                  StringEquals:
+                    iam:PermissionsBoundary: !Ref AppBoundary
+                  ArnEquals:
+                    iam:PolicyARN:
+                      - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+                      - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+                      - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+              - Sid: AppInstanceProfiles
+                Effect: Allow
+                Action:
+                  - iam:CreateInstanceProfile
+                  - iam:DeleteInstanceProfile
+                  - iam:GetInstanceProfile
+                  - iam:TagInstanceProfile
+                  - iam:AddRoleToInstanceProfile
+                  - iam:RemoveRoleFromInstanceProfile
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:instance-profile/zeenovo-home-*
+              - Sid: RdsServiceRole
+                Effect: Allow
+                Action: iam:CreateServiceLinkedRole
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    iam:AWSServiceName: rds.amazonaws.com
+              - Sid: CdnCertificateDns
+                Effect: Allow
+                Action:
+                  - cloudfront:*
+                  - cloudfront-keyvaluestore:*
+                  - acm:RequestCertificate
+                  - acm:DescribeCertificate
+                  - acm:DeleteCertificate
+                  - acm:AddTagsToCertificate
+                  - acm:ListTagsForCertificate
+                  - route53:ListHostedZones
+                  - route53:ListHostedZonesByName
+                  - route53:GetHostedZone
+                  - route53:ListResourceRecordSets
+                  - route53:ChangeResourceRecordSets
+                  - route53:GetChange
+                Resource: "*"
+              - Sid: NetworkDatabaseEmail
+                Effect: Allow
+                Action: [ec2:*, rds:*, ses:*]
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    aws:RequestedRegion: ca-central-1
+              - Sid: RdsEncryption
+                Effect: Allow
+                Action: [kms:DescribeKey, kms:CreateGrant]
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    kms:ViaService: rds.ca-central-1.amazonaws.com
+
+Outputs:
+  RoleArn:
+    Description: Send this ARN to YBM
+    Value: !GetAtt DeployRole.Arn
+  BoundaryArn:
+    Description: Every role the deploy creates carries this permissions boundary
+    Value: !Ref AppBoundary

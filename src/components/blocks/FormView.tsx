@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useActionState, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import f from "./form.module.css";
+import { submitForm, type FormState } from "./submitForm";
 import type { FormBlock } from "./types";
 
 // A form in the shadcn/ui style: the form's own title and description, labelled fields in two columns, checkboxes as
 // bordered options and a full-width submit button.
-// Review build only: the form validates and shows the success message, but sends nothing.
-// Wire it to ZeeNovo's CRM or email endpoint before launch.
-
 const placeholders: Record<string, string> = { email: "you@yourpharmacy.ca", tel: "(416) 555-0100" };
 
 /** A dropdown in the shadcn/ui style: a trigger showing the choice, and a list of options in a card that opens under
@@ -57,42 +55,43 @@ function Select({ name, options }: { name: string; options: string[] }) {
   </div>;
 }
 
-export default function FormView({ block }: { block: FormBlock }) {
-  const [sent, setSent] = useState(false);
+const idle: FormState = { status: "idle" };
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSent(true);
-  }
+export default function FormView({ block, pageId }: { block: FormBlock; pageId: number }) {
+  const [state, action, pending] = useActionState(submitForm, idle);
 
-  return <form className={f.card} onSubmit={onSubmit}>
+  return <form className={f.card} action={action}>
+    <input type="hidden" name="$page" value={pageId} />
+    <input type="hidden" name="$block" value={block.id ?? ""} />
+    <label className={f.trap} aria-hidden="true">Website<input name="$website" tabIndex={-1} autoComplete="off" /></label>
     <div className={f.cardHead}>
-      <h2>{block.formTitle ?? "Your details"}</h2>
+      <h2>{block.formTitle || "Your details"}</h2>
       {block.formDescription && <p>{block.formDescription}</p>}
     </div>
     <div className={f.fields}>
       {block.fields.map((field) => {
-        if (field.kind === "checks") {
-          return <fieldset key={field.label} className={`${f.item} ${f.full}`}><legend className={f.label}>{field.label}</legend>
+        if (field.blockType === "formChecks") {
+          return <fieldset key={field.id ?? field.label} className={`${f.item} ${f.full}`}><legend className={f.label}>{field.label}</legend>
             <div className={f.options} style={{ marginTop: 8 }}>{field.options.map((option) => <label key={option} className={f.option}><input type="checkbox" name={field.label} value={option} />{option}</label>)}</div>
           </fieldset>;
         }
-        const full = field.kind === "textarea" || !("half" in field && field.half);
-        const optional = "optional" in field && field.optional;
-        const Wrapper = field.kind === "select" ? "div" : "label";
-        return <Wrapper key={field.label} className={`${f.item} ${full ? f.full : ""}`}>
+        const full = field.blockType === "formTextarea" || !field.half;
+        const optional = field.blockType !== "formSelect" && Boolean(field.optional);
+        const Wrapper = field.blockType === "formSelect" ? "div" : "label";
+        return <Wrapper key={field.id ?? field.label} className={`${f.item} ${full ? f.full : ""}`}>
           <span className={f.label}>{field.label}{optional && <small>Optional</small>}</span>
-          {field.kind === "select"
+          {field.blockType === "formSelect"
             ? <Select name={field.label} options={field.options} />
-            : field.kind === "textarea"
+            : field.blockType === "formTextarea"
               ? <textarea className={`${f.input} ${f.textarea}`} name={field.label} required={!optional} />
               : <input className={f.input} type={field.kind} name={field.label} required={!optional} placeholder={placeholders[field.kind]} autoComplete={field.kind === "email" ? "email" : field.kind === "tel" ? "tel" : undefined} />}
         </Wrapper>;
       })}
     </div>
     {block.consent && <p className={f.consent}>{block.consent}</p>}
-    {sent
+    {state.status === "error" && <p className={f.error} role="alert">{state.message}</p>}
+    {state.status === "sent"
       ? <p className={f.sent} role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>{block.success}</p>
-      : <button className={f.submit} type="submit">{block.submit}</button>}
+      : <button className={f.submit} type="submit" disabled={pending}>{block.submit}</button>}
   </form>;
 }
