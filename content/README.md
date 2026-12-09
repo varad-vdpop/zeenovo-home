@@ -38,7 +38,7 @@ Magistral now uses real scope. Open item 5 below is resolved.
 
 ## Review build
 
-Every sitemap page exists locally. Pages are assembled by `src/components/blocks/BlockPage.tsx` from copy in `src/content/pages/*.ts`. Province pages use `src/app/provinces/ProvincePage.tsx`. Where the page files and the `0x-*.md` drafts differ, the page files are current.
+Every sitemap page exists in the CMS (`/admin`), built from the section blocks in `src/payload/blocks`. Where the CMS and the `0x-*.md` drafts differ, the CMS is current.
 
 **Approved sections, reused as designed:** photo hero, solution hero, quote cards, numbered capability cards, step cards, wave strip, Workflow and Follow-up sections, two-card section, results counters, closing CTA.
 
@@ -59,8 +59,8 @@ Rules the pages follow:
 - A feature is described once per page. The full list lives on the hub page; module pages show their own key features.
 - No section type appears twice in a row.
 - No reviewer notes or bracketed placeholders appear on a page. Open questions live in the list at the end of this file. The only exception is `/blog/sample-article`, which is the article template.
-- **Feature descriptions** live in one place, `src/content/features.json`. After changing features, run `python3 -I scripts/check-features.py`: it fails if any feature is missing from the site, and regenerates `09-features.md`.
-- Forms validate and show the success message but send nothing.
+- **Feature descriptions** live in one place, the Features collection in the CMS (`/admin/collections/features`). Feature sections on pages pick from it.
+- Form submissions are saved in the CMS (Form submissions) and emailed to the addresses in Site settings.
 - Magistral copy is placeholder until ZeeNovo confirms the product.
 
 ## Voice

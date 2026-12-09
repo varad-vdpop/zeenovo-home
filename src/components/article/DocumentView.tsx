@@ -22,20 +22,20 @@ export default function DocumentView({ block }: { block: DocumentBlock }) {
       <ArticleToc sections={sections.map(({ id, title }) => ({ id, title }))} />
       <article className={styles.body}>
         {block.intro && <p className={styles.lead}>{linkEmails(block.intro)}</p>}
-        {block.summary && <div className={styles.summary}>
+        {block.summary?.length ? <div className={styles.summary}>
           <strong>In plain language</strong>
           <ul>{block.summary.map((line) => <li key={line}>{line}</li>)}</ul>
-        </div>}
+        </div> : null}
         {sections.map((section) => <section key={section.id} id={section.id}>
           <h2>{section.title}</h2>
           {section.body && <p>{linkEmails(section.body)}</p>}
-          {section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
-          {section.table && <div className={styles.tableWrap}>
+          {section.list?.length ? <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+          {section.table?.columns?.length && section.table.rows?.length ? <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-              <tbody>{section.table.rows.map((row) => <tr key={row.join("|")}>{row.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+              <tbody>{section.table.rows.map((row) => <tr key={row.id ?? row.cells.join("|")}>{row.cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
             </table>
-          </div>}
+          </div> : null}
         </section>)}
         {block.note && <p className={styles.note}>{block.note}</p>}
       </article>

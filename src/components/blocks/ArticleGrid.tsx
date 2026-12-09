@@ -5,7 +5,7 @@ import { useState } from "react";
 import s from "./sections.module.css";
 import { ArrowLabel } from "@/components/Icon";
 
-export type Article = { tag: string; title: string; text: string; meta?: string; href?: string };
+export type Article = { tag: string; title: string; text: string; meta?: string | null; href?: string | null };
 
 /** Card grid for articles, case studies, guides and updates, with an optional category filter.
     The category is the first part of each item's tag ("Category · Note"). */

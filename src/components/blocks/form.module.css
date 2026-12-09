@@ -48,6 +48,8 @@ legend.label { padding: 0; }
 .submit:active { transform: scale(.98); }
 .submit:focus-visible { outline: 2px solid #3f51d8; outline-offset: 2px; }
 .sent { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #bfe6cf; border-radius: 8px; background: #eefaf3; color: #12632f; font-size: 14px; font-weight: 500; }
+.error { margin: 0; color: #b42318; font-size: 14px; font-weight: 500; }
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .sent svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 /* Sent: the confirmation settles into the button's place, then its tick draws itself. */
 @media (prefers-reduced-motion: no-preference) {

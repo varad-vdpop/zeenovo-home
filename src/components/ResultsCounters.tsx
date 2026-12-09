@@ -4,20 +4,13 @@ import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 import { counterTransition } from "@/lib/motion";
 import styles from "./ResultsCounters.module.css";
+import type { HomeResultsBlock } from "@/payload-types";
 
-// A result with `text` is a word, not a number: it is shown as is, without the count-up.
-type Result = { value: number; prefix: string; suffix: string; label: string; text?: string };
+type Result = HomeResultsBlock["results"][number];
 
-const results: readonly Result[] = [
-  { value: 28, prefix: "", suffix: "", label: "minor ailments supported" },
-  { value: 1, prefix: "<", suffix: " day", label: "to set up" },
-  { value: 0, prefix: "", suffix: "", label: "users on every plan", text: "Unlimited" },
-  { value: 15, prefix: "", suffix: " min", label: "saved per incident report" },
-];
+const display = (result: Result, progress = 1) => result.word || `${result.prefix ?? ""}${Math.round(result.value * progress)}${result.suffix ?? ""}`;
 
-const display = (result: Result, progress = 1) => result.text ?? `${result.prefix}${Math.round(result.value * progress)}${result.suffix}`;
-
-export default function ResultsCounters() {
+export default function ResultsCounters({ results }: { results: Result[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const numberRefs = useRef<(HTMLElement | null)[]>([]);
   const progress = useRef(0);
@@ -49,7 +42,7 @@ export default function ResultsCounters() {
       onComplete: () => update(1),
     });
     return () => controls.stop();
-  }, [inView, reduceMotion]);
+  }, [inView, reduceMotion, results]);
 
   return <section ref={sectionRef} className="stats" aria-label="ZeeNovo results">
     {results.map((result, index) => <div key={result.label}>

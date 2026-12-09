@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import j from "./journal.module.css";
 
-export type JournalItem = { tag: string; title: string; text: string; meta?: string; href?: string };
+export type JournalItem = { tag: string; title: string; text: string; meta?: string | null; href?: string | null };
 
 /** Index page for the blog, guides, case studies, roadmap and changelog: a centred title and description on the page
     background, optional category pills, then the items in a three-column grid. The category is the first part of

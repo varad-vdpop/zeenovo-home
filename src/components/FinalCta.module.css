@@ -106,7 +106,6 @@
   .cta { width: calc(100% - 40px); height: 540px; margin-bottom: 40px; border-radius: 25px; }
   .heading { gap: 15px; padding: 28px 14px 0; }
   .heading h2 { max-width: 360px; font-size: clamp(27px, 7.4vw, 35px); line-height: 1.2; }
-  .desktopBreak { display: none; }
   .action { height: 42px; font-size: 14px; }
   .text { max-width: 340px; font-size: 15px; }
   .withText { height: 610px; }

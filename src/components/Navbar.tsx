@@ -6,19 +6,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { asset } from "@/lib/assets";
-import { navigationMenus, type NavigationMenu } from "@/lib/navigation";
+import type { AccountLinks, NavigationMenu } from "@/lib/navigation";
 import NavLogo from "./NavLogo";
 import styles from "./Navbar.module.css";
 
-// The same sign-in and sign-up addresses as the footer's Logins column.
-const LOGIN = {
-  patient: "https://patient.zeenovo.com/login",
-  pharmacy: "https://pharmacy.zeenovo.com/login",
-  signup: "https://auth.zeenovo.com/signup",
-};
-
-// Menus in the order they sit in the bar: switching to one further right slides its content in from the right.
-const MENU_ORDER = navigationMenus.map((menu) => menu.label);
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 function FigmaArrow({ primary = false, direction = "up" }: { primary?: boolean; direction?: "up" | "right" | "left" }) {
@@ -35,7 +26,8 @@ function FigmaArrow({ primary = false, direction = "up" }: { primary?: boolean; 
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ menus: navigationMenus, links: { demo, accounts } }: { menus: NavigationMenu[]; links: AccountLinks }) {
+  const MENU_ORDER = navigationMenus.map((menu) => menu.label);
   const navbarRef = useRef<HTMLElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const mobileOverlayRef = useRef<HTMLDivElement>(null);
@@ -234,15 +226,15 @@ export default function Navbar() {
       </div>
 
       <div className={styles.actions} onMouseEnter={() => setActiveMenu(null)}>
-        <a className={styles.patientLogin} href={LOGIN.patient}>Patient Login</a>
-        <a data-cta className={styles.pharmacyLogin} href={LOGIN.pharmacy}>
+        <a className={styles.patientLogin} href={accounts.patient.href}>{accounts.patient.label}</a>
+        <a data-cta className={styles.pharmacyLogin} href={accounts.pharmacy.href}>
           <FigmaArrow />
-          <span>Pharmacy Login</span>
+          <span>{accounts.pharmacy.label}</span>
           <Image className={styles.loginStroke} src={asset.navbarLoginStroke} alt="" width={169} height={49} />
         </a>
-        <a data-cta className={styles.register} href={LOGIN.signup}>
+        <a data-cta className={styles.register} href={accounts.signup.href}>
           <FigmaArrow primary />
-          <span>Start Free Trial</span>
+          <span>{accounts.signup.label}</span>
         </a>
       </div>
 
@@ -352,11 +344,11 @@ export default function Navbar() {
                       {navigationMenus.filter((menu) => menu.sections.length === 0).map((menu) => (
                         <Link className={styles.mobileCategory} href={menu.href} key={menu.label} onClick={closeMobile}>{menu.label}</Link>
                       ))}
-                      <Link data-cta className={styles.mobileDemo} href="/book-a-demo" onClick={closeMobile}>Book a Demo<FigmaArrow primary /></Link>
+                      <Link data-cta className={styles.mobileDemo} href={demo.href} onClick={closeMobile}>{demo.label}<FigmaArrow primary /></Link>
                       <div className={styles.mobileActions}>
-                        <a href={LOGIN.patient}>Patient Login</a>
-                        <a href={LOGIN.pharmacy}>Pharmacy Login</a>
-                        <a href={LOGIN.signup}>Start Free Trial</a>
+                        <a href={accounts.patient.href}>{accounts.patient.label}</a>
+                        <a href={accounts.pharmacy.href}>{accounts.pharmacy.label}</a>
+                        <a href={accounts.signup.href}>{accounts.signup.label}</a>
                       </div>
                     </>
                   )}

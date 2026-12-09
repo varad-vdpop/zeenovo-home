@@ -2,9 +2,17 @@ import { Fragment, type ReactNode } from "react";
 
 /** Splits "Line one / line two" into lines, as in the approved headings. */
 export function lines(text: string): ReactNode {
+  return breakLines(text, keepHyphens);
+}
+
+export function paragraphLines(text: string): ReactNode {
+  return breakLines(text, (part) => part);
+}
+
+function breakLines(text: string, renderPart: (part: string) => ReactNode): ReactNode {
   const parts = text.split(" / ");
   // The space after <br /> keeps words apart on mobile, where the approved styles hide line breaks.
-  return parts.map((part, index) => <Fragment key={index}>{keepHyphens(part)}{index < parts.length - 1 && <><br />{" "}</>}</Fragment>);
+  return parts.map((part, index) => <Fragment key={index}>{renderPart(part)}{index < parts.length - 1 && <><br />{" "}</>}</Fragment>);
 }
 
 /** Keeps hyphenated words such as "follow-up" or "de-identified" on one line, so a heading never breaks at the hyphen. */

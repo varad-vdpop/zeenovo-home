@@ -1,16 +1,14 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import type { SceneKey } from "./sceneKeys";
 import { Avatar, Badge, Bars, Button, Checkbox, Combobox, DatePicker, Field, Flag, Glyph, Head, Input, Radios, Rows, Segment, Select, Stat, Suggestion, Switch, styles } from "./SceneUi";
-
-// The screens drawn in SceneBento cards, keyed by feature id (src/content/features.json), with a description of each
-// for screen readers. People, dates, medicines, devices and numbers are sample data.
 
 const followup = [
   { q: "How are your symptoms now?", options: ["Resolved", "Improved", "No change"], a: "Improved" },
   { q: "Did you use the treatment as advised?", options: ["Every day", "Some days", "Not yet"], a: "Every day" },
 ];
 
-const portalScenes: Record<string, ReactNode> = {
+const portalScenes = {
   patientLogins: <div className={styles.panel}>
     <Field label="Email"><Input lead="mail" value="priya.shah@email.com" /></Field>
     <Field label="Password"><Input lead="lock" value="••••••••••••" /></Field>
@@ -75,9 +73,9 @@ const portalScenes: Record<string, ReactNode> = {
       </span>
     </span>
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
-const minorScenes: Record<string, ReactNode> = {
+const minorScenes = {
   medicineSig: <div className={styles.panel}>
     <p className={styles.panelHead}>Allergic rhinitis<small>Your saved directions</small></p>
     <Field label="Medicine and directions"><Select open value="Cetirizine 10 mg · 1 tablet once daily" options={["Cetirizine 10 mg · 1 tablet once daily", "Loratadine 10 mg · 1 tablet once daily", "Fluticasone spray · 2 sprays per nostril daily"]} /></Field>
@@ -111,9 +109,9 @@ const minorScenes: Record<string, ReactNode> = {
       <span className={styles.segment}><i>1</i><i>2</i><i className={styles.segmentOn}>3</i></span>
     </Field>
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
-const portalLabels: Record<string, string> = {
+const portalLabels = {
   medicineSig: "Choosing saved directions for allergic rhinitis",
   customDrug: "Searching for a medicine, with two of the pharmacy's own custom medicines in the list, then entering directions",
   selfCare: "Self-care suggested for a common cold and fever",
@@ -125,10 +123,10 @@ const portalLabels: Record<string, string> = {
   portalReminders: "Answering two follow-up questions by choosing one answer each",
   portalDoseReplies: "Booking the second vaccine dose for Monday, February 15 at 11:00 am on a calendar",
   patientProfile: "The patient's own profile in the portal, with their details and their family physician, Dr. Daniel Reyes of Elm Street Family Health",
-};
+} satisfies Partial<Record<SceneKey, string>>;
 
 // Vaccinations ("Public immunization at clinic speed")
-const vaccinationScenes: Record<string, ReactNode> = {
+const vaccinationScenes = {
   // The visit on one screen: who it is for, screening and consent done, route and site, and the button that closes it.
   // The panel runs off the card's bottom edge, so its bottom corners are square.
   quickVaccineFlow: <div className={`${styles.panel} ${styles.bleed}`}>
@@ -197,10 +195,10 @@ const vaccinationScenes: Record<string, ReactNode> = {
     <Field label="Service"><Select value="Flu vaccine" pick={["Flu vaccine", "COVID-19 vaccine", "Shingrix"]} up /></Field>
     <span className={styles.muted2}>Added to today's calendar, beside online bookings.</span>
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
 // Dose reminders ("More completed dose series")
-const reminderScenes: Record<string, ReactNode> = {
+const reminderScenes = {
   // The patient's inbox with the dose reminder at the top, unread, among their other mail. It runs off the card's
   // bottom edge.
   doseReminders: <div className={styles.rmailStage}>
@@ -247,10 +245,10 @@ const reminderScenes: Record<string, ReactNode> = {
       { title: "Dose 1 confirmation", detail: "Sent Dec 15", lead: <span className={styles.tile}><Glyph name="mail" /></span>, status: "Delivered", tone: "info" },
     ]} />
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
 // Point-of-care testing ("Testing that stays with the visit")
-const testingScenes: Record<string, ReactNode> = {
+const testingScenes = {
   poct: <div className={styles.panel}>
     <Head title="Blood glucose" note="Priya Shah" />
     <span className={styles.pair}>
@@ -314,10 +312,10 @@ const testingScenes: Record<string, ReactNode> = {
     <span className={styles.resultMailFile}><span className={styles.pdf}>PDF</span><span><b>blood-glucose-report.pdf</b><small>84 KB</small></span></span>
     <span className={styles.mailActions}><span><Glyph name="reply" />Reply</span><span><Glyph name="forward" />Forward</span></span>
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
 // Appointments ("Start with the patients you already have")
-const appointmentScenes: Record<string, ReactNode> = {
+const appointmentScenes = {
   csvImport: <div className={styles.panel}>
     <span className={styles.split}>
       <span className={`${styles.splitCol} ${styles.uploadCol}`}>
@@ -377,10 +375,10 @@ const appointmentScenes: Record<string, ReactNode> = {
       { title: "Sat, Dec 12 · 10:30 am", detail: "First open time", status: "Booked", tone: "ok" },
     ]} />
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
 // Assure analytics ("What the dashboard shows you")
-const analyticsScenes: Record<string, ReactNode> = {
+const analyticsScenes = {
   // Assure Analytics' own charts, as on the Incident Reporting page: incidents by month, discovery, and the
   // follow-up and safety scores.
   trendDashboards: <div className={styles.panel}>
@@ -426,10 +424,10 @@ const analyticsScenes: Record<string, ReactNode> = {
     <span className={styles.ringMetric}><small>Follow-up Success Rate</small><span className={styles.ring} style={{ "--fill": "#3b309d", "--track": "#d9d6fb", "--deg": "270deg" } as CSSProperties}><b>75%</b></span></span>
     <span className={styles.ringMetric}><small>Pharmacy Safety Score</small><span className={styles.ring} style={{ "--fill": "#f6c592", "--track": "#fde8d3", "--deg": "166deg" } as CSSProperties}><b>46/100</b></span></span>
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
 // Incident reporting case management ("From the report to the fix")
-const incidentScenes: Record<string, ReactNode> = {
+const incidentScenes = {
   // Laid out like Assure's report screens: the risk score, the gaps the 5 Whys found, and the action plan they require.
   rca: <div className={styles.panel}>
     <Head title="INC-0214" note="Wrong strength dispensed" />
@@ -474,7 +472,7 @@ const incidentScenes: Record<string, ReactNode> = {
       { title: "Staff involved", detail: "Hidden in shared reports", lead: <span className={styles.tile}><Glyph name="eyeOff" /></span> },
     ]} />
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
 // Multi-location groups privacy ("The same privacy rules on every screen")
 // The enterprise dashboard's own pieces: the province map, the member pharmacy table, bar breakdowns and the hidden
@@ -489,7 +487,7 @@ const EntBars = ({ rows }: { rows: [string, string | null, number][] }) => <span
   </span>)}
 </span>;
 
-const privacyScenes: Record<string, ReactNode> = {
+const privacyScenes = {
   minimumCohort: <div className={`${styles.panel} ${styles.ent}`}>
     <span className={styles.entHead}><b>Services by province</b><small>Completed services this month, by province.</small></span>
     <span className={styles.entMap}>
@@ -556,10 +554,10 @@ const privacyScenes: Record<string, ReactNode> = {
       </span>)}
     </span>
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
 // Pharmacy owners ("The numbers and controls owners ask for")
-const ownerScenes: Record<string, ReactNode> = {
+const ownerScenes = {
   performanceView: <div className={styles.panel}>
     <Stat label="Estimated revenue · November" value="$18,420" note="+12% on October" />
     <Bars unit="$" rows={[["Minor ailments", 9180], ["Vaccinations", 6240], ["Med reviews", 3000]]} />
@@ -608,10 +606,10 @@ const ownerScenes: Record<string, ReactNode> = {
     <Checkbox checked label="Choose your services" />
     <Checkbox label="Open your calendar for booking" />
   </div>,
-};
+} satisfies Partial<Record<SceneKey, ReactNode>>;
 
 
-const moreLabels: Record<string, string> = {
+const moreLabels = {
   quickVaccineFlow: "Quick Complete for a publicly funded flu vaccine: screening and consent done, route and site filled in, and the Complete appointment button",
   vaccineAutofill: "Saved vaccine preferences for the season: vaccine, lot and expiry fill in on every visit",
   vaccineEditVisit: "Changing the injection site for one visit without changing the saved preference",
@@ -654,7 +652,7 @@ const moreLabels: Record<string, string> = {
   correctiveActions: "Items needing attention: a monthly CQI meeting overdue by 3 days and a draft incident report",
   unlimitedUsers: "Team members with their roles and an invite button",
   quickSetup: "A three-step setup checklist, two steps done on day one",
-};
+} satisfies Partial<Record<SceneKey, string>>;
 
-export const scenes: Record<string, ReactNode> = { ...portalScenes, ...minorScenes, ...vaccinationScenes, ...reminderScenes, ...testingScenes, ...appointmentScenes, ...analyticsScenes, ...incidentScenes, ...privacyScenes, ...ownerScenes };
-export const sceneLabels: Record<string, string> = { ...portalLabels, ...moreLabels };
+export const scenes: Record<SceneKey, ReactNode> = { ...portalScenes, ...minorScenes, ...vaccinationScenes, ...reminderScenes, ...testingScenes, ...appointmentScenes, ...analyticsScenes, ...incidentScenes, ...privacyScenes, ...ownerScenes };
+export const sceneLabels: Record<SceneKey, string> = { ...portalLabels, ...moreLabels };
