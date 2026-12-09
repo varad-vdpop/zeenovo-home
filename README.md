@@ -18,6 +18,10 @@ After changing a collection, global or block in `src/payload`, run `npm run gene
 
 `next build` does not connect to the database, but `DATABASE_URL` and `PAYLOAD_SECRET` must be set (any value works for a build).
 
+## First deploy to a new stage
+
+`sst deploy` creates an empty database. Until it is seeded, every page returns 404 and the navigation is empty. Seed it once, before sending traffic: run `npx sst tunnel` for the stage, then `NODE_ENV=production npm run seed` with that stage's `DATABASE_URL` and `PAYLOAD_SECRET`. `NODE_ENV=production` makes the seed apply the migrations instead of pushing the schema. The seed refuses to run on a database that already has content.
+
 ## Security and review settings
 
 - `npm run dev` serves on this machine only. Use `npm run dev:lan` when you need to open the site from a phone on the same network.
