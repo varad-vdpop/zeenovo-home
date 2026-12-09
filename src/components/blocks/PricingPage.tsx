@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState, type ReactNode } from "react";
+import { animate, LayoutGroup, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import ScrollFade from "@/components/ScrollFade";
 import Icon from "@/components/Icon";
 import { asset } from "@/lib/assets";
@@ -40,10 +40,24 @@ function Check({ plus = false }: { plus?: boolean }) {
   </svg>;
 }
 
+/** A price that counts to its new value when the billing switch changes, so the change reads as the switch's result.
+    The first render and reduced motion show the value straight away. */
+function CountingMoney({ value }: { value: number }) {
+  const amount = useMotionValue(value);
+  const text = useTransform(amount, money);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) { amount.jump(value); return; }
+    const controls = animate(amount, value, { duration: 0.4, ease: [0.23, 1, 0.32, 1] });
+    return () => controls.stop();
+  }, [amount, value, reduce]);
+  return <motion.b>{text}</motion.b>;
+}
+
 function Price({ plan, billing }: { plan: T.PricingPlan; billing: Billing }) {
   const perMonth = billing === "monthly" ? plan.monthly : plan.yearly / 12;
   return <div className={p.price}>
-    <p className={p.amount}><b>{money(perMonth)}</b><small>/ month</small></p>
+    <p className={p.amount}><CountingMoney value={perMonth} /><small>/ month</small></p>
     <p className={p.billed}>{billing === "monthly"
       ? <>Billed monthly, or {yearMoney(plan.yearly)} a year</>
       : <><s>{money(plan.monthly * 12)}</s> {yearMoney(plan.yearly)} billed yearly</>}</p>

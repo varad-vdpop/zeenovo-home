@@ -49,6 +49,13 @@ legend.label { padding: 0; }
 .submit:focus-visible { outline: 2px solid #3f51d8; outline-offset: 2px; }
 .sent { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #bfe6cf; border-radius: 8px; background: #eefaf3; color: #12632f; font-size: 14px; font-weight: 500; }
 .sent svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Sent: the confirmation settles into the button's place, then its tick draws itself. */
+@media (prefers-reduced-motion: no-preference) {
+  .sent { animation: sentIn 300ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .sent path { stroke-dasharray: 24; animation: sentTick 400ms cubic-bezier(0.23, 1, 0.32, 1) 150ms both; }
+}
+@keyframes sentIn { from { opacity: 0; transform: scale(.97); } }
+@keyframes sentTick { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 
 @media (max-width: 760px) {
   .card { gap: 20px; padding: 22px 18px; border-radius: 14px; }
