@@ -597,3 +597,283 @@
   .scene .patternLayer { right: calc(var(--pad) / var(--zoom) * -1); bottom: calc(var(--pad) / var(--zoom) * -1 - 2px); left: calc(var(--pad) / var(--zoom) * -1); }
   .scene .rmailStage { margin-bottom: calc(var(--pad) / var(--zoom) * -1 - 2px); }
 }
+
+/* A field's value sits in its own span so it can type in; long values still end in an ellipsis. */
+.input .val { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select .val { flex: 1; }
+.search .query { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
+/* The rings are drawn from --fill, --track and --deg so the fill can sweep round to its value. */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ring { --sweep: var(--deg); background: conic-gradient(var(--fill) 0 var(--sweep), var(--track) var(--sweep) 360deg); }
+.upload { position: relative; overflow: hidden; }
+/* A closed field's own list (Select `pick`): hidden at rest, it opens only while the illustration plays. */
+.pickWrap { position: relative; }
+/* Code boxes can take the focus ring one at a time while the code fills in. */
+.otpGroup i { position: relative; outline: 3px solid rgb(139 123 224 / 0%); }
+.otpGroup .otpActive { outline-color: rgb(139 123 224 / 22%); }
+.pickList { position: absolute; z-index: 3; top: calc(100% + 4px); right: 0; left: 0; display: grid; padding: 4px; border: 1px solid #e4e4e7; border-radius: 8px; background: #fff; opacity: 0; pointer-events: none; transform-origin: top center; }
+.pickUp { top: auto; bottom: calc(100% + 4px); transform-origin: bottom center; }
+/* A date field's month (Input `calendar`): hidden at rest, it opens above the field only while the illustration plays. */
+.calWrap { position: relative; display: grid; min-width: 0; }
+.calPop { position: absolute; z-index: 3; bottom: calc(100% + 4px); left: 0; display: grid; width: 214px; gap: 6px; padding: 10px; border: 1px solid #e4e4e7; border-radius: 10px; background: #fff; opacity: 0; pointer-events: none; transform-origin: bottom left; }
+.calEnd { right: 0; left: auto; transform-origin: bottom right; }
+.calPop > b { font-size: 12.5px; font-weight: 600; }
+.calDays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.calDays i { display: grid; height: 22px; place-items: center; border-radius: 6px; color: #3f3f46; font-size: 11px; font-style: normal; font-weight: 500; }
+.calDays .calWeek { color: #a1a1aa; font-size: 10px; }
+.calDays .calOn { background: #3b309d; color: #fff; }
+
+/* Illustration motion. Each screen acts out what its card describes, once, the first time it scrolls into view
+   (PlayScope), and then stays on its finished state. Every step takes about half a second on a smooth curve, and the
+   steps follow one another: text fields type their value in; a dropdown opens, its option is picked and it closes; a
+   date then a time is picked; switches, ticks, radios and segments are set; bars grow; new rows arrive; and the button
+   that finishes the task is clicked. Each step ends on the drawing's finished state, which is what shows without
+   JavaScript or with reduced motion. --d spaces out the steps in a list, counted among siblings of the same kind.
+   No shadows, no blur, no floating. */
+.grid { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --step: .5s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .grid[data-motion] [data-play="0"] *,
+  .grid[data-motion] [data-play="0"] *::before,
+  .grid[data-motion] [data-play="0"] *::after { animation-play-state: paused !important; }
+
+  .grid[data-motion] [data-play] :is(.checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, .paperLines i, .entKey > span):nth-child(2 of .checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, i, span) { --d: .35s; }
+  .grid[data-motion] [data-play] :is(.checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, .paperLines i, .entKey > span):nth-child(3 of .checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, i, span) { --d: .7s; }
+  .grid[data-motion] [data-play] :is(.checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, .paperLines i, .entKey > span):nth-child(4 of .checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, i, span) { --d: 1.05s; }
+  .grid[data-motion] [data-play] :is(.checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, .paperLines i, .entKey > span):nth-child(5 of .checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, i, span) { --d: 1.4s; }
+  .grid[data-motion] [data-play] :is(.checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, .paperLines i, .entKey > span):nth-child(n + 6 of .checkRow, .switchRow, .barRow, .entBar, .entProvince, .entRate, .rowItem, .suggestRow, .flagRow, .discoveryRow, .gap, i, span) { --d: 1.75s; }
+
+  /* While a value types it is clipped, not cut with an ellipsis. */
+  .grid[data-motion] [data-play] .input .val { text-overflow: clip; }
+
+  /* Switch, checkbox (ticks follow each other twice as far apart), radio, choice tile, segmented control */
+  .grid[data-motion] [data-play] .switchRow .switchOn { animation: sbSwitchTrack var(--step) var(--ease-in-out) calc(.3s + var(--d, 0s) * 2) both; }
+  .grid[data-motion] [data-play] .switchRow .switchOn::after { animation: sbSwitchKnob var(--step) var(--ease-in-out) calc(.3s + var(--d, 0s) * 2) both; }
+  .grid[data-motion] [data-play] .checkOn { animation: sbPickRow var(--step) var(--ease-out) calc(.3s + var(--d, 0s) * 2) both; }
+  .grid[data-motion] [data-play] .checkOn i { animation: sbCheckBox var(--step) var(--ease-out) calc(.3s + var(--d, 0s) * 2) both; }
+  .grid[data-motion] [data-play] .checkOn i path { stroke-dasharray: 24; animation: sbTick var(--step) var(--ease-out) calc(.45s + var(--d, 0s) * 2) both; }
+  .grid[data-motion] [data-play] :is(.radioOn, .choice .choiceOn) { animation: sbPickRow var(--step) var(--ease-out) .4s both; }
+  .grid[data-motion] [data-play] .radioOn i { animation: sbRadioRing var(--step) var(--ease-out) .4s both; }
+  .grid[data-motion] [data-play] .radioOn i::after { animation: sbRadioDot var(--step) var(--ease-out) .45s both; }
+  .grid[data-motion] [data-play] .segment .segmentOn { animation: sbSegment var(--step) var(--ease-out) .4s both; }
+
+  /* A dropdown drawn open: the field takes focus, the list opens, then the option is picked */
+  .grid[data-motion] [data-play] .select.focused { animation: sbFocus var(--step) var(--ease-out) .2s both; }
+  .grid[data-motion] [data-play] .selectWrap .list { transform-origin: top center; animation: sbListOpen var(--step) var(--ease-out) .5s both; }
+  .grid[data-motion] [data-play] .list .selected { animation: sbOptionPick var(--step) var(--ease-out) 1.3s both; }
+  .grid[data-motion] [data-play] .list .selected > svg { animation: sbShow var(--step) var(--ease-out) 1.35s both; }
+  .grid[data-motion] [data-play] .search .query { animation: sbType .7s steps(14, end) .6s both; --type: 14ch; }
+
+  /* A closed dropdown: it opens, the option is picked and shows in the field, and the list closes. --pick sets when. */
+  .grid[data-motion] [data-play] .pickWrap .select { animation: sbPickFocus 1.7s var(--ease-out) var(--pick, .3s) both; }
+  .grid[data-motion] [data-play] .pickWrap .pickList { animation: sbPickList 1.7s var(--ease-out) var(--pick, .3s) both; }
+  .grid[data-motion] [data-play] .pickWrap .pickOn { animation: sbOptionPick var(--step) var(--ease-out) calc(var(--pick, .3s) + .6s) both; }
+  .grid[data-motion] [data-play] .pickWrap .select .val { animation: sbShow var(--step) var(--ease-out) calc(var(--pick, .3s) + .7s) both; }
+
+  /* A date field: its month opens, the day is picked, the month closes and the date shows in the field. --cal sets when. */
+  .grid[data-motion] [data-play] .calWrap .input { animation: sbPickFocus 2s var(--ease-out) var(--cal, .3s) both; }
+  .grid[data-motion] [data-play] .calWrap .calPop { animation: sbCalPop 2s var(--ease-out) var(--cal, .3s) both; }
+  .grid[data-motion] [data-play] .calWrap .calOn { animation: sbDayOn var(--step) var(--ease-out) calc(var(--cal, .3s) + .7s) both; }
+  .grid[data-motion] [data-play] .calWrap .input .val { animation: sbShow var(--step) var(--ease-out) calc(var(--cal, .3s) + 1.3s) both; }
+
+  /* Date picker: the day, then the time */
+  .grid[data-motion] [data-play] .day.picked { animation: sbDay var(--step) var(--ease-out) .3s both; }
+  .grid[data-motion] [data-play] .time.timeOn { animation: sbTime var(--step) var(--ease-out) 1.1s both; }
+
+  /* Bars and rings grow to their values */
+  .grid[data-motion] [data-play] :is(.barRow i b, .entTrack b, .discoveryRow i) { transform-origin: left center; animation: sbBar .9s var(--ease-out) calc(.3s + var(--d, 0s)) both; }
+  .grid[data-motion] [data-play] .ring { animation: sbRing 1.2s var(--ease-out) .3s both; }
+  .grid[data-motion] [data-play] .ringMetric + .ringMetric .ring { animation-delay: .7s; }
+
+  /* Lists where entries are added: they arrive one after another */
+  .grid[data-motion] [data-play] :is([data-scene="groupBooking"], [data-scene="reminderHistory"], [data-scene="poctDevices"], [data-scene="caseManagement"], [data-scene="followupTracking"], [data-scene="correctiveActions"]) .rowItem,
+  .grid[data-motion] [data-play] [data-scene="selfCare"] .suggestRow,
+  .grid[data-motion] [data-play] [data-scene="healthFlags"] .flagRow,
+  .grid[data-motion] [data-play] [data-scene="privacySameRules"] .entKey > span { animation: sbArrive var(--step) var(--ease-out) calc(.3s + var(--d, 0s)) both; }
+
+  /* Patient portal */
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .field:nth-child(1) .val { animation: sbType 1s steps(20, end) .3s both; --type: 20ch; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .field:nth-child(2) .val { animation: sbType .7s steps(12, end) 1.5s both; --type: 12ch; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpGroup i:not(.otpActive) { animation: sbOtpFocusJoin .55s var(--ease-out) var(--otp) both, sbDigit .25s var(--ease-out) calc(var(--otp) + .25s) both; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpGroup i:first-child { animation-name: sbOtpFocus, sbDigit; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpGroup:first-child i:nth-child(1) { --otp: 2.4s; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpGroup:first-child i:nth-child(2) { --otp: 2.85s; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpGroup:first-child i:nth-child(3) { --otp: 3.3s; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpGroup:last-child i:nth-child(1) { --otp: 3.75s; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpGroup:last-child i:nth-child(2) { --otp: 4.2s; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpGroup .otpActive { animation: sbOtpLast .25s var(--ease-out) 4.65s both; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .otpActive b { animation: sbShow .2s var(--ease-out) 4.65s both, caret 1s steps(1) 4.85s infinite; }
+  .grid[data-motion] [data-play] [data-scene="patientLogins"] .button { animation: sbPress var(--step) var(--ease-in-out) 5.3s both; }
+  .grid[data-motion] [data-play] [data-scene="portalRx"] .upload::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: #3b309d; content: ""; opacity: 0; transform-origin: left center; animation: sbUpload 1.3s var(--ease-out) .2s both; }
+  .grid[data-motion] [data-play] [data-scene="portalRx"] .choiceOn { animation-delay: 1.7s; }
+  .grid[data-motion] [data-play] [data-scene="portalRx"] .calWrap { --cal: 2.4s; }
+  .grid[data-motion] [data-play] [data-scene="portalReminders"] .radioGroup ~ .radioGroup :is(.radioOn, .radioOn i) { animation-delay: 1.3s; }
+  .grid[data-motion] [data-play] [data-scene="portalReminders"] .radioGroup ~ .radioGroup .radioOn i::after { animation-delay: 1.35s; }
+  .grid[data-motion] [data-play] :is([data-scene="portalDoseReplies"], [data-scene="reminderBookingLink"]) .button { animation: sbPress var(--step) var(--ease-in-out) 1.9s both; }
+
+  /* Minor ailments */
+  .grid[data-motion] [data-play] [data-scene="medicineSig"] .button:not(.buttonOutline) { animation: sbPress var(--step) var(--ease-in-out) 2.1s both; }
+  .grid[data-motion] [data-play] [data-scene="customDrug"] .list .selected { animation-delay: 1.6s; }
+  .grid[data-motion] [data-play] [data-scene="customDrug"] .list .selected > svg { animation-delay: 1.65s; }
+  .grid[data-motion] [data-play] [data-scene="customDrug"] .input:not(.select) .val { animation: sbType 1.6s steps(40, end) 2.4s both; --type: 40ch; }
+  .grid[data-motion] [data-play] [data-scene="autoFollowup"] .segmentOn { animation-delay: 2.2s; }
+
+  /* Vaccinations. Quick Complete: the parts of the visit come in one after another, then Complete appointment is clicked. */
+  .grid[data-motion] [data-play] [data-scene="quickVaccineFlow"] .panel > * { animation: sbArrive var(--step) var(--ease-out) .2s both; }
+  .grid[data-motion] [data-play] [data-scene="quickVaccineFlow"] .panel > :nth-child(2) { animation-delay: .5s; }
+  .grid[data-motion] [data-play] [data-scene="quickVaccineFlow"] .panel > :nth-child(3) { animation-delay: .8s; }
+  .grid[data-motion] [data-play] [data-scene="quickVaccineFlow"] .panel > :nth-child(4) { animation: sbArrive var(--step) var(--ease-out) 1.1s both, sbPress var(--step) var(--ease-in-out) 2s; }
+  .grid[data-motion] [data-play] [data-scene="vaccineAutofill"] .switchOn,
+  .grid[data-motion] [data-play] [data-scene="vaccineAutofill"] .switchOn::after { animation-delay: .3s; }
+  .grid[data-motion] [data-play] [data-scene="vaccineAutofill"] .input { animation: sbAutofill 1.8s var(--ease-out) 1s both; }
+  .grid[data-motion] [data-play] [data-scene="vaccineAutofill"] .input .val { animation: sbShow var(--step) var(--ease-out) 1s both; }
+  .grid[data-motion] [data-play] [data-scene="injections"] .field > .input .val { animation: sbType .6s steps(10, end) .3s both; --type: 10ch; }
+  .grid[data-motion] [data-play] [data-scene="injections"] .pair:nth-of-type(1) .field + .field .val { animation-delay: 1s; }
+  .grid[data-motion] [data-play] [data-scene="injections"] .pair:nth-of-type(2) .field .val { animation-delay: 1.7s; }
+  .grid[data-motion] [data-play] [data-scene="injections"] .pair:nth-of-type(2) .field + .field .val { animation-delay: 2.4s; }
+  .grid[data-motion] [data-play] [data-scene="injections"] .calWrap { --cal: 3.1s; }
+  .grid[data-motion] [data-play] [data-scene="injections"] .pickWrap { --pick: 5.2s; }
+  .grid[data-motion] [data-play] [data-scene="walkIn"] .pickWrap { --pick: 1.1s; }
+  .grid[data-motion] [data-play] [data-scene="walkIn"] .muted2 { animation: sbArrive var(--step) var(--ease-out) 2.9s both; }
+
+  /* Dose reminders: the new reminder lands at the top of the inbox and pushes the rest down */
+  .grid[data-motion] [data-play] [data-scene="doseReminders"] .mboxRow { animation: sbPushDown .6s var(--ease-out) .4s both; }
+  .grid[data-motion] [data-play] [data-scene="doseReminders"] .mboxUnread { animation-name: sbNewMail; }
+  .grid[data-motion] [data-play] [data-scene="doseReminders"] .mboxTop small { animation: sbStamp var(--step) var(--ease-out) 1.1s both; }
+  .grid[data-motion] [data-play] [data-scene="doseElsewhere"] .pair > .input .val { animation: sbType .9s steps(18, end) 1.2s both; --type: 18ch; }
+  .grid[data-motion] [data-play] [data-scene="doseElsewhere"] .calWrap { --cal: 2.4s; }
+  .grid[data-motion] [data-play] [data-scene="doseElsewhere"] .submitRow > span:first-child { animation: sbStamp var(--step) var(--ease-out) 4.6s both; }
+  .grid[data-motion] [data-play] [data-scene="doseElsewhere"] .submitRow .button { animation: sbPress var(--step) var(--ease-in-out) 5.2s both; }
+
+  /* Point-of-care testing */
+  .grid[data-motion] [data-play] [data-scene="poct"] .pair .input .val { animation: sbType .6s steps(10, end) .3s both; --type: 10ch; }
+  .grid[data-motion] [data-play] [data-scene="poct"] .segmentOn { animation-delay: 1.1s; }
+  .grid[data-motion] [data-play] [data-scene="poct"] .pickWrap { --pick: 1.8s; }
+  .grid[data-motion] [data-play] [data-scene="poct"] .button:not(.buttonOutline) { animation: sbPress var(--step) var(--ease-in-out) 3.7s both; }
+  .grid[data-motion] [data-play] [data-scene="poctWorkflows"] .segmentOn { animation-delay: .3s; }
+  .grid[data-motion] [data-play] [data-scene="poctWorkflows"] .checkOn { animation-delay: calc(1.1s + var(--d, 0s) * 2); }
+  .grid[data-motion] [data-play] [data-scene="poctWorkflows"] .checkOn i { animation-delay: calc(1.1s + var(--d, 0s) * 2); }
+  .grid[data-motion] [data-play] [data-scene="poctWorkflows"] .checkOn i path { animation-delay: calc(1.25s + var(--d, 0s) * 2); }
+  .grid[data-motion] [data-play] [data-scene="poctPhysicianReport"] .paperLines i { transform-origin: left center; animation: sbBar .7s var(--ease-out) calc(.3s + var(--d, 0s)) both; }
+  .grid[data-motion] [data-play] [data-scene="poctPhysicianReport"] .faxed { animation: sbArrive var(--step) var(--ease-out) 1.5s both; }
+  .grid[data-motion] [data-play] [data-scene="poctPhysicianReport"] .faxed .badge { animation: sbStamp var(--step) var(--ease-out) 2.2s both; }
+  .grid[data-motion] [data-play] [data-scene="poctPatientReport"] .resultMailFile { animation: sbArrive var(--step) var(--ease-out) .6s both; }
+
+  /* Appointments */
+  .grid[data-motion] [data-play] [data-scene="csvImport"] .uploadedMark path { stroke-dasharray: 24; animation: sbTick var(--step) var(--ease-out) .3s both; }
+  .grid[data-motion] [data-play] [data-scene="csvImport"] .rowItem .badge { animation: sbStamp var(--step) var(--ease-out) calc(1s + var(--d, 0s)) both; }
+  .grid[data-motion] [data-play] [data-scene="csvImport"] .panel > .button { animation: sbPress var(--step) var(--ease-in-out) 2.6s both; }
+  .grid[data-motion] [data-play] [data-scene="familyDoctor"] .pickWrap { --pick: .3s; }
+  .grid[data-motion] [data-play] [data-scene="familyDoctor"] .fpSearch .input:not(.select) .val { animation: sbType .7s steps(12, end) 2.1s both; --type: 12ch; }
+  .grid[data-motion] [data-play] [data-scene="familyDoctor"] .fpGrid .filled { animation: sbFill var(--step) var(--ease-out) 3s both; }
+  .grid[data-motion] [data-play] [data-scene="familyDoctor"] .fpGrid .field:nth-child(n + 3) .filled { animation-delay: 3.2s; }
+  .grid[data-motion] [data-play] [data-scene="familyDoctor"] .fpGrid .field:nth-child(n + 5) .filled { animation-delay: 3.4s; }
+  .grid[data-motion] [data-play] [data-scene="familyDoctor"] .buttonRow .button { animation: sbPress var(--step) var(--ease-in-out) 4.2s both; }
+  .grid[data-motion] [data-play] [data-scene="preVisitQuestionnaire"] .input .val { animation: sbType .6s steps(10, end) 1.2s both; --type: 10ch; }
+  .grid[data-motion] [data-play] [data-scene="preVisitQuestionnaire"] .field ~ .radioGroup :is(.radioOn, .radioOn i) { animation-delay: 2.1s; }
+  .grid[data-motion] [data-play] [data-scene="preVisitQuestionnaire"] .field ~ .radioGroup .radioOn i::after { animation-delay: 2.15s; }
+  .grid[data-motion] [data-play] [data-scene="readyForPharmacist"] .buttonRow .badge { animation: sbStamp var(--step) var(--ease-out) 2.3s both; }
+
+  /* Assure analytics and incidents */
+  .grid[data-motion] [data-play] [data-scene="rca"] .gap { animation: sbArrive var(--step) var(--ease-out) calc(.5s + var(--d, 0s)) both; }
+  .grid[data-motion] [data-play] [data-scene="rca"] .actionRow .button { animation: sbPress var(--step) var(--ease-in-out) 1.8s both; }
+  .grid[data-motion] [data-play] [data-scene="deidentify"] .rowItem { animation: sbArrive var(--step) var(--ease-out) calc(1s + var(--d, 0s)) both; }
+
+  /* Assure Analytics charts loop as the charts on the Incident Reporting page do: the line draws in, holds and draws
+     again over an area that slowly breathes, its points pulse in turn, bars grow out, hold and ease back, and the rings
+     fill round the same way. No glow on the points (no shadows). */
+  .grid[data-motion] [data-play] [data-scene="trendDashboards"] .trendLine { animation: sbLineLoop 6s cubic-bezier(.4, 0, .2, 1) infinite both; }
+  .grid[data-motion] [data-play] [data-scene="trendDashboards"] .trendFill { transform-box: fill-box; transform-origin: center bottom; animation: sbAreaLoop 6s ease-in-out infinite both; }
+  .grid[data-motion] [data-play] [data-scene="trendDashboards"] .trendDot { animation: sbPointPulse 3.4s ease-in-out infinite both; }
+  .grid[data-motion] [data-play] [data-scene="trendDashboards"] .trendDot:nth-of-type(2) { animation-delay: -1.1s; }
+  .grid[data-motion] [data-play] [data-scene="trendDashboards"] .trendDot:nth-of-type(3) { animation-delay: -2.2s; }
+  .grid[data-motion] [data-play] :is([data-scene="contributingFactors"], [data-scene="patientDemographics"]) .barRow i b,
+  .grid[data-motion] [data-play] [data-scene="discovery"] .discoveryRow i { animation: sbBarLoop 5.8s cubic-bezier(.4, 0, .2, 1) calc(var(--d, 0s) * .5) infinite both; }
+  .grid[data-motion] [data-play] [data-scene="complianceDashboard"] .ring { animation: sbRingLoop 5.8s cubic-bezier(.4, 0, .2, 1) infinite both; }
+  .grid[data-motion] [data-play] [data-scene="complianceDashboard"] .ringMetric + .ringMetric .ring { animation-delay: .4s; }
+
+  /* Multi-location privacy: figures below the threshold are marked hidden once the others are in */
+  .grid[data-motion] [data-play] .ent .entHidden { animation: sbStamp var(--step) var(--ease-out) 1.9s both; }
+  .grid[data-motion] [data-play] [data-scene="suppression"] .entTrow:nth-child(4) .entHidden { animation-delay: .5s; }
+  .grid[data-motion] [data-play] [data-scene="suppression"] .entTrow:nth-child(5) .entHidden { animation-delay: .85s; }
+  .grid[data-motion] [data-play] [data-scene="privacySameRules"] .entHidden { animation: none; }
+  .grid[data-motion] [data-play] [data-scene="noPatientData"] .rowItem .badge { animation: sbStamp var(--step) var(--ease-out) calc(.4s + var(--d, 0s)) both; }
+
+  /* Pharmacy owners */
+  .grid[data-motion] [data-play] [data-scene="performanceView"] .stat .badge { animation: sbStamp var(--step) var(--ease-out) 1.6s both; }
+  .grid[data-motion] [data-play] [data-scene="billingPins"] .stat b { overflow: hidden; white-space: nowrap; animation: sbType .6s steps(9, end) .5s both; --type: 9ch; }
+  .grid[data-motion] [data-play] [data-scene="unlimitedUsers"] .buttonRow .button { animation: sbPress var(--step) var(--ease-in-out) .4s both; }
+  .grid[data-motion] [data-play] [data-scene="unlimitedUsers"] .rowItem:last-child { animation: sbArrive var(--step) var(--ease-out) 1s both; }
+}
+
+@keyframes sbSwitchTrack { from { background: #e4e4e7; } }
+@keyframes sbSwitchKnob { from { transform: translateX(-14px); } }
+@keyframes sbPickRow { from { border-color: #e4e4e7; background: rgb(239 237 255 / 0%); } }
+@keyframes sbCheckBox { from { border-color: #a1a1aa; background: rgb(59 48 157 / 0%); } }
+@keyframes sbTick { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes sbRadioRing { from { border-color: #a1a1aa; } }
+@keyframes sbRadioDot { from { opacity: 0; transform: scale(.4); } }
+@keyframes sbSegment { from { background: rgb(255 255 255 / 0%); box-shadow: inset 0 0 0 1px rgb(180 171 240 / 0%); color: #71717a; } }
+@keyframes sbFocus { from { border-color: #e4e4e7; outline-color: rgb(139 123 224 / 0%); } }
+@keyframes sbListOpen { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+@keyframes sbOptionPick { from { background: rgb(239 237 255 / 0%); } to { background: #efedff; } }
+@keyframes sbShow { from { opacity: 0; } }
+@keyframes sbType { from { max-width: 0; } to { max-width: var(--type, 30ch); } }
+@keyframes sbPickFocus {
+  0%, 100% { border-color: #e4e4e7; outline: 3px solid rgb(139 123 224 / 0%); }
+  25%, 72% { border-color: #b4abf0; outline: 3px solid rgb(139 123 224 / 22%); }
+}
+@keyframes sbPickList {
+  0% { opacity: 0; transform: translateY(-4px) scale(.98); }
+  28%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px) scale(.98); }
+}
+@keyframes sbDay { from { background: #f4f4f5; color: #27272a; } }
+@keyframes sbCalPop {
+  0% { opacity: 0; transform: translateY(4px) scale(.98); }
+  25%, 75% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(4px) scale(.98); }
+}
+@keyframes sbDayOn { from { background: rgb(59 48 157 / 0%); color: #3f3f46; } }
+@keyframes sbTime { from { border-color: #e4e4e7; background: rgb(239 237 255 / 0%); color: #18181b; } }
+@keyframes sbBar { from { transform: scaleX(.04); } }
+@keyframes sbRing { from { --sweep: 0deg; } }
+@keyframes sbArrive { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sbStamp { from { opacity: 0; transform: scale(.94); } }
+@keyframes sbPress { 0%, 100% { transform: scale(1); } 45% { transform: scale(.96); } }
+@keyframes sbDigit { from { color: rgb(9 9 11 / 0%); } }
+@keyframes sbUpload { 0% { opacity: 1; transform: scaleX(0); } 80% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+@keyframes sbAutofill { 0% { background: #fff; } 1% { background: #efedff; } }
+@keyframes sbPushDown { from { transform: translateY(-100%); } }
+@keyframes sbNewMail { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes sbFill { from { border-color: #e4e4e7; background: #fff; color: rgb(9 9 11 / 0%); } }
+@keyframes sbDraw { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px 0 -4px 0); } }
+@keyframes sbDot { from { opacity: 0; transform: translate(-50%, -50%) scale(.5); } }
+@keyframes sbOtpFocus {
+  0%, 100% { z-index: 0; border-color: #e4e4e7; outline-color: rgb(139 123 224 / 0%); }
+  12%, 88% { z-index: 1; border-color: #b4abf0; outline-color: rgb(139 123 224 / 22%); }
+}
+/* Boxes after the first share their left border with the box before, so the ring borrows it while focused. */
+@keyframes sbOtpFocusJoin {
+  0%, 100% { z-index: 0; border-color: #e4e4e7; border-left-width: 0; margin-left: 0; outline-color: rgb(139 123 224 / 0%); }
+  12%, 88% { z-index: 1; border-color: #b4abf0; border-left-width: 1px; margin-left: -1px; outline-color: rgb(139 123 224 / 22%); }
+}
+@keyframes sbOtpLast { from { border-color: #e4e4e7; outline-color: rgb(139 123 224 / 0%); } }
+/* The Incident Reporting page's chart loops (lineReveal, dashboardAreaLoop, pointPulse without its glow, barGrow). */
+@keyframes sbLineLoop {
+  0%, 12% { clip-path: inset(-4px 100% -4px 0); opacity: .45; }
+  48%, 82% { clip-path: inset(-4px 0 -4px 0); opacity: 1; }
+  100% { clip-path: inset(-4px 0 -4px 0); opacity: .72; }
+}
+@keyframes sbAreaLoop { 0%, 100% { opacity: .58; transform: scaleY(.96); } 50% { opacity: .82; transform: scaleY(1); } }
+@keyframes sbPointPulse { 0%, 100% { transform: translate(-50%, -50%) scale(.92); } 45% { transform: translate(-50%, -50%) scale(1.22); } }
+@keyframes sbBarLoop {
+  0%, 10% { opacity: .7; transform: scaleX(.12); }
+  48%, 80% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: .8; transform: scaleX(.88); }
+}
+@keyframes sbRingLoop {
+  0%, 10% { --sweep: calc(var(--deg) * .12); }
+  48%, 80% { --sweep: var(--deg); }
+  100% { --sweep: calc(var(--deg) * .88); }
+}

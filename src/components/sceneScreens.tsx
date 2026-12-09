@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Avatar, Badge, Bars, Button, Checkbox, Combobox, DatePicker, Field, Flag, Glyph, Head, Input, Radios, Rows, Segment, Select, Stat, Suggestion, Switch, styles } from "./SceneUi";
 
 // The screens drawn in SceneBento cards, keyed by feature id (src/content/features.json), with a description of each
@@ -34,7 +34,7 @@ const portalScenes: Record<string, ReactNode> = {
     <Head title="New prescription" note="Northfield Pharmacy" />
     <Field label="Prescription image"><span className={styles.upload}><Glyph name="upload" />prescription.jpg<small>820 KB</small></span></Field>
     <Field label="Mode of receiving"><span className={styles.choice}><span>Delivery</span><span className={styles.choiceOn}>Pick up</span></span></Field>
-    <Field label="Pick-up date"><Input lead="calendar" value="Wed, Dec 9, 2026" /></Field>
+    <Field label="Pick-up date"><Input lead="calendar" value="Wed, Dec 9, 2026" calendar={{ month: "December 2026", startWeekday: 2, length: 31, day: 9 }} /></Field>
   </div>,
 
   portalReminders: <div className={styles.panel}>
@@ -106,7 +106,7 @@ const minorScenes: Record<string, ReactNode> = {
   </div>,
 
   autoFollowup: <div className={styles.panel}>
-    <Field label="First follow-up"><Select value="3 days after the visit" /></Field>
+    <Field label="First follow-up"><Select value="3 days after the visit" pick={["1 day after the visit", "3 days after the visit", "1 week after the visit"]} /></Field>
     <Field label="Attempts if the patient doesn't answer">
       <span className={styles.segment}><i>1</i><i>2</i><i className={styles.segmentOn}>3</i></span>
     </Field>
@@ -176,8 +176,8 @@ const vaccinationScenes: Record<string, ReactNode> = {
       <Field label="Lot*"><Input value="1162843" /></Field>
     </span>
     <span className={styles.pair}>
-      <Field label="Expiry date*"><Input lead="calendar" value="01/25/2027" /></Field>
-      <Field label="Site of administration*"><Select value="Right arm" /></Field>
+      <Field label="Expiry date*"><Input lead="calendar" value="01/25/2027" calendar={{ month: "January 2027", startWeekday: 5, length: 31, day: 25 }} /></Field>
+      <Field label="Site of administration*"><Select value="Right arm" pick={["Left arm", "Right arm", "Left thigh"]} up /></Field>
     </span>
   </div>,
 
@@ -194,7 +194,7 @@ const vaccinationScenes: Record<string, ReactNode> = {
   walkIn: <div className={styles.panel}>
     <Head title="Ahmed Khan" note="2:10 pm" />
     <Field label="When"><Segment options={["Walk-in", "Book for later"]} value="Walk-in" /></Field>
-    <Field label="Service"><Select value="Flu vaccine" /></Field>
+    <Field label="Service"><Select value="Flu vaccine" pick={["Flu vaccine", "COVID-19 vaccine", "Shingrix"]} up /></Field>
     <span className={styles.muted2}>Added to today's calendar, beside online bookings.</span>
   </div>,
 };
@@ -234,7 +234,7 @@ const reminderScenes: Record<string, ReactNode> = {
     <span className={styles.bigHead}><b>Shingrix · Dose 2 of 2</b><small>Due from Monday, February 15</small></span>
     <Radios label="1. Have you already had this dose?" options={["Not yet", "Yes, elsewhere"]} value="Yes, elsewhere" />
     <Field label="2. Where and when did you get it?">
-      <span className={styles.pair}><Input value="Elm Street Clinic" /><Input lead="calendar" value="Feb 10, 2027" /></span>
+      <span className={styles.pair}><Input value="Elm Street Clinic" /><Input lead="calendar" value="Feb 10, 2027" calendar={{ month: "February 2027", startWeekday: 1, length: 28, day: 10, end: true }} /></span>
     </Field>
     <span className={styles.submitRow}><span><Glyph name="check" />No more reminders for this dose</span><Button>Send</Button></span>
   </div>,
@@ -257,7 +257,7 @@ const testingScenes: Record<string, ReactNode> = {
       <Field label="Result"><Input value="6.8 mmol/L" /></Field>
       <Field label="Fasting"><Segment options={["Yes", "No"]} value="Yes" /></Field>
     </span>
-    <Field label="Device"><Select value="Accu-Chek Guide · SN 4471" /></Field>
+    <Field label="Device"><Select value="Accu-Chek Guide · SN 4471" pick={["Accu-Chek Guide · SN 4471", "Contour Next One · SN 2208"]} up /></Field>
     <span className={styles.buttonRow}><Button outline><Glyph name="printer" />Fax physician report</Button><Button>Save result</Button></span>
   </div>,
 
@@ -343,7 +343,7 @@ const appointmentScenes: Record<string, ReactNode> = {
 
   familyDoctor: <div className={styles.panel}>
     <span className={styles.fpHead}><b>Family physician</b><span>Patient doesn&apos;t have a family physician</span></span>
-    <span className={styles.fpSearch}><Select value="Name" /><Input lead="search" value="Daniel Reyes" /></span>
+    <span className={styles.fpSearch}><Select value="Name" pick={["Name", "Registration No", "Phone"]} /><Input lead="search" value="Daniel Reyes" /></span>
     <span className={styles.fpGrid}>
       <Field label="First name*"><span className={`${styles.input} ${styles.filled}`}>Daniel</span></Field>
       <Field label="Last name*"><span className={`${styles.input} ${styles.filled}`}>Reyes</span></Field>
@@ -390,7 +390,9 @@ const analyticsScenes: Record<string, ReactNode> = {
       <span className={styles.trendArea}>
         <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           {[0, 40, 80, 120, 160].map((y) => <line key={y} x1="0" x2="400" y1={y} y2={y} stroke="#ececf1" strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
-          <path d="M0 28 L200 80 L400 36 L400 160 L0 160 Z" fill="#3f51d8" fillOpacity=".1" stroke="none" />
+          <path className={styles.trendFill} d="M0 28 L200 80 L400 36 L400 160 L0 160 Z" fill="#3f51d8" fillOpacity=".1" stroke="none" />
+        </svg>
+        <svg className={styles.trendLine} viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d="M0 28 L200 80 L400 36" fill="none" stroke="#3f51d8" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
         <i className={styles.trendDot} style={{ left: "0%", top: "17.5%" }} />
@@ -421,8 +423,8 @@ const analyticsScenes: Record<string, ReactNode> = {
   </div>,
 
   complianceDashboard: <div className={`${styles.panel} ${styles.ringPanel}`}>
-    <span className={styles.ringMetric}><small>Follow-up Success Rate</small><span className={styles.ring} style={{ background: "conic-gradient(#3b309d 0 270deg, #d9d6fb 270deg 360deg)" }}><b>75%</b></span></span>
-    <span className={styles.ringMetric}><small>Pharmacy Safety Score</small><span className={styles.ring} style={{ background: "conic-gradient(#f6c592 0 166deg, #fde8d3 166deg 360deg)" }}><b>46/100</b></span></span>
+    <span className={styles.ringMetric}><small>Follow-up Success Rate</small><span className={styles.ring} style={{ "--fill": "#3b309d", "--track": "#d9d6fb", "--deg": "270deg" } as CSSProperties}><b>75%</b></span></span>
+    <span className={styles.ringMetric}><small>Pharmacy Safety Score</small><span className={styles.ring} style={{ "--fill": "#f6c592", "--track": "#fde8d3", "--deg": "166deg" } as CSSProperties}><b>46/100</b></span></span>
   </div>,
 };
 

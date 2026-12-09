@@ -45,16 +45,36 @@ export function Glyph({ name }: { name: keyof typeof icon }) {
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return <div className={styles.field}><span className={styles.label}>{label}</span>{children}</div>;
 }
-export function Input({ value, lead, muted = false }: { value: string; lead?: keyof typeof icon; muted?: boolean }) {
-  return <span className={`${styles.input} ${muted ? styles.muted : ""}`}>{lead && <Glyph name={lead} />}{value}</span>;
+/** A month for a date field to open while the illustration plays: `startWeekday` is the weekday of the 1st
+    (0 = Sunday), `day` the date that gets picked, `end` lines the month up with the field's right edge. */
+export type CalendarPick = { month: string; startWeekday: number; length: number; day: number; end?: boolean };
+export function Input({ value, lead, muted = false, calendar }: { value: string; lead?: keyof typeof icon; muted?: boolean; calendar?: CalendarPick }) {
+  const field = <span className={`${styles.input} ${muted ? styles.muted : ""}`}>{lead && <Glyph name={lead} />}<span className={styles.val}>{value}</span></span>;
+  if (!calendar) return field;
+  return <span className={styles.calWrap}>
+    {field}
+    <span className={`${styles.calPop} ${calendar.end ? styles.calEnd : ""}`} aria-hidden="true">
+      <b>{calendar.month}</b>
+      <span className={styles.calDays}>
+        {["S", "M", "T", "W", "T", "F", "S"].map((day, index) => <i key={`w${index}`} className={styles.calWeek}>{day}</i>)}
+        {Array.from({ length: calendar.startWeekday }, (_, index) => <i key={`e${index}`} />)}
+        {Array.from({ length: calendar.length }, (_, index) => <i key={index} className={index + 1 === calendar.day ? styles.calOn : ""}>{index + 1}</i>)}
+      </span>
+    </span>
+  </span>;
 }
-export function Select({ value, options, open = false }: { value: string; options?: string[]; open?: boolean }) {
-  return <span className={styles.selectWrap}>
-    <span className={`${styles.input} ${styles.select} ${open ? styles.focused : ""}`}>{value}<Glyph name="chevron" /></span>
+/** `open` draws the list open under the field. `pick` is for a closed field: the list it opens while the illustration
+    plays, with `value` picked, before it closes again; `up` opens it above the field, for fields low in a card. */
+export function Select({ value, options, open = false, pick, up = false }: { value: string; options?: string[]; open?: boolean; pick?: string[]; up?: boolean }) {
+  return <span className={`${styles.selectWrap} ${pick ? styles.pickWrap : ""}`}>
+    <span className={`${styles.input} ${styles.select} ${open ? styles.focused : ""}`}><span className={styles.val}>{value}</span><Glyph name="chevron" /></span>
     {open && options && <span className={styles.list}>
       {options.map((option) => <span key={option} className={`${styles.option} ${option === value ? styles.selected : ""}`}>
         {option}{option === value && <Glyph name="check" />}
       </span>)}
+    </span>}
+    {pick && <span className={`${styles.pickList} ${up ? styles.pickUp : ""}`} aria-hidden="true">
+      {pick.map((option) => <span key={option} className={`${styles.option} ${option === value ? styles.pickOn : ""}`}>{option}</span>)}
     </span>}
   </span>;
 }
@@ -64,7 +84,7 @@ export function Combobox({ value, query, options, custom = [] }: { value: string
   return <span className={styles.selectWrap}>
     <span className={`${styles.input} ${styles.select} ${styles.focused}`}>{name(value)}<Glyph name="chevron" /></span>
     <span className={styles.list}>
-      <span className={styles.search}><Glyph name="search" />{query}<b /></span>
+      <span className={styles.search}><Glyph name="search" /><span className={styles.query}>{query}</span><b /></span>
       {options.map((option) => <span key={option} className={`${styles.option} ${option === value ? styles.selected : ""}`}>
         {name(option)}{option === value && <Glyph name="check" />}
       </span>)}

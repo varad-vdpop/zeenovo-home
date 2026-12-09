@@ -1,3 +1,4 @@
+import PlayScope from "./PlayScope";
 import VoicePhoneArt from "./VoicePhoneArt";
 import { assurePattern, clinicalPattern, intelligencePattern, magistralBPattern, type CardPattern } from "./cardPatterns";
 import { inter, styles } from "./SceneUi";
@@ -42,14 +43,14 @@ export default function SceneBento({ label, features }: { label: string; feature
   const spans = layouts[features.length] ?? features.map(() => 2);
   // Two columns on tablets: the lead card spans both, and so does the last card when it would sit alone.
   const spanMd = (index: number) => index === 0 || (index === features.length - 1 && (features.length - 1) % 2 === 1) ? 2 : 1;
-  return <div className={styles.grid}>
+  return <PlayScope className={styles.grid}>
     {features.map((feature, index) => {
       const lead = index === 0;
       const voice = feature.id === "voiceBooking";
       const style = { "--span": spans[index], "--span-md": spanMd(index) } as CSSProperties;
       const className = [styles.card, lead ? styles.lead : tones[(index - 1) % tones.length], voice ? (lead ? styles.leadVoice : styles.voiceCard) : "", voice && lead && spans[0] === 2 ? styles.leadVoiceNarrow : ""].join(" ");
       const placed = voice ? undefined : lead ? leadPattern : cardPatterns[(index - 1) % cardPatterns.length];
-      return <article key={feature.id} className={className} style={style}>
+      return <article key={feature.id} className={className} style={style} data-anim>
         <div className={styles.copy}>
           {lead && <span className={styles.eyebrow}>{label}</span>}
           <h3>{feature.title}</h3>
@@ -57,11 +58,11 @@ export default function SceneBento({ label, features }: { label: string; feature
         </div>
         {voice
           ? <div className={styles.phone}><VoicePhoneArt label={sceneLabels[feature.id] ?? feature.title} tone={lead ? "light" : "dark"} /></div>
-          : <div className={`${styles.scene} ${inter.className}`} role="img" aria-label={sceneLabels[feature.id] ?? feature.title}>
+          : <div className={`${styles.scene} ${inter.className}`} role="img" aria-label={sceneLabels[feature.id] ?? feature.title} data-scene={feature.id}>
             {placed && <span className={styles.patternLayer}><PatternLines {...placed} /></span>}
             {scenes[feature.id]}
           </div>}
       </article>;
     })}
-  </div>;
+  </PlayScope>;
 }
