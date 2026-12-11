@@ -1,11 +1,9 @@
 // Blog posts with a page of their own (/blog/[slug]). Each post is a list of sections; the article page builds its
 // table of contents from the section titles. Posts without a page yet stay as "Coming soon" cards on /blog.
 
-export type PostBlock =
-  | { type: "p"; text: string }
-  | { type: "list"; items: string[] }
-  | { type: "quote"; text: string }
-  | { type: "image"; src: string; alt: string; caption?: string; width: number; height: number };
+import type { ArticleBlock, ArticleSection } from "@/content/article";
+
+export type PostBlock = ArticleBlock;
 
 export type Post = {
   slug: string;
@@ -15,7 +13,7 @@ export type Post = {
   author: string;
   date: string;
   readTime: string;
-  sections: { id: string; title: string; blocks: PostBlock[] }[];
+  sections: ArticleSection[];
 };
 
 export const posts: Post[] = [

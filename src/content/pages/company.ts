@@ -1,4 +1,5 @@
 import { posts } from "@/content/blog";
+import { resourceCards } from "@/content/resources";
 import type { PageContent } from "@/components/blocks/types";
 
 // Pricing, Resources, Company and Trust pages. Copy source: copy-review/02-copy-rewrite.md (Part 4).
@@ -159,7 +160,7 @@ export const companyPages: Record<string, PageContent> = {
       {
         type: "journal", title: "Case studies", description: "How Ontario pharmacies run on ZeeNovo: where each started, what changed and the measured result.",
         items: [
-          { tag: "Ontario · Clinical and vaccinations", title: "MapleMeds Pharmacies", text: "Minor ailment and immunization programs on ZeeNovo Clinical, with vaccine autofill and automated dose reminders across stores." },
+          ...resourceCards("case-studies"),
           { tag: "Ontario · Clinical and website", title: "Oshawa Lakeview Pharmacy", text: "Moved clinical services to ZeeNovo Clinical and launched a ZeeNovo website. Guided assessments, generated documents and fax from the visit." },
           { tag: "Ontario · New store launch", title: "KW Bruce Pharmacies", text: "New location run on ZeeNovo from day one, with online and voice booking from the first week." },
         ],
@@ -174,7 +175,7 @@ export const companyPages: Record<string, PageContent> = {
         type: "journal", title: "Guides", description: "Step-by-step setup and program guides.",
         filters: ["All", "Getting started", "Clinical", "Assure", "Sites"],
         items: [
-          { tag: "Getting started", title: "Set up your pharmacy", text: "Services, team and calendar, in order." },
+          ...resourceCards("guides"),
           { tag: "Getting started", title: "Import patients by CSV", text: "Bring your patient list across from your pharmacy system's CSV export." },
           { tag: "Getting started", title: "Add your team", text: "Give each person their own login and role." },
           { tag: "Getting started", title: "Set up billing PINs", text: "Set the PIN for each service, visit mode and outcome." },
@@ -199,7 +200,7 @@ export const companyPages: Record<string, PageContent> = {
         type: "journal", title: "Changelog", description: "New features and improvements, newest first.",
         filters: ["All", "Clinical", "Assure", "Magistral", "Sites", "Patient Portal"],
         items: [
-          { tag: "Clinical · Early access", title: "MedsCheck with Ontario forms filled in", text: "Annual, Follow-up, Diabetes and At Home reviews, with the Ontario forms filled in from what you recorded." },
+          ...resourceCards("changelog"),
           { tag: "Clinical · Early access", title: "Point-of-care testing", text: "Blood glucose, blood pressure, haemoglobin and COVID-19 tests, with a physician report you can fax." },
           { tag: "Clinical · Early access", title: "Expired vaccine lot guard", text: "An expired vaccine lot cannot be recorded." },
           { tag: "Assure · Available", title: "SOP versioning with template updates", text: "Every revision is kept. When ZeeNovo updates a template, compare it with your version and choose what to bring across." },
@@ -215,7 +216,7 @@ export const companyPages: Record<string, PageContent> = {
       {
         type: "journal", title: "Roadmap", description: "Features in development. Ask us about early access.",
         items: [
-          { tag: "Clinical · Coming soon", title: "Pharmacy forms library", text: "27 national and provincial forms, signed and sent from ZeeNovo." },
+          ...resourceCards("roadmap"),
           { tag: "Clinical · Coming soon", title: "Fridge log, OAT roster and compliance packs", text: "A fridge temperature log, an opioid agonist therapy (OAT) dosing roster and compliance pack schedules." },
           { tag: "ZeeNovo Enterprise · Launching soon", title: "ZeeNovo Enterprise", text: "Chain booking, network dashboards and group messaging." },
           { tag: "ZeeNovo Central · Launching soon", title: "ZeeNovo Central", text: "Find a ZeeNovo pharmacy by location and service." },
